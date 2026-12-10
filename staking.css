@@ -1,0 +1,50 @@
+/* Сторінка «Стейкінг» */
+.sk-coins{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:760px){.sk-coins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sk-coin{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.sk-coin:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.sk-coin b{font:800 16px Unbounded,system-ui}
+.sk-coin small{color:#4ade80;font-weight:800;font-size:13px}
+.sk-coin.on{border-color:var(--cta);box-shadow:inset 0 0 0 1px var(--cta);background:rgba(255,214,48,.08)}
+.sk-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sk-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.sk-bar .chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 14px;font:700 14px Manrope,system-ui;cursor:pointer}
+.sk-bar .chip.on{background:var(--cta);color:var(--ctaInk);border-color:var(--cta)}
+.sk-bar .sk-nbt.on{background:rgba(244,114,182,.18);color:#f9a8d4;border-color:rgba(244,114,182,.6)}
+.sk-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.sk-hero>div{border-radius:20px;padding:16px 18px;background:linear-gradient(135deg,rgba(74,222,128,.14),rgba(56,214,255,.06));border:1px solid rgba(74,222,128,.35);display:flex;flex-direction:column;gap:2px}
+.sk-hero>div+div{background:var(--card);border-color:var(--line)}
+.sk-hero small{color:var(--mute);font-weight:700;font-size:13px}
+.sk-hero b{font:800 34px/1.1 Unbounded,system-ui;color:#4ade80}
+.sk-hero>div+div b{color:var(--ink)}
+.sk-hero span{font-weight:700;font-size:14px}
+.sk-table{display:flex;flex-direction:column;gap:8px}
+.sk-head,.sk-row{display:grid;grid-template-columns:150px 210px 130px 1fr 110px;gap:14px;align-items:center}
+.sk-head{padding:0 16px;color:var(--mute);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.sk-row{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.sk-row:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07)}
+.sk-row.best{border-color:rgba(74,222,128,.55);background:rgba(74,222,128,.07)}
+.sk-row.nb{border-style:dashed}
+.sk-ex{display:flex;align-items:center;gap:10px}
+.sk-ex i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);flex:none}
+.sk-ex b{font-weight:800}
+.sk-type,.sk-apr{display:flex;flex-direction:column;line-height:1.25}
+.sk-type small,.sk-apr small{color:var(--mute);font-size:12.5px;font-weight:600}
+.sk-apr b{font:800 22px Unbounded,system-ui;color:#4ade80}
+.sk-cond{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;font-weight:600}
+.sk-cond span{color:#d6d9e0}
+.sk-cond span+span::before{content:"·";margin-right:6px;color:var(--mute)}
+.sk-cond .mute{color:var(--mute)}
+.sk-cond em{font-style:normal;font-weight:800;font-size:12px;border-radius:99px;padding:3px 9px}
+.sk-top{background:rgba(74,222,128,.16);color:#4ade80;border:1px solid rgba(74,222,128,.5)}
+.sk-nb{background:rgba(244,114,182,.14);color:#f9a8d4;border:1px solid rgba(244,114,182,.5)}
+.sk-go{justify-self:end;display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;color:var(--mute)}
+.sk-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.sk-row:hover .sk-go{color:var(--ink)}
+.sk-empty{color:var(--mute);padding:20px;text-align:center}
+.sk-fine{color:var(--mute);font-size:13px;margin-top:16px;max-width:900px}
+@media(max-width:900px){
+  .sk-head{display:none}
+  .sk-row{grid-template-columns:1fr auto;grid-template-areas:"ex apr" "type apr" "cond cond" "go go";gap:6px 12px}
+  .sk-ex{grid-area:ex}.sk-type{grid-area:type}.sk-apr{grid-area:apr;align-items:flex-end;text-align:right}.sk-cond{grid-area:cond}.sk-go{grid-area:go;justify-self:start}
+}

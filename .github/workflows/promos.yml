@@ -1,0 +1,46 @@
+name: Оновлення промок
+
+on:
+  schedule:
+    - cron: "7 */2 * * *"     # кожні 2 години (час UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: promos
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet websockets==13.1
+      - name: Зібрати промки
+        run: python3 scripts/promos/parser.py
+      - name: Дати акцій Binance без анонсу (сторінки /activity)
+        continue-on-error: true
+        run: |
+          if python3 scripts/promos/render_activity.py --need; then
+            pip install --quiet playwright && python -m playwright install --with-deps chromium > /dev/null 2>&1
+            python3 scripts/promos/render_activity.py && python3 scripts/promos/parser.py
+          fi
+      - name: Зібрати ставки стейкінгу
+        continue-on-error: true
+        run: python3 scripts/staking/parser.py
+      - name: Зібрати ICO
+        continue-on-error: true
+        run: python3 scripts/ico/parser.py
+      - name: Зберегти зміни
+        run: |
+          if [ -z "$(git status --porcelain -- data/)" ]; then echo "Без змін"; exit 0; fi
+          git config user.name "promo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Промки: автооновлення $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

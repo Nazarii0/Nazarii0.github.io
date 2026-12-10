@@ -1,0 +1,377 @@
+{
+ "_як_редагувати": "У полі ref заміни ВСТАВ_РЕФ_ПОСИЛАННЯ на своє реферальне посилання (https://...). Поки посилання нема, кнопка веде в Telegram-канал. cat: reg = гроші за реєстрацію, tx = витратити 100 грн карткою, spend = витратити ~500 грн (свій текст умови можна задати полем catText), null = умови уточнюються. tips: список порад унизу сторінки, просто додай новий рядок. age: з якого віку можна (14, 16 або 18).",
+ "updated": "2026-12-01",
+ "tips": [
+  "Коди підтвердження від банків часто приходять не в звичайних SMS, а у Viber. Якщо код не прийшов, перевір Viber.",
+  "Деякі нагороди приходять не одразу, а наступного дня. Якщо бонус не зʼявився відразу, не хвилюйся і перевір пізніше.",
+  "Спочатку встанови застосунок через кнопку «Забрати». Коли він уже завантажиться, ще раз натисни «Забрати» на сайті: застосунок відкриється за моїм посиланням, і банк точно зарахує тобі бонус."
+ ],
+ "banks": [
+  {
+   "id": "alliance",
+   "name": "Альянс Банк",
+   "app": "Alliance",
+   "cat": "reg",
+   "bonus": 200,
+   "bonusText": "200 грн",
+   "inviter": "100–300 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови застосунок Alliance (саме за посиланням, не з App Store напряму)",
+    "При першому запуску дозволь збір і відстеження даних",
+    "Зареєструйся",
+    "Активуй картку",
+    "200 грн кешбеку прийдуть після активації картки"
+   ],
+   "note": "Вивести бонус на картку можна через 14 днів після реєстрації, або одразу після покупок від 500 грн карткою Alliance, або після відкриття депозиту понад 1000 грн. Бонус може не прийти, якщо реєструватись з телефона, де вже була реєстрація.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/24/b0/1124b093-bc94-30d5-f991-eb3849c9626b/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1556455360",
+   "ref": "https://alb.ua/r/Ext9MAA",
+   "age": 16
+  },
+  {
+   "id": "privat24",
+   "name": "Приват24",
+   "app": "Privat24",
+   "cat": "reg",
+   "bonus": 300,
+   "bonusText": "до 300 грн",
+   "inviter": "150 грн за картку",
+   "steps": [
+    "Перейди за моїм посиланням на потрібну картку (нижче)",
+    "Встанови Приват24 і зареєструйся, якщо ще не маєш",
+    "Оформи картку за посиланням",
+    "150 грн прийдуть на баланс «Привіт»"
+   ],
+   "note": "Кожна картка дає 150 грн, обидві разом 300 грн. Працює, навіть якщо ти вже клієнт Приватбанку або одна з карток у тебе вже є: просто оформи нову картку за посиланням.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/02/ca/50/02ca5014-7255-00d7-ab90-a3f1aedcb333/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1333984846",
+   "ref": "https://www.privat24.ua/invite/j3h7i",
+   "links": [
+    {
+     "t": "Картка Універсальна: +150 грн",
+     "url": "https://www.privat24.ua/invite/j3h7i"
+    },
+    {
+     "t": "Картка Катка24: +150 грн",
+     "url": "https://www.privat24.ua/invite/j3hk8"
+    }
+   ],
+   "age": 16
+  },
+  {
+   "id": "novapay",
+   "name": "NovaPay",
+   "app": "NovaPay",
+   "cat": "tx",
+   "bonus": 250,
+   "bonusText": "до 250 грн",
+   "inviter": "100–250 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови NovaPay",
+    "Зареєструйся і пройди верифікацію",
+    "Оформи «Кредитку» і витрать з неї 100 грн кредитних грошей: отримаєш 250 грн",
+    "Нема кредитного ліміту? Зроби першу оплату фіолетовою карткою NovaPay (можна поповнити мобільний): отримаєш 100 грн"
+   ],
+   "note": "250 грн за витрату 100 грн з кредитного ліміту, 100 грн за першу оплату звичайною карткою.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/f0/8a/9af08ac4-f40d-aafe-8087-a2982cb4c2ab/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6449020548",
+   "ref": "https://invite.novapay.ua/8CcbEZOC",
+   "age": 18
+  },
+  {
+   "id": "bankkd",
+   "name": "Банк КД",
+   "app": "bank.kd (Клірингов Дім)",
+   "cat": "spend",
+   "catText": "Витратити від 300 грн",
+   "bonus": 200,
+   "bonusText": "200 грн",
+   "inviter": "до 200 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови bank.kd",
+    "Зареєструйся і пройди верифікацію",
+    "Оформи картку банку",
+    "Зроби покупки карткою на загальну суму від 300 грн (онлайн або в магазині)",
+    "200 грн прийдуть на бонусний рахунок, вивести можна будь-коли"
+   ],
+   "note": "Бонус нараховується за перше виконання умови. Перекази, поповнення мобільного, гаманців, зняття готівки й ставки в суму 300 грн не рахуються.",
+   "src": "https://clhs.com.ua/ua/referalna-prohrama",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/ad/d1/30add1f9-241b-c8d7-e032-f4af69cab10d/AppIcon-0-0-1x_U007ephone-0-1-85-220.jpeg/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6743709304",
+   "ref": "https://bankkd.flku.dev/referrer/A34Pk",
+   "age": 18
+  },
+  {
+   "id": "obank",
+   "name": "O.Bank",
+   "app": "O.Bank UA",
+   "cat": "spend",
+   "bonus": 500,
+   "bonusText": "до 500 грн",
+   "inviter": "до 500 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови O.Bank",
+    "Зареєструйся і активуй O.Картку",
+    "Протягом 30 днів після активації зроби хоча б одну покупку від 500 грн",
+    "Отримаєш 500 грн, якщо картка з кредитним лімітом, або 200 грн без ліміту"
+   ],
+   "note": "Код реферера, якщо застосунок попросить: 94229581.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e5/c2/12e5c275-52b2-bf12-d2d5-b50043502b02/ic_app_default-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1585185939",
+   "ref": "https://lnk.obank.com.ua/r/SgAgHp?promokod=94229581&referer_id=1440402",
+   "age": 18
+  },
+  {
+   "id": "caplus",
+   "name": "CA+ (Креді Агріколь)",
+   "app": "CA+ Digital bank",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови CA+",
+    "Відкрий картку та активуй її",
+    "Протягом 30 днів розрахуйся карткою на суму від 100 грн",
+    "100 грн прийдуть на твій рахунок"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/15/73/381573dc-de91-408f-1f60-8ce44ea26f25/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1490851662",
+   "ref": "https://caplusapp.credit-agricole.ua/api/v1/rfcsv/mobile-app/referral?referralCode=LSSLXLQY4T",
+   "age": 18
+  },
+  {
+   "id": "pumb",
+   "name": "ПУМБ",
+   "app": "PUMB",
+   "cat": "tx",
+   "bonus": 500,
+   "bonusText": "до 500 грн",
+   "inviter": "до 300 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови застосунок ПУМБ",
+    "Зареєструйся і відкрий картку",
+    "Оплати нею покупку від 100 грн",
+    "Отримаєш бонус до 500 грн"
+   ],
+   "note": "Додатково за картку: 300 грн за «Все можу» онлайн з кредитним лімітом, 100 грн за «Все можу» без ліміту або за дебетову «Все карта». Повні правила акції є на сайті ПУМБ.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/71/88/7e7188c3-8ae6-96f0-7e5e-67a29f056ea3/AppIcon-prod-0-0-1x_U007ephone-0-1-0-P3-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1373626840",
+   "ref": "https://pumb.onelink.me/Jrxy/s6zxwgz7",
+   "age": 18
+  },
+  {
+   "id": "myraif",
+   "name": "MyRaif (Райффайзен)",
+   "app": "MyRaif",
+   "cat": "reg",
+   "bonus": 600,
+   "bonusText": "до 600 грн",
+   "inviter": "до 600 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови MyRaif",
+    "Відкрий рахунок і картку",
+    "У розділі «Кешбек» одразу з'явиться 200 грн",
+    "Розрахуйся власними коштами від 200 грн (ще +300 грн) або кредитними від 100 грн (ще +400 грн)"
+   ],
+   "note": "Разом до 600 грн: 200 грн за відкриття картки і до 400 грн за першу оплату.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/82/56/428256f7-4bf8-6974-54f5-4cb291f7b13f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1582978231",
+   "ref": "https://mrf-static.apps.raiffeisen.ua/v1/member-get-member?adj_t=1s492itc_1szn7s6p&ref_id=15459674&adj_deep_link=app%3A%2F%2Fmember-get-member?label=ref_id15459674",
+   "age": 18
+  },
+  {
+   "id": "globus",
+   "name": "Глобус Банк",
+   "app": "GlobusPlus",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "100 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови GlobusPlus",
+    "Зареєструйся в застосунку",
+    "Зроби першу покупку карткою GlobusPlus",
+    "100 грн прийдуть на рахунок кешбеку картки"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/00/b4/cb00b43e-b5c1-93c3-5e0d-2d83d9c76edb/AppIcon_prod-0-0-1x_U007epad-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1511896208",
+   "ref": "https://glpls.onelink.me/h7dY/542zgvoj",
+   "age": 18
+  },
+  {
+   "id": "vst",
+   "name": "ВСТ Банк (Восток)",
+   "app": "VST bank",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "100 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови VST bank",
+    "Зареєструйся і відкрий Картку з кешбеком",
+    "Зроби будь-яку першу оплату карткою",
+    "100 грн нарахують після першої оплати"
+   ],
+   "note": "Для підприємців: за відкриття рахунку ФОП «Онлайн» бонус 500 грн.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/40/a8/6640a8f7-1fd9-00c8-10a5-08e0c1fc6fd0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1564426981",
+   "ref": "https://bv.onelink.me/clX0/uqjti2v1Mk",
+   "age": 18
+  },
+  {
+   "id": "abank",
+   "name": "А-Банк",
+   "app": "àbank24",
+   "cat": "reg",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови àbank24",
+    "Оформи картку, це займе близько 5 хвилин",
+    "Отримай 100 грн"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/96/21/8b/96218b14-76a4-2e51-584f-108f6ca84024/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1261267716",
+   "ref": "https://link.a-bank.com.ua/ixOm8HIf",
+   "age": 14
+  },
+  {
+   "id": "izibank",
+   "name": "izibank",
+   "app": "izibank",
+   "cat": "reg",
+   "bonus": 150,
+   "bonusText": "до 150 грн",
+   "inviter": "до 150 грн",
+   "steps": [
+    "Встанови izibank саме за моїм посиланням",
+    "Зареєструйся і пройди верифікацію",
+    "Активуй картку",
+    "Отримаєш 150 грн за картку з кредитним лімітом або 50 грн без ліміту на кешбек-рахунок"
+   ],
+   "note": "Бонусом ще +3 000 izi-балів для колеса призів (бали діють до 31.12).",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/af/43/76af4385-5875-e311-c0d9-35f502758efd/AppIconFortuneWheel-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1539286439",
+   "ref": "https://izibank.com.ua/r/ygVX",
+   "age": 18
+  },
+  {
+   "id": "inzhur",
+   "name": "Inzhur (Інжур)",
+   "app": "Inzhur",
+   "cat": "reg",
+   "bonus": 404,
+   "bonusText": "404 грн",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови Inzhur",
+    "Пройди верифікацію через Дію",
+    "Протягом наступного робочого дня отримаєш 35 подарункових сертифікатів фонду Inzhur REIT (близько 404 грн)",
+    "Вже наступного місяця прийдуть перші дивіденди"
+   ],
+   "note": "Inzhur це не банк, а застосунок для інвестицій у нерухомість.",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/18/5e/64185e09-bdd9-3a2a-cbd9-8adc9ec3aa79/AppIcon-prod-0-0-1x_U007emarketing-0-11-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6752851214",
+   "ref": "https://www.inzhur.reit/r/Ryi0RkomxUvAxm_piGLAw",
+   "sub": "35 сертифікатів Inzhur REIT",
+   "age": 16
+  },
+  {
+   "id": "monobank",
+   "name": "monobank",
+   "app": "monobank",
+   "cat": "reg",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": null,
+   "steps": [
+    "Встанови monobank за моїм посиланням",
+    "Зареєструйся, це займе близько 5 хвилин",
+    "Отримай картку monobank",
+    "Отримай 100 грн"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/08/d1/c108d140-5cac-f1d2-2eba-f002b8f63431/monoAppLogo-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1287005205",
+   "ref": "https://monobank.ua/r/AZTXAE",
+   "age": 16
+  },
+  {
+   "id": "sense",
+   "name": "Sense Bank",
+   "app": "Sense SuperApp",
+   "cat": "reg",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "sub": "бонусами Cash'u",
+   "inviter": null,
+   "steps": [
+    "Встанови Sense SuperApp за моїм посиланням",
+    "Зареєструйся і оформи картку Sense (можна з кредитним лімітом до 50 000 грн)",
+    "Отримай 100 бонусів Cash'u"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/e5/64/a1e5644e-3be9-9f9e-64b1-fe2666f0061d/AppIcon-0-1x_U007ephone-0-1-0-85-220-0.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1494135206",
+   "ref": "https://app.sensebank.ua/gxhue",
+   "age": 18
+  },
+  {
+   "id": "rozetka",
+   "name": "Rozetka Card",
+   "app": "ROZETKA",
+   "cat": "reg",
+   "bonus": 200,
+   "bonusText": "200 грн",
+   "sub": "бонусних гривень",
+   "inviter": null,
+   "steps": [
+    "Онови застосунок Rozetka до останньої версії (або встанови його і знову перейди за посиланням)",
+    "Перейди за моїм посиланням",
+    "Оформи картку Rozetka, це займе близько 5 хвилин",
+    "Встанови PIN-код і зайди в банкінг: отримаєш 200 бонусних гривень"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d7/91/a3/d791a32d-4146-3e94-6acb-85b97601da98/AppIcon-0-0-1x_U007epad-0-1-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id740469631",
+   "ref": "https://rozetka.com.ua/ua/rozetka-card/main?code=4YM2pvGD",
+   "age": 18
+  }
+ ]
+}

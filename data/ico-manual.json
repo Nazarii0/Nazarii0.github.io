@@ -1,0 +1,192 @@
+{
+ "_note": "Перевірені вручну продажі. Парсер (scripts/ico/parser.py) додає їх до автоматичних і рахує профіт за живою ціною. price_usd: фактична ціна за 1 акцію/токен з комісією платформи. ath: підтверджена джерелом пікова ціна після продажу (парсер бере більшу з неї і свічок бірж). keep_days: скільки днів показувати після завершення (за замовчуванням 45). sources: звідки взято цифри.",
+ "items": [
+  {
+   "id": "manual-townsquare-legion",
+   "name": "TownSquare",
+   "ticker": "TOWN",
+   "category": "RWA",
+   "sale": "Legion Sale",
+   "kind": "ICO",
+   "platform": "Legion",
+   "via": "Legion",
+   "status": "upcoming",
+   "fdv": "≈$90M (ще не підтверджено)",
+   "vesting": "50% на TGE, решта через 6 місяців (за попередніми даними)",
+   "funding": "$16.25M",
+   "investors": [
+    "WLFI",
+    "OKX Ventures",
+    "Animoca Ventures",
+    "Auros Ventures",
+    "Amber Group"
+   ],
+   "desc": "Legion анонсував продаж токенів TownSquare: протокол токенізації реальних активів (приватне кредитування). Дати й ціну ще не оголосили, слідкуй за Legion.",
+   "url": "https://x.com/legiondotcc/status/2128508991537836127",
+   "sources": [
+    "https://x.com/legiondotcc/status/2128508991537836127",
+    "https://www.chaincatcher.com/en/article/2310042"
+   ]
+  },
+  {
+   "id": "manual-anthropic-bitget",
+   "name": "Anthropic",
+   "ticker": "rANT",
+   "stock": "ANT",
+   "category": "Токенізоване IPO",
+   "sale": "Bitget IPO Prime",
+   "kind": "IPO",
+   "platform": "Bitget IPO Prime",
+   "via": "Bitget",
+   "start": "2026-11-05T00:00+00:00",
+   "end": "2026-11-18T12:00+00:00",
+   "price": "$83 + 5% (VIP +12%)",
+   "price_usd": 87.15,
+   "goal": "$200 M (публічний пул)",
+   "max": "$25,000",
+   "currency": "USDT",
+   "alloc": "VIP 10.06% · публічний 1.3%",
+   "alloc_note": "видали 153 774 акції (~$12.8 млн), решту повернули 19–20 листопада",
+   "fee": "5% (VIP-раунд 12%)",
+   "desc": "IPO Anthropic на Nasdaq за ціною $83. Bitget видавав токен rANT, забезпечений акцією 1:1. VIP-раунд 5–9 листопада, публічний з 10 листопада.",
+   "url": "https://www.bitget.com/campaigns/anthropic-ipo",
+   "sources": [
+    "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
+    "https://crypto.news/bitget-anthropic-pre-ipo-rant-token-subscriptions/"
+   ]
+  },
+  {
+   "id": "manual-anthropic-gate",
+   "name": "Anthropic",
+   "ticker": "ANT",
+   "stock": "ANT",
+   "category": "Токенізоване IPO",
+   "sale": "Gate IPO",
+   "kind": "IPO",
+   "platform": "Gate",
+   "via": "Gate",
+   "end": "2026-11-18T12:00+00:00",
+   "price": "$83",
+   "price_usd": 83,
+   "raised": "152 M USDT заявок",
+   "currency": "USDT",
+   "alloc": "5.03%",
+   "alloc_note": "видали 92 100 акцій (~7.64 млн USDT) пропорційно до заявок",
+   "fee": "невідома (у профіті не врахована)",
+   "desc": "IPO Anthropic на Nasdaq за ціною $83. Gate розподілив акції пропорційно сумі заявки.",
+   "url": "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
+   "sources": [
+    "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short"
+   ]
+  },
+  {
+   "id": "manual-anthropic-kraken",
+   "name": "Anthropic",
+   "ticker": "ANTx",
+   "stock": "ANT",
+   "category": "Токенізоване IPO",
+   "sale": "Kraken xStocks IPO Access",
+   "kind": "IPO",
+   "platform": "Kraken (xStocks)",
+   "via": "Kraken",
+   "end": "2026-11-18T17:00+00:00",
+   "price": "$83 + 5%",
+   "price_usd": 87.15,
+   "currency": "USDT",
+   "alloc": "≈2–4%",
+   "alloc_note": "попит перевищив пропозицію в 9+ разів, частину заявки видали, решту повернули без комісії",
+   "fee": "5% спред",
+   "access": [
+    "KYC",
+    "Є обмеження за країнами"
+   ],
+   "desc": "IPO Anthropic через xStocks на Kraken: токен ANTx, забезпечений акцією 1:1. Недоступно для США.",
+   "url": "https://support.kraken.com/articles/anthropic-ipo-access",
+   "sources": [
+    "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
+    "https://www.rootdata.com/news/837426"
+   ]
+  },
+  {
+   "id": "manual-anthropic-walt",
+   "name": "Anthropic",
+   "ticker": "ANTx",
+   "stock": "ANT",
+   "category": "Токенізоване IPO",
+   "sale": "Telegram Wallet (Walt) IPO",
+   "kind": "IPO",
+   "platform": "Telegram Wallet (Walt)",
+   "via": "Telegram Wallet",
+   "end": "2026-11-18T17:00+00:00",
+   "price": "$83 + 5%",
+   "price_usd": 87.15,
+   "min": "10 USDT",
+   "currency": "USDT",
+   "alloc": "частково",
+   "alloc_note": "через xStocks: акції видали, невикористаний залишок автоматично повернули на баланс",
+   "fee": "5%",
+   "desc": "IPO Anthropic прямо в Telegram-гаманці Walt (раніше Wallet) через xStocks: токен ANTx, мінімальна заявка 10 USDT.",
+   "url": "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/",
+   "sources": [
+    "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/"
+   ]
+  },
+  {
+   "id": "manual-anthropic-binance",
+   "name": "Anthropic",
+   "ticker": "ANTx",
+   "stock": "ANT",
+   "category": "Токенізоване IPO",
+   "sale": "Binance Wallet IPO (xStocks)",
+   "kind": "IPO",
+   "platform": "Binance Wallet",
+   "via": "Binance",
+   "start": "2026-11-18T06:00+00:00",
+   "end": "2026-11-18T14:00+00:00",
+   "price": "$83 + 5%",
+   "price_usd": 87.15,
+   "goal": "$500 M (ліміт заявок)",
+   "min": "$100",
+   "max": "$20,000 (до $500,000 з Alpha Points)",
+   "currency": "USDC",
+   "alloc": "≈2 957 акцій на всіх",
+   "alloc_note": "на всіх учасників дали лише ~$245 тис., майже всі USDC повернули без комісії",
+   "fee": "5%",
+   "access": [
+    "Binance Alpha Points"
+   ],
+   "desc": "IPO Anthropic у Binance Wallet через xStocks. Алокація виявилась мізерною.",
+   "url": "https://news.bitcoin.com/exchanges/binance-wallet-500m-anthropic-ipo-xstocks-token-sale/",
+   "sources": [
+    "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short"
+   ]
+  },
+  {
+   "id": "manual-spacex-walt",
+   "name": "SpaceX",
+   "ticker": "SPCXx",
+   "stock": "SPCX",
+   "category": "Токенізоване IPO",
+   "sale": "Telegram Wallet (Walt) IPO",
+   "kind": "IPO",
+   "platform": "Telegram Wallet (Walt)",
+   "via": "Telegram Wallet",
+   "end": "2026-06-11T20:00+00:00",
+   "keep_days": 400,
+   "price": "$135",
+   "price_usd": 135,
+   "currency": "USDT",
+   "alloc": "60%",
+   "alloc_note": "у Walt видали 60% заявки, тоді як Bybit, Binance і Bitget свої продажі SpaceX скасували",
+   "fee": "не вказана (у профіті не врахована)",
+   "desc": "IPO SpaceX на Nasdaq 12 червня 2026 за ціною $135. Wallet у Telegram видав роздрібним учасникам 60% алокації.",
+   "url": "https://www.theblock.co/news/markets/2026-07-10-sk-hynixs-26-5-billion-us-listing-brought-to-telegram-users-via-xstocks-407923",
+   "sources": [
+    "https://www.theblock.co/news/markets/2026-07-10-sk-hynixs-26-5-billion-us-listing-brought-to-telegram-users-via-xstocks-407923",
+    "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/"
+   ],
+   "ath": 225.45,
+   "ath_where": "пік +67% до ціни IPO (за даними Walt)"
+  }
+ ]
+}

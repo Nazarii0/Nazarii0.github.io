@@ -1,0 +1,44 @@
+/* Телефони й планшети: меню зі стрілками і шкалою, компактні заголовки, перемикач теми внизу сторінки.
+   Змійка в меню працює і на комп'ютері, решта правил лише для вузьких екранів. */
+.navwrap{display:contents}
+.nav-arr,.nav-track{display:none}
+@media(max-width:980px){
+  .navwrap{display:block;position:relative;order:3;flex-basis:100%;width:100%}
+  header nav#nav{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  /* стрілки по краях меню: показують, що далі є ще розділи */
+  .nav-arr{display:grid;place-items:center;position:absolute;top:0;bottom:8px;width:44px;border:0;padding:0;cursor:pointer;color:var(--ink);z-index:2;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+  .nav-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(0,0,0,.8))}
+  .nav-arr.r{right:-4px;justify-items:end;background:linear-gradient(90deg,transparent,var(--hdr) 60%)}
+  .nav-arr.l{left:-4px;justify-items:start;background:linear-gradient(270deg,transparent,var(--hdr) 60%)}
+  .nav-arr.r svg{animation:navNudge 1.6s ease-in-out infinite}
+  .navwrap.at-start .nav-arr.l,.navwrap.at-end .nav-arr.r,.navwrap.fits .nav-arr{opacity:0;pointer-events:none}
+  @keyframes navNudge{50%{transform:translateX(4px)}}
+  /* шкала під меню: де ти зараз у списку розділів */
+  .nav-track{display:block;position:relative;height:4px;margin:6px 2px 0;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .nav-track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--cta);will-change:transform}
+  .navwrap.fits .nav-track{visibility:hidden}
+}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.nav-arr.r svg{animation:none}header nav#nav{scroll-behavior:auto}}
+@media(max-width:600px){
+  .ph{margin-bottom:16px}
+  .ph>div:first-child{padding-right:38px}
+  .ph .sub{font-size:15px}
+  body{height:auto;min-height:100%}
+  .themesw{position:static!important;align-self:center;margin:6px auto 18px}
+  .visits-box{position:static;align-items:center;margin:14px auto 0;width:max-content}
+  .ev{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+  .ev-time{display:flex;align-items:baseline;gap:8px;font-size:15px}
+  .ev-time small{margin-top:0}
+  .ic-pop{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;translate:-50% -50%;width:min(440px,92vw)!important;max-height:84vh}
+}
+/* Лінія-змійка між кнопками меню (у синій темі червона): на комп'ютері й телефоні */
+header nav#nav{position:relative;gap:12px}
+@media(min-width:981px) and (max-width:1180px){header nav#nav{gap:8px}}
+header nav#nav a{position:relative;z-index:1}
+header nav#nav a.on{box-shadow:none;background:rgba(255,255,255,.14)}
+.nav-weave{display:block;position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.nav-weave path{fill:none;stroke:var(--cta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--cta) 60%,transparent))}
+@media(max-width:980px){
+  header nav#nav{gap:14px;padding:7px 4px 9px}
+  .nav-arr{bottom:12px}
+}

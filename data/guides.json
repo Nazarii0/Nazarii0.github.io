@@ -1,0 +1,15 @@
+{
+  "soft": [
+    {
+      "id": "tg-mailer",
+      "icon": "🤖",
+      "name": "Бот для розсилки в Telegram",
+      "app": "Мій софт · Telegram-бот",
+      "desc": "Робить розсилки в Telegram за тебе. Спробуй затестити безкоштовно!",
+      "tag": "Безкоштовний тест",
+      "url": "https://t.me/vudacha_klucha_bot?start=site",
+      "urlText": "Відкрити бота",
+      "video": "https://youtu.be/9QTC4FgwMzQ"
+    }
+  ]
+}

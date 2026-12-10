@@ -1,0 +1,159 @@
+{
+ "order": [
+  "fxtwitter",
+  "syndication",
+  "nitter:nitter.tiekoetter.com",
+  "nitter:xcancel.com",
+  "nitter:nitter.net",
+  "nitter:nitter.poast.org",
+  "nitter:nitter.privacydev.net",
+  "nitter:lightbrd.com",
+  "nitter:nitter.space",
+  "nitter:nuku.trabun.org",
+  "nitter:nitter.kuuro.net",
+  "nitter:nitter.catsarch.com",
+  "nitter:nitter.privacyredirect.com",
+  "nitter:nitter.tux.pizza",
+  "nitter:nitter.lucabased.xyz"
+ ],
+ "accounts": {
+  "binance": {
+   "tried": "2026-12-10T16:44:08Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 11,
+   "at": "2026-12-10T16:44:09Z",
+   "errors": []
+  },
+  "okx": {
+   "tried": "2026-12-10T16:44:17Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 15,
+   "at": "2026-12-10T16:44:18Z",
+   "errors": []
+  },
+  "Bybit_Official": {
+   "tried": "2026-12-10T16:44:26Z",
+   "ok": true,
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 11,
+   "at": "2026-12-10T16:44:27Z"
+  },
+  "bitgetglobal": {
+   "tried": "2026-12-10T16:44:34Z",
+   "ok": false,
+   "method": "syndication",
+   "posts": 0,
+   "at": "2026-12-10T13:44:15Z",
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: порожня стрічка"
+   ]
+  },
+  "kucoincom": {
+   "tried": "2026-12-10T16:14:22Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 15,
+   "at": "2026-12-10T16:14:23Z",
+   "errors": []
+  },
+  "gate": {
+   "tried": "2026-12-10T16:15:13Z",
+   "ok": true,
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 17,
+   "at": "2026-12-10T16:15:14Z"
+  },
+  "BingXOfficial": {
+   "tried": "2026-12-10T16:15:20Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 19,
+   "at": "2026-12-10T15:15:08Z",
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: порожня стрічка"
+   ]
+  },
+  "WhiteBit": {
+   "tried": "2026-12-10T16:15:28Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 19,
+   "at": "2026-12-10T16:15:29Z",
+   "errors": []
+  }
+ },
+ "deep_checked": "2026-12-10T11:13:59Z",
+ "methods": {
+  "fxtwitter": {
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "syndication": {
+   "ok": true,
+   "posts": 20,
+   "ms": 198
+  },
+  "nitter:nitter.tiekoetter.com": {
+   "ok": false,
+   "error": "порожня стрічка"
+  },
+  "nitter:xcancel.com": {
+   "ok": false,
+   "error": "HTTP Error 451: "
+  },
+  "nitter:nitter.net": {
+   "ok": false,
+   "error": "HTTP Error 410: Gone"
+  },
+  "nitter:nitter.poast.org": {
+   "ok": false,
+   "error": "<urlopen error [Errno -5] No address associated with hostname>"
+  },
+  "nitter:nitter.privacydev.net": {
+   "ok": false,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "nitter:lightbrd.com": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.space": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nuku.trabun.org": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.kuuro.net": {
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "nitter:nitter.catsarch.com": {
+   "ok": false,
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  "nitter:nitter.privacyredirect.com": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.tux.pizza": {
+   "ok": false,
+   "error": "<urlopen error timed out>"
+  },
+  "nitter:nitter.lucabased.xyz": {
+   "ok": false,
+   "error": "<urlopen error [Errno -2] Name or service not known>"
+  }
+ },
+ "ok": 7,
+ "total": 8
+}

@@ -1,0 +1,64 @@
+/* Сторінка «Календар»: події акцій бірж по днях (дані: data/calendar.json) */
+nav a.calbtn{display:inline-flex;align-items:center;gap:7px}
+nav a.calbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+nav a.calbtn b{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;display:inline-grid;place-items:center}
+.cal-days-wrap{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.cal-days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px;flex:1}
+.cal-days::-webkit-scrollbar{display:none}
+.cal-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:18px;font-weight:800;color:var(--ink)}
+.cal-arrow:hover{background:var(--soft)}
+.cd{flex:none;scroll-snap-align:start;width:76px;padding:10px 6px 9px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;justify-items:center;gap:2px;color:var(--ink);position:relative}
+.cd:hover{background:var(--soft)}
+.cd small{font-size:12px;font-weight:700;color:var(--mute);text-transform:lowercase}
+.cd b{font:800 22px/1.1 Unbounded,sans-serif}
+.cd .n{font-size:11.5px;font-weight:800;color:var(--mute);min-height:16px}
+.cd .dots{display:flex;gap:3px;height:6px}
+.cd .dots i{width:6px;height:6px;border-radius:50%}
+.cd.past{opacity:.55}
+.cd.today{border-color:var(--cta)}
+.cd.today small{color:var(--cta)}
+.cd.on{background:var(--ink);color:#0b0b0b;border-color:var(--ink);opacity:1}
+.cd.on small,.cd.on .n{color:#0b0b0b}
+.cd.empty .n{opacity:.4}
+.cal-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.cal-bar select{margin-left:auto;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-weight:700;font-size:14px;color:var(--ink)}
+.cal-bar select option{background:#151821}
+.chip .kd{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.cal-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.cal-day h3{font:800 24px/1.15 Unbounded,sans-serif;margin:0 0 4px}
+.cal-day .cnt{color:var(--mute);font-weight:600;margin:0 0 14px}
+.ev-list{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;border-left:4px solid var(--k)}
+.ev-time{font:800 17px/1.1 Unbounded,sans-serif;white-space:nowrap}
+.ev-time small{display:block;font:700 11.5px Manrope,sans-serif;color:var(--mute);margin-top:4px;white-space:normal}
+.ev-body{display:grid;gap:5px;min-width:0}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-kind{border-radius:99px;padding:3px 9px;font-weight:800;font-size:12px;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k);white-space:nowrap}
+.ev-ex{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.ev-ex .logo{width:22px;height:22px;border-radius:7px;font-size:10px}
+.ev-prize{font-weight:800;font-size:13px;color:var(--mute)}
+.ev h4{margin:0;font:700 15.5px/1.35 Manrope,sans-serif}
+.ev a.go{height:40px;padding:0 16px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:800;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.ev a.go:hover{background:var(--cta);color:var(--ctaInk);border-color:var(--cta)}
+.ev.done{opacity:.6}
+.cal-empty{border:1px dashed var(--line);border-radius:18px;padding:30px 18px;text-align:center;color:var(--mute)}
+.cal-empty button{margin-top:12px}
+.cal-side{position:sticky;top:96px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px;display:grid;gap:14px}
+.cal-side h4{margin:0;font:800 16px Unbounded,sans-serif}
+.up{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:var(--ink)}
+.up:first-of-type{border-top:0;padding-top:0}
+.up small{color:var(--mute);font-weight:700;font-size:12.5px}
+.up span{font-weight:700;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up em{font-style:normal;font-weight:800;color:var(--k)}
+.cal-legend{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.cal-legend div{display:flex;gap:8px;align-items:flex-start}
+.cal-legend i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+.pc-pay{font-size:12.5px;color:var(--mute);font-weight:700;margin-top:-2px}
+.pc-pay b{color:var(--blue)}
+@media(max-width:980px){.cal-main{grid-template-columns:1fr}.cal-side{position:static}}
+@media(max-width:600px){.ev{grid-template-columns:84px minmax(0,1fr);padding:12px}.ev-time{font-size:14px}.ev a.go{grid-column:1/-1;justify-content:center}.cal-arrow{display:none}.cd{width:64px}.cal-bar select{margin-left:0;width:100%}}
+[hidden]{display:none!important}
+@media(max-width:1440px) and (min-width:981px){header nav a{padding:10px 8px;font-size:15px}header .search input{width:150px}header .top{gap:14px}}
+@media(max-width:1260px) and (min-width:981px){header nav a.calbtn .t{display:none}header .search input{width:120px}header .right .pill{padding:0 16px}}
+@media(max-width:1100px) and (min-width:981px){header .right .pill{display:none}header .search input{width:130px}}
+.cal-side h4+div{margin-top:-4px}#calPay{padding-bottom:6px;border-bottom:1px solid var(--line)}

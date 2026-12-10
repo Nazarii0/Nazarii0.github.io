@@ -1,0 +1,48 @@
+/* Сторінка «ICO» */
+.ic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:1100px){.ic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.ic-grid{grid-template-columns:1fr}}
+.ic-card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.ic-card:hover,.ic-card:focus-visible{transform:translateY(-3px);border-color:rgba(255,255,255,.25);outline:none}
+.ic-top{display:flex;align-items:center;gap:12px}
+.ic-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.ic-logo.ph{display:grid;place-items:center;font:800 18px Unbounded;color:var(--ink)}
+.ic-name{display:flex;flex-direction:column;min-width:0}
+.ic-name b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-name small{color:var(--mute);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-kind{margin-left:auto;flex:none;border-radius:99px;padding:4px 11px;font-weight:800;font-size:12.5px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 45%,transparent)}
+.ic-when{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.ic-when i{width:8px;height:8px;border-radius:50%;background:var(--s);box-shadow:0 0 0 3px color-mix(in srgb,var(--s) 25%,transparent)}
+.ic-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic-f{background:var(--soft);border-radius:12px;padding:8px 11px;min-width:0}
+.ic-f span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ic-f b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic-go .pill{height:42px;justify-content:center;padding:0 12px}
+.ic-st i{width:8px;height:8px;border-radius:50%}
+.ic-note{color:var(--mute);font-size:13px;margin:18px 0 6px;max-width:900px}
+.ic-pop{position:fixed;z-index:60;max-height:min(70vh,640px);overflow:auto;background:#12141b;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.65);pointer-events:none;display:flex;flex-direction:column;gap:10px}
+.ic-pop[hidden]{display:none}
+.ic-pop.pinned{pointer-events:auto;border-color:var(--cta)}
+.ic-qh{display:flex;align-items:center;gap:10px}
+.ic-qh b{font-size:16px}
+.ic-qh .ic-kind{margin-left:auto}
+.ic-x{display:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-size:13px;flex:none}
+.ic-pop.pinned .ic-x{display:block}
+.ic-desc{margin:0;color:#d6d9e0;line-height:1.45;font-size:13.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ic-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+.ic-tab th{text-align:left;color:var(--mute);font-weight:700;padding:6px 10px 6px 0;width:40%;vertical-align:top;border-bottom:1px solid var(--line)}
+.ic-tab td{padding:6px 0;font-weight:700;border-bottom:1px solid var(--line)}
+.ic-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ic-links a:not(.pill){border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px;text-decoration:none;color:var(--ink)}
+.ic-links .pill{height:38px;font-size:13.5px;padding:0 16px}
+.ic-hint{margin:0;color:var(--mute);font-size:12px}
+.ic-pop:not(.pinned) .ic-hint::after{content:" Натисни «Швидкі деталі», щоб закріпити віконце і перейти за посиланням."}
+
+.ic-f em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ic-f.na b{color:var(--mute);font-weight:700}
+.ic-f.ok em{color:#34d399}
+.ic-f.warn em{color:var(--cta)}
+.ic-f.ic-soon b{color:var(--blue)}
+.ic-f.hot b,.ic-f.hot em{color:var(--red)}
+.ic-empty{grid-column:1/-1;line-height:1.55;max-width:760px}.ic-empty b{font-size:17px;color:var(--ink)}
