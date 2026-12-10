@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T16:44:06Z",
- "count": 167,
+ "generated": "2026-12-10T20:38:30Z",
+ "count": 164,
  "events": [
   {
    "id": "kucoin-355011:end",
@@ -12,7 +12,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$67 160",
+   "prize_usd_fmt": "$67 460",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -25,7 +25,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$61 670",
+   "prize_usd_fmt": "$59 140",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -38,7 +38,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$29 270",
+   "prize_usd_fmt": "$29 330",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -155,7 +155,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "type": "competition",
    "prize": "1 млн MMT",
-   "prize_usd_fmt": "$105 тис.",
+   "prize_usd_fmt": "$104 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6"
   },
   {
@@ -207,7 +207,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$1 480",
+   "prize_usd_fmt": "$1 490",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -220,7 +220,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$15 890",
+   "prize_usd_fmt": "$17 520",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -248,19 +248,6 @@
    "prize": "400 BNB",
    "prize_usd_fmt": "$178 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
-  },
-  {
-   "id": "bitget-12560603902250:start",
-   "promo": "bitget-12560603902250",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-12-03T16:00:00Z",
-   "approx": false,
-   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
-   "type": "airdrop",
-   "prize": "110 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603902250"
   },
   {
    "id": "binance-8a562dd74bcc47f7bd5bb20f655e037d:payout",
@@ -341,19 +328,6 @@
    "url": "https://www.bitget.com/support/articles/12560603901294"
   },
   {
-   "id": "bitget-12560603902386:start",
-   "promo": "bitget-12560603902386",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-12-07T06:00:00Z",
-   "approx": false,
-   "title": "Onchain trading challenge round 139 (BSC)—register and trade to share 50,000 USDT",
-   "type": "competition",
-   "prize": "50 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603902386"
-  },
-  {
    "id": "bitget-12560603902488:start",
    "promo": "bitget-12560603902488",
    "exchange": "Bitget",
@@ -363,7 +337,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "type": "airdrop",
    "prize": "8 300 UNI",
-   "prize_usd_fmt": "$31 890",
+   "prize_usd_fmt": "$31 510",
    "url": "https://www.bitget.com/support/articles/12560603902488"
   },
   {
@@ -545,7 +519,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "type": "competition",
    "prize": "1 млн MMT",
-   "prize_usd_fmt": "$105 тис.",
+   "prize_usd_fmt": "$104 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6"
   },
   {
@@ -558,7 +532,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$45 290",
+   "prize_usd_fmt": "$45 420",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -584,7 +558,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$58 480",
+   "prize_usd_fmt": "$58 980",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -610,7 +584,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$8 260",
+   "prize_usd_fmt": "$7 560",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -677,32 +651,6 @@
    "prize": "110 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902865"
-  },
-  {
-   "id": "bitget-12560603902386:end",
-   "promo": "bitget-12560603902386",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-10T16:00:00Z",
-   "approx": false,
-   "title": "Onchain trading challenge round 139 (BSC)—register and trade to share 50,000 USDT",
-   "type": "competition",
-   "prize": "50 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603902386"
-  },
-  {
-   "id": "bitget-12560603902250:end",
-   "promo": "bitget-12560603902250",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-10T16:00:00Z",
-   "approx": false,
-   "title": "Candybomb Carnival (Episode 19): Trade to share 110,000 USDT",
-   "type": "airdrop",
-   "prize": "110 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603902250"
   },
   {
    "id": "binance-dac02c6618d94057b46cceb12199a949:start",
@@ -869,7 +817,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$29 270",
+   "prize_usd_fmt": "$29 330",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -986,7 +934,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$61 670",
+   "prize_usd_fmt": "$59 140",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1051,7 +999,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "type": "airdrop",
    "prize": "8 300 UNI",
-   "prize_usd_fmt": "$31 890",
+   "prize_usd_fmt": "$31 510",
    "url": "https://www.bitget.com/support/articles/12560603902488"
   },
   {
@@ -1168,7 +1116,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$58 480",
+   "prize_usd_fmt": "$58 980",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -1181,7 +1129,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$58 480",
+   "prize_usd_fmt": "$58 980",
    "url": "https://www.bitget.com/events/candy-bomb"
   },
   {
@@ -1376,7 +1324,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$58 480",
+   "prize_usd_fmt": "$58 980",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -1389,7 +1337,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$15 890",
+   "prize_usd_fmt": "$17 520",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -1506,7 +1454,7 @@
    "title": "Spot Trading Tournament Season 13: Trade to Share Up to 1,000,000 MMT Token Vouchers",
    "type": "competition",
    "prize": "1 млн MMT",
-   "prize_usd_fmt": "$105 тис.",
+   "prize_usd_fmt": "$104 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/2e7517b6f18b4f719142a9618e20c1b6"
   },
   {
@@ -1558,7 +1506,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$45 290",
+   "prize_usd_fmt": "$45 420",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -1833,6 +1781,19 @@
    "prize": "500 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/stock-buzz-ai-season-share-up-to-500-000-usdt--art392cb599e3b3/"
+  },
+  {
+   "id": "bitget-12560603896813:end",
+   "promo": "bitget-12560603896813",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-31T15:59:00Z",
+   "approx": false,
+   "title": "USDGO HodlerYield holding rewards promotion extended through December 31",
+   "type": "airdrop",
+   "prize": "20 млн USDGO",
+   "prize_usd_fmt": "$20 млн",
+   "url": "https://www.bitget.com/support/articles/12560603896813"
   },
   {
    "id": "bitget-campaign-fc653d42e69044158dff66f0438ba1b7:end",
