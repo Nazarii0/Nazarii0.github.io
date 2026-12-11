@@ -376,9 +376,9 @@
   {
    "id": "transfergo",
    "name": "TransferGo",
-   "app": "TransferGo + картка Kolo",
+   "app": "+ картка Kolo",
    "cat": "reg",
-   "catText": "Реєстрація + переказ 55 €",
+   "catText": "Реєстрація + переказ",
    "bonus": 840,
    "bonusText": "$20",
    "sub": "одразу + $15 за друга",
