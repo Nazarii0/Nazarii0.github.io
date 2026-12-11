@@ -23,7 +23,8 @@
       <div class="bn-row"><div><b>Ти отримаєш</b><span>${esc(c.bonusText)}</span></div><div><b>Умова</b><span>${esc(c.catText || "—")}</span></div></div>
       <div><h5>Що зробити</h5><ol>${(c.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
       ${c.note ? `<p class="bn-note">${esc(c.note)}</p>` : ""}
-      <div class="bn-links">${(c.links && c.links.length ? c.links : [{ t: "Забрати", url: link(c) }]).map(l => a(l.url, "pill", esc(l.t) + " →")).join("")}</div>`;
+      <div class="bn-links">${(c.links && c.links.length ? c.links : [{ t: "Забрати", url: link(c) }]).map(l => a(l.url, "pill", esc(l.t) + " →")).join("")}</div>
+      <a class="bn-chat" href="https://t.me/+Um1iJJX9Kmw3Mjdi" target="_blank" rel="noopener">💬 Щось незрозуміло? Запитай у чаті →</a>`;
     p.querySelector(".bn-x").onclick = close;
     p.querySelectorAll('a[href^="#"]').forEach(x => x.addEventListener("click", close));
     document.body.append(bg, p);
@@ -37,6 +38,7 @@
     .then(d => {
       list = d.cards || [];
       feed.innerHTML = `<div class="bn-grid">${list.length ? list.map(card).join("") : `<div class="pr-empty">Картки скоро зʼявляться</div>`}</div>
+        <a class="bn-chat big" href="https://t.me/+Um1iJJX9Kmw3Mjdi" target="_blank" rel="noopener"><b>💬 Щось незрозуміло?</b><span>Запитай у чаті мого каналу, підкажемо →</span></a>
         <p class="bn-fine">Умови картки час від часу міняються, перед реєстрацією перевір їх у застосунку.</p>`;
     })
     .catch(() => { feed.innerHTML = `<div class="pr-empty">Не вдалося завантажити список. Онови сторінку.</div>`; });

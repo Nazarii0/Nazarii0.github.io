@@ -50,3 +50,9 @@
 .bn-age.young{border-color:var(--grn);color:var(--grn)}
 .bn-grid{padding-top:11px}
 .bn-grid{row-gap:22px}
+/* посилання на чат каналу: у віконці деталей і під списком */
+.bn-chat{display:block;text-align:center;font-weight:800;font-size:14px;color:var(--blue);text-decoration:none;padding:10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--blue) 50%,transparent)}
+.bn-chat:hover{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.bn-chat.big{margin-top:20px;max-width:860px;text-align:left;padding:14px 18px;border-radius:16px;border-style:solid;background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.bn-chat.big b{display:block;font-size:16px;color:#fff}
+.bn-chat.big span{font-size:14.5px}

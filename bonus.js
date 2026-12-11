@@ -31,6 +31,7 @@
     feed.innerHTML = `${tb ? "" : banner}<div class="bn-bar">${chips}</div>
       <div class="bn-grid">${list.length ? list.map(card).join("") : `<div class="pr-empty">У цій категорії поки нічого нема</div>`}</div>
       ${tips.length ? `<div class="bn-tips"><h3>Поради</h3><ol>${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>` : ""}
+      <a class="bn-chat big" href="https://t.me/+Um1iJJX9Kmw3Mjdi" target="_blank" rel="noopener"><b>💬 Щось незрозуміло?</b><span>Запитай у чаті мого каналу, підкажемо →</span></a>
       <p class="bn-fine">Умови банки час від часу міняють, перед реєстрацією перевір їх у застосунку. Бонуси оподатковуються (ПДФО і військовий збір).</p>`;
   };
   const close = () => document.querySelectorAll(".bn-pop,.bn-pop-bg").forEach(e => e.remove());
@@ -44,7 +45,8 @@
       <div class="bn-row"><div><b>Ти отримаєш</b><span>${esc(b.bonusText)}</span></div><div><b>Категорія</b><span>${cat ? esc(b.catText || cat.n) : "Скоро"}</span></div></div>
       <div><h5>Що зробити</h5><ol>${(b.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
       ${b.note ? `<p class="bn-note">${esc(b.note)}${b.src ? ` <a href="${esc(b.src)}" target="_blank" rel="noopener">Джерело</a>` : ""}</p>` : ""}
-      ${b.links && b.links.length ? `<div class="bn-links">${b.links.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join("")}</div>` : `<a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`}`;
+      ${b.links && b.links.length ? `<div class="bn-links">${b.links.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join("")}</div>` : `<a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`}
+      <a class="bn-chat" href="https://t.me/+Um1iJJX9Kmw3Mjdi" target="_blank" rel="noopener">💬 Щось незрозуміло? Запитай у чаті →</a>`;
     p.querySelector(".bn-x").onclick = close;
     document.body.append(bg, p);
   };
