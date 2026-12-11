@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T20:39+00:00",
- "count": 11,
+ "generated": "2026-12-11T11:33+00:00",
+ "count": 12,
  "sources": {
   "ICO Drops": {
    "ok": true,
@@ -34,7 +34,7 @@
   },
   "Telegram Wallet": {
    "ok": true,
-   "count": 0,
+   "count": 1,
    "link": "https://t.me/s/walt_news"
   },
   "Перевірені вручну": {
@@ -97,6 +97,60 @@
    "sale_url": "https://sale.allox.ai/",
    "url": "https://icodrops.com/allox/",
    "via": "ICO Drops",
+   "premarket": null,
+   "spot": null,
+   "profit_x": null,
+   "profit_src": null,
+   "ath": null,
+   "why": "великий майданчик"
+  },
+  {
+   "id": "telegram-wallet-what-was-your-2026-like",
+   "name": "What was your 2026 like?",
+   "ticker": null,
+   "logo": null,
+   "category": "",
+   "sale": "Telegram Wallet (Walt)",
+   "kind": "ICO",
+   "platform": "Telegram Wallet (Walt)",
+   "status": "upcoming",
+   "when_txt": "",
+   "start": "2026-12-18T23:59+00:00",
+   "end": "2026-12-25T23:59+00:00",
+   "price": null,
+   "price_usd": null,
+   "goal": null,
+   "raised": null,
+   "goal_usd": null,
+   "tokens": null,
+   "tokens_pct": null,
+   "valuation": null,
+   "fdv": null,
+   "mcap": null,
+   "roi": null,
+   "chain": null,
+   "vesting": null,
+   "tge": null,
+   "tge_status": null,
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
+   "currency": "USDT",
+   "min": null,
+   "max": null,
+   "access": [],
+   "funding": null,
+   "investors": [],
+   "desc": "This year was one to remember: new highs and sharp drops, the largest IPO in history, a new name for Walt and our own app. But what was it like for you? Tell us in the comments what you achieved in 2026, what you went through, and who you'd like to thank and why. Any story counts. We'll randomly pick 20 participants and send each of them $27 in USDT , in honor of the upcoming 2027. How to join: ● Share your story in the comments under this post ● Add the hashtag #WaltRecap2026 🗓 Entries are open until December 18, 23:59 UTC , and winners will be announced by December 22. One comment per…",
+   "links": {},
+   "sale_url": "https://t.me/walt_news/949",
+   "url": "https://t.me/walt_news/949",
+   "via": "Telegram Wallet",
+   "alloc": null,
+   "stock": null,
    "premarket": null,
    "spot": null,
    "profit_x": null,
@@ -184,7 +238,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$157.17 M",
-   "mcap": "$122.68 M",
+   "mcap": "$122.93 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -612,8 +666,8 @@
    "tokens": null,
    "tokens_pct": null,
    "valuation": null,
-   "fdv": "$776.2 M",
-   "mcap": "$122.58 M",
+   "fdv": "$792.9 M",
+   "mcap": "$137.41 M",
    "roi": null,
    "chain": "Binance",
    "vesting": null,
@@ -622,7 +676,7 @@
    "listing": {
     "date": null,
     "q": null,
-    "state": null,
+    "state": "done",
     "where": "Binance"
    },
    "funding": null,
@@ -644,20 +698,29 @@
    "sale_url": "https://x.com/BinanceWallet/status/2115345773865181458",
    "url": "https://icodrops.com/predict/",
    "via": "ICO Drops",
-   "premarket": [
+   "premarket": null,
+   "spot": [
     {
-     "venue": "Gate Pre-Market",
-     "price": 0.7754
+     "venue": "Binance",
+     "price": 0.8328
     },
     {
-     "venue": "KuCoin Pre-Market",
-     "price": 0.7701
+     "venue": "KuCoin",
+     "price": 0.8394
+    },
+    {
+     "venue": "Gate",
+     "price": 0.837
+    },
+    {
+     "venue": "BingX",
+     "price": 0.8576
     }
    ],
-   "spot": null,
    "profit_x": null,
    "profit_src": null,
-   "ath": null,
+   "ath": 0.8849,
+   "ath_where": "Gate",
    "why": "великий майданчик"
   },
   {
