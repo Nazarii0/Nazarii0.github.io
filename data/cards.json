@@ -1,0 +1,35 @@
+{
+ "_як_редагувати": "Розділ «Криптокарти». Кожна картка: name, app, bonusText (що отримаєш), sub (дрібний підпис), catText (умова), steps (кроки), note (примітка), icon (іконка з App Store), store, ref (реф-посилання для кнопки «Забрати»), links (додаткові кнопки у віконці), age.",
+ "updated": "2026-12-11",
+ "cards": [
+  {
+   "id": "kolo",
+   "name": "Kolo",
+   "app": "Kolo Wallet",
+   "bonusText": "$20",
+   "sub": "за витрату $100 карткою",
+   "catText": "Витратити $100",
+   "steps": [
+    "Зареєструйся в Kolo за моїм посиланням (кнопка «Забрати»)",
+    "Пройди верифікацію (KYC) і випусти картку Kolo",
+    "Витрать $100 карткою: покупки або переказ через TransferGo",
+    "$20 прийдуть тобі на картку"
+   ],
+   "note": "Потрібен саме новий акаунт. Комбо: зареєструйся ще й у TransferGo і перекажи з картки Kolo 55 € другу, тоді забереш $20 від TransferGo і цей переказ зарахується для бонусу Kolo. Інструкція в розділі «Виводні $».",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/df/3d/51/df3d5149-25ab-ee10-42ce-bf86f8d29137/Placeholder.mill/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6740210180",
+   "ref": "https://get.kolo.xyz/p764968",
+   "links": [
+    {
+     "t": "Забрати картку Kolo",
+     "url": "https://get.kolo.xyz/p764968"
+    },
+    {
+     "t": "Комбо з TransferGo: ще +$20",
+     "url": "#bonus"
+    }
+   ],
+   "age": 18
+  }
+ ]
+}

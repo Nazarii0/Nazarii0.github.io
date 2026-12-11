@@ -22,7 +22,7 @@
 | `#home` | Головна «Раді тебе бачити!» | заглушка з посиланнями |
 | `#bonus` | Виводні $ за реєстрацію | **працює** (`bonus.js/.css`, `data/bonus.json`, правиться вручну: реф-посилання в полі `ref`, іконки з App Store) |
 | `#abuse` | Абуз | заглушка |
-| `#cards` | Криптокарти | заглушка |
+| `#cards` | Криптокарти | **працює** (`cards.js`, стилі з `bonus.css`, `data/cards.json`, правиться вручну) |
 | `#promo` | Промки | **працює** (`promos.js/.css`, `data/promos.json`) |
 | `#calendar` | Календар подій бірж | **працює** (`calendar.js/.css`, `data/calendar.json`) |
 | `#ico` | ICO / IDO / токенізовані IPO | **працює** (`ico.js/.css`, `data/ico.json`) |
