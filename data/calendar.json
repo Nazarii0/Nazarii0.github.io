@@ -1,20 +1,7 @@
 {
- "generated": "2026-12-11T11:31:24Z",
+ "generated": "2026-12-12T05:45:35Z",
  "count": 161,
  "events": [
-  {
-   "id": "kucoin-361772:start",
-   "promo": "kucoin-361772",
-   "exchange": "KuCoin",
-   "kind": "start",
-   "at": "2026-11-27T12:00:00Z",
-   "approx": false,
-   "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
-   "type": "airdrop",
-   "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$29 460",
-   "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
-  },
   {
    "id": "okx-tg-7445:end",
    "promo": "okx-tg-7445",
@@ -155,7 +142,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$1 380",
+   "prize_usd_fmt": "$1 340",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -168,7 +155,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$14 530",
+   "prize_usd_fmt": "$11 770",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -194,7 +181,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -285,7 +272,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "type": "airdrop",
    "prize": "8 300 UNI",
-   "prize_usd_fmt": "$31 510",
+   "prize_usd_fmt": "$31 610",
    "url": "https://www.bitget.com/support/articles/12560603902488"
   },
   {
@@ -454,7 +441,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "type": "competition",
    "prize": "8 млн SENT",
-   "prize_usd_fmt": "$197 тис.",
+   "prize_usd_fmt": "$206 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a"
   },
   {
@@ -467,7 +454,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$41 570",
+   "prize_usd_fmt": "$36 030",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -480,7 +467,7 @@
    "title": "STRN Spot Trading Competition: Share 1.8M STRN!",
    "type": "competition",
    "prize": "1.8 млн STRN",
-   "prize_usd_fmt": "$154 тис.",
+   "prize_usd_fmt": "$134 тис.",
    "url": "https://t.me/OKXAnnouncements/7461"
   },
   {
@@ -493,7 +480,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$53 720",
+   "prize_usd_fmt": "$46 490",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -519,7 +506,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$7 190",
+   "prize_usd_fmt": "$5 720",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -532,7 +519,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8"
   },
   {
@@ -558,7 +545,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -610,7 +597,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "type": "airdrop",
    "prize": "3 млн ZETA",
-   "prize_usd_fmt": "$80 760",
+   "prize_usd_fmt": "$79 140",
    "url": "https://t.me/OKXAnnouncements/7464"
   },
   {
@@ -692,6 +679,19 @@
    "url": "https://www.bitget.com/support/articles/12560603900606"
   },
   {
+   "id": "bitget-campaign-0a2717c1f8294aa09eecb05731e14e7a:end",
+   "promo": "bitget-campaign-0a2717c1f8294aa09eecb05731e14e7a",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-12T23:59:00Z",
+   "approx": false,
+   "title": "⏳ Last 24 Hours: Share Your Bitget AI Experience & Win!",
+   "type": "other",
+   "prize": "1 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/campaigns/0a2717c1f8294aa09eecb05731e14e7a"
+  },
+  {
    "id": "binance-5cc98c2c05994a828b152be4232a3913:end",
    "promo": "binance-5cc98c2c05994a828b152be4232a3913",
    "exchange": "Binance",
@@ -701,7 +701,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Hong Kong Stocks on Binance ” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 210",
+   "prize_usd_fmt": "$6 280",
    "url": "https://www.binance.com/en/support/announcement/detail/5cc98c2c05994a828b152be4232a3913"
   },
   {
@@ -765,7 +765,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$29 460",
+   "prize_usd_fmt": "$24 290",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -869,7 +869,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$57 140",
+   "prize_usd_fmt": "$58 000",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -934,7 +934,7 @@
    "title": "Bitget PoolX is listing Bitget BTC (BGBTC): Lock BGBTC get 8,300 UNI airdrop",
    "type": "airdrop",
    "prize": "8 300 UNI",
-   "prize_usd_fmt": "$31 510",
+   "prize_usd_fmt": "$31 610",
    "url": "https://www.bitget.com/support/articles/12560603902488"
   },
   {
@@ -947,7 +947,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "type": "competition",
    "prize": "8 млн SENT",
-   "prize_usd_fmt": "$197 тис.",
+   "prize_usd_fmt": "$206 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a"
   },
   {
@@ -1051,7 +1051,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$53 720",
+   "prize_usd_fmt": "$46 490",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -1077,7 +1077,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8"
   },
   {
@@ -1246,7 +1246,7 @@
    "title": "CandyBomb x STRN: Trade to share 625,000 STRN",
    "type": "airdrop",
    "prize": "625 000 STRN",
-   "prize_usd_fmt": "$53 720",
+   "prize_usd_fmt": "$46 490",
    "url": "https://www.bitget.com/support/articles/12560603902711"
   },
   {
@@ -1259,7 +1259,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$14 530",
+   "prize_usd_fmt": "$11 770",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -1441,7 +1441,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -1454,7 +1454,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$41 570",
+   "prize_usd_fmt": "$36 030",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -1532,7 +1532,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Hong Kong Stocks on Binance ” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 210",
+   "prize_usd_fmt": "$6 280",
    "url": "https://www.binance.com/en/support/announcement/detail/5cc98c2c05994a828b152be4232a3913"
   },
   {
@@ -1610,7 +1610,7 @@
    "title": "Spot Trading Tournament Season 15: Trade to Share Up to 8,000,000 SENT Token Vouchers",
    "type": "competition",
    "prize": "8 млн SENT",
-   "prize_usd_fmt": "$197 тис.",
+   "prize_usd_fmt": "$206 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/42161ade98b0410aa927ec09f984810a"
   },
   {
@@ -1792,7 +1792,7 @@
    "title": "Spot Trading Tournament Season 16: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$177 тис.",
+   "prize_usd_fmt": "$179 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/ed219baf24d3420cac0e15f53d87f4c8"
   },
   {

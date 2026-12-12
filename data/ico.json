@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11T11:33+00:00",
- "count": 12,
+ "generated": "2026-12-12T05:47+00:00",
+ "count": 13,
  "sources": {
   "ICO Drops": {
    "ok": true,
@@ -238,7 +238,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$157.17 M",
-   "mcap": "$122.93 M",
+   "mcap": "$130.84 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -333,6 +333,68 @@
    "profit_src": null,
    "ath": null,
    "why": "перевірено вручну"
+  },
+  {
+   "id": "icodrops-zoth-icm-on-sonar",
+   "name": "Zoth",
+   "ticker": "ZOTH",
+   "logo": null,
+   "category": "DeFi",
+   "sale": "ICM on Sonar",
+   "kind": "ICM",
+   "platform": "Sonar",
+   "status": "ended",
+   "when_txt": "Nov 29, 2026",
+   "start": null,
+   "end": "2026-11-29T12:00+00:00",
+   "price": "$0.18",
+   "goal": null,
+   "raised": null,
+   "goal_usd": null,
+   "tokens": null,
+   "tokens_pct": null,
+   "valuation": "$180 M",
+   "fdv": null,
+   "mcap": null,
+   "roi": null,
+   "chain": "Ethereum",
+   "vesting": null,
+   "tge": null,
+   "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
+   "funding": "$21.5 M",
+   "investors": [
+    "Momentum 6",
+    "Outlier Ventures",
+    "Borderless Capital",
+    "More Details"
+   ],
+   "desc": "Registration and KYC opened November 4; review runs November 30-December 4, with allocation on December 5. TGE is targeted for Q1 2027; no exact date is confirmed. Participants choose Platinum ($0.18; $180M FDV), Gold ($0.135; $135M FDV), or Silver ($0.09; $90M FDV), with different unlock schedules. The displayed price, valuation and TGE unlock refer to Platinum. The dates identify calendar days; an exact closing hour is not confirmed. Reference option: Platinum, 35% at TGE, 2-month cliff, then 5-month linear vesting. Gold: 25% at TGE, 3-month cliff, then 6 months. Silver: 15% at TGE, 6-month cliff, then 6 months. Security history: QuillAudits reported approximately $8.4M lost after a deploy",
+   "currency": "USDC / USDT on Ethereum",
+   "min": null,
+   "max": null,
+   "access": [
+    "KYC",
+    "Реєстрація заздалегідь"
+   ],
+   "links": {
+    "website": "https://zoth.io/",
+    "twitter": "https://twitter.com/zothdotio"
+   },
+   "sale_url": "https://sale.zoth.io/",
+   "url": "https://icodrops.com/zoth/",
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null,
+   "profit_x": null,
+   "profit_src": null,
+   "ath": null,
+   "why": "великий майданчик"
   },
   {
    "start": null,
@@ -666,8 +728,8 @@
    "tokens": null,
    "tokens_pct": null,
    "valuation": null,
-   "fdv": "$792.9 M",
-   "mcap": "$137.41 M",
+   "fdv": "$811.5 M",
+   "mcap": "$129.84 M",
    "roi": null,
    "chain": "Binance",
    "vesting": null,
@@ -702,24 +764,24 @@
    "spot": [
     {
      "venue": "Binance",
-     "price": 0.8328
+     "price": 0.8384
     },
     {
      "venue": "KuCoin",
-     "price": 0.8394
+     "price": 0.8331
     },
     {
      "venue": "Gate",
-     "price": 0.837
+     "price": 0.833
     },
     {
      "venue": "BingX",
-     "price": 0.8576
+     "price": 0.8268
     }
    ],
    "profit_x": null,
    "profit_src": null,
-   "ath": 0.8849,
+   "ath": 0.9605,
    "ath_where": "Gate",
    "why": "великий майданчик"
   },
