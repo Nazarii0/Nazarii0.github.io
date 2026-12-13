@@ -1,57 +1,208 @@
 {
- "generated": "2026-12-12T21:58:01Z",
+ "generated": "2026-12-13T09:34:49Z",
  "count": 109,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 40,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 62,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 45,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 45,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
-   "count": 19,
-   "checked": "2026-12-12T21:58:01Z",
+   "count": 20,
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 7,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 11,
-   "checked": "2026-12-12T21:58:01Z",
+   "checked": "2026-12-13T09:34:49Z",
    "link": "https://whitebit.com/promotions"
   }
  },
  "items": [
+  {
+   "id": "kucoin-tgc-kucoin_news-37577",
+   "exchange": "KuCoin",
+   "title": "HALFWAY THROUGH. STILL LOUDER THAN EVER!",
+   "type": "airdrop",
+   "type_uk": "Аірдроп / клейм",
+   "free": false,
+   "min_cost": {
+    "usd": 10.0,
+    "by": "volume_fut"
+   },
+   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
+   "excerpt": "CyberRock has hit the halfway mark, but we’re nowhere near the final song.",
+   "prize": "20 000 USDT",
+   "prize_usd": 20000.0,
+   "prize_usd_fmt": null,
+   "start": null,
+   "deadline": null,
+   "published": "2026-12-13T08:04:02Z",
+   "url": "https://www.kucoin.com/campaigns/CyberRock?utm_source=CyberRock&amp;amp;utm_medium=Community&amp;amp;utm_campaign=CyberRock",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": null,
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": 200,
+    "single": true,
+    "share": false
+   },
+   "per_user": null,
+   "via": "telegram",
+   "community": true,
+   "activity_slug": null,
+   "image": "https://cdn5.telesco.pe/file/CZudliujz00bqekLTvXE5LoMHZQv091wRyjza-NRWrmSpJ9_lmHZ0uzZpR7rm7KSDV2_1CuQyfqFvuuaS2y4yK-v9aKhTqfM1EBXNo3ETUnJyhWpTLT-HPCeA40j_Dw4jE__dSUoKklyqTWq5t3v299tCsZUEAtI5BzJdv_-ElJIXplTgnuS25qsOViHGs5y4Nm2YcRjuL-xeaJAhGLHmA2qKcmxhoekDtvDK6IRZvdSh1YscY176Oh3KTPcjPwybJBxGCtSyvQBpyUqP-ZP-ev8fRsMr-oVKFwxp7MThHFXRmuti57fR0laadt7bJjfwwcIvuEJcfsNKysUA6EPTQ.jpg",
+   "first_seen": "2026-12-13T09:34:49Z",
+   "work": "core",
+   "status": "active"
+  },
+  {
+   "id": "kucoin-tgc-kucoin_news-37571",
+   "exchange": "KuCoin",
+   "title": "☃️ LET THE SNOWBALLS FLY. LET THE REWARDS ROLL!",
+   "type": "competition",
+   "type_uk": "Торговий турнір",
+   "free": false,
+   "min_cost": null,
+   "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
+   "excerpt": "The snowball fight is on! Bring your trading energy and join the race for 100 USDT.",
+   "prize": "200 $",
+   "prize_usd": null,
+   "prize_usd_fmt": null,
+   "start": null,
+   "deadline": null,
+   "published": "2026-12-13T03:03:36Z",
+   "url": "https://www.kucoin.com/campaigns/Winter_Trader_Bootcamp?utm_source=Winter_Trader_Bootcamp&amp;amp;utm_medium=Community&amp;amp;utm_campaign=Winter_Trader_Bootcamp",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": null,
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": 200,
+    "single": true,
+    "share": false
+   },
+   "per_user": null,
+   "via": "telegram",
+   "community": true,
+   "activity_slug": null,
+   "image": "https://cdn5.telesco.pe/file/Dl4DGb86iXMnWqSXiVau-vAPqueKXhAqOpn84MbziyXjevS1iHxZa2o98PT25CuizcoIXsOpSPrVDFvf3DspyGL1cnDwrEVt9S0GwXc4MAZhEc2cMadaKHqgA0XB8IGC1GfkTxpoN3Lk55DfDuXgk6lXZ2brVPPLvY3m9LaaE5xjTh0DtO5Z88o_YXAQRuFNc5T1XUwfRLqQZ4LN7hrhRH4XiWRrxa1GlgVk8vCKRd3Mju91XgPBrof8j9EQMIFAQOBtsiSKHZ3st7RYqC1yu9jAlDs4kwoaQ4f4uQSyw16XjI6zxSopNMB9GvtfUoGKQkI5MY9ZYqs2WBpRS_bemw.jpg",
+   "first_seen": "2026-12-13T09:34:49Z",
+   "work": "core",
+   "status": "active"
+  },
+  {
+   "id": "bitget-12560603902986",
+   "exchange": "Bitget",
+   "title": "Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion",
+   "type": "earn",
+   "type_uk": "Earn / стейкінг",
+   "free": false,
+   "min_cost": {
+    "usd": 50000.0,
+    "by": "deposit"
+   },
+   "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
+   "excerpt": "Bitget Earn is launching a limited-time high-yield Simple Earn promotion for rSPCX. During the promotion period, all users who subscribe to Flexible Simple Earn for rSPCX can earn",
+   "prize": null,
+   "prize_usd": null,
+   "prize_usd_fmt": null,
+   "start": "2026-12-15T11:00:00Z",
+   "deadline": "2026-12-21T11:00:00Z",
+   "published": "2026-12-12T18:00:00Z",
+   "url": "https://www.bitget.com/support/articles/12560603902986",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": {
+    "min": 6.8,
+    "max": 20.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "потрібен чистий депозит на біржу"
+    ],
+    "lines": [
+     "8% APR . Promotion details are as follows:",
+     "Earn 8% APR on rSPCX: Limited-Time High-Yield Promotion"
+    ],
+    "label": "від 6.8 до 20% APR"
+   },
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": null,
+    "single": false,
+    "share": true
+   },
+   "per_user": null,
+   "via": "official",
+   "community": false,
+   "activity_slug": null,
+   "image": null,
+   "first_seen": "2026-12-13T09:34:49Z",
+   "work": "extra",
+   "status": "upcoming"
+  },
   {
    "id": "kucoin-tgc-kucoin_news-37570",
    "exchange": "KuCoin",
@@ -226,7 +377,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/LMxigRvxzrw-Z1aT6eWctRGbuTq-4nNIzCZov3M6xCXncDymWW3LwmIaZ9sUfUEAXE0c-dVC3CUQhzAfDbLYnySKrqdpyIlWlDZZ-vhUPUetY9vuiwiNmehqPux-W8OLYSkDr6Xe4-9W18i_lorvQSiWS5hYjChjlLBBrMUiSb-fEpJGCnYLJoktLDxc6SIe_Cg0hFNTd4GX3PhLBqLqcN0Ncxo7PUt3n3ORH6NiYmHtD52AmBp1esry_MrvpR2oPbHlIDLt1QC9osk9SL9E3Vkavu0kHrG9s23p4CLQ_hotPEwri-vriw9m4Lt6uwS_yEL8TQ6kpmtuMW7AD5TAPg.jpg",
+   "image": "https://cdn5.telesco.pe/file/IDxtvZpOC2SLx0RY0jcESM_Qm9czS1F1OU8elJD_aq10mnoysdZZD_vIMf8RPWz0fZe6KSqQp67iLMiFyRztksFdtCzkto182v56TRsUq9et7aRN3bqHWNgSoPtskuQasf5zPE2FQ8MF2KF0DyM2KLLTKXZw3nG8iEm6OwL1yYTinDoJUDhixTiD48xdQQjqsNuPrk1mxQzQBkPh6q5uAkvu--zckAKhwkvoRXg5fXIcEqezzO2nbosLcw0c-wA4puxMW56lr1Otkfh58LaZxx1JKhpyUJPPs6Ba4PS3LtO_JBOxbSRN433tI7wVrkOvAjgK1KVDXPwuWqOn7_6yzg.jpg",
    "first_seen": "2026-12-12T21:58:01Z",
    "work": "core",
    "status": "active"
@@ -277,7 +428,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/bJdXvknJasIl6ls8Koj1c04iUsTJabn0Qtk6WSF5Yb0-S4uSKPglhYZemOeC2ld3f0DCWTlZEXcxSSskqIUaoLbZ8QCl96Tb_XgOyQQRG-OmfTmeAxw0PISNaSZgPloiivjJv3SmXH2KLK871Ov2Lm2xbvGgqz-SlR-h2o76ISupAJNFxQyWGDM3nNMAUGJMjXkbkow01nH1MMBEza3LZVqsgFYyqqemOgPqgts-lGXT4JbiB5wS1dBy3_vCPR3q6ACFUZP4NwQMsmkRW1ePMXMAWVVG8lnmD-b5avBzeoXstTNcCvAJnfzaVFrIn12h8XHbVcOeHc0LyR-2Ueaorg.jpg",
+   "image": "https://cdn5.telesco.pe/file/fi45s4DPK2GCbbF-urvpLC6OsJruBQ0KxUwnHz-ZrFZB3W4WDq3rn9GQRd54uf0jDVKnmtTxV0B1aSiTpimEV8G5HahGSe7JQnAaNjTS9vunr9NrxOQYvBaABlYVzD7XkEQjBXnkvRp3qgqI_9rxaSYSTYIu2XTJFrlTootAIV6Fc0OKwO5GUZ2hP6ewnhPGyrSywjkVWDMzJcMXOeSxhthMb4tsYX3U6u-OmjKCAruLLP_VFOXkYcly7mXJN1bt1-2hTOfnX94fPFWRwNpGST4rPvz11tFh3RNT9csciM2ZPPN_QxOQmf_-m5Uni-vHkM7ompf0XAegBrM_QoRH5Q.jpg",
    "first_seen": "2026-12-12T21:58:01Z",
    "work": "core",
    "status": "active"
@@ -317,7 +468,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/uEbt64qEFboDXITYoSb1SOZ_Aqowb5o5KUGoAR-Ak-nH5sr6NDzBXlfa-30s5hSO314pLNCeTO8uSiAQ7jltpWXU9OTPpw7kQU819dHNg-oevs51s0f-moTHFkF-6j4I0iUH7A3hmh7eCSdNNVE-7Q6JIUU5EYarj0Uic0jvdR6MabXI-TF8TPWxcBg0Wy50HC3n30Bt40Hiho5UMFwwM7EXGBzk_gspbIczcQAHanSvU7PSmcYvzU6trIuKOfvxFBD9_Aajz6mQC9aYOvxNm3PkVg5gJZqgUhCpXf3WWCfns5wbAR6E33AZ0tYDObKst_PHbihm6mFP3lN0NAQbOg.jpg",
+   "image": "https://cdn5.telesco.pe/file/arm-X4Wv3kbUiMK6mbvi1QCa-Q5GPjRN5o4h0pf7Ozlml0lH4nhzYAp627q-iqeN8vrde90HJ6YWF7vAiOJWWqsrer_WS3jjHip6B0qQgq95ABnw0MDtRxShXBpR7_Ii8dyIBMVZ_ByKxY6hEXlOMM5x3gFq8tu4uUFRSk6UNQ92MPetcnRYkh12efhI34A0t8IJC4v0m9y9o8uPneceht8G-v7QFWENOFbkLg0cJDep6c6f6hRdKq-hpgRYmBI3R2PeuRWCHRVS3VbqnlClwgpDcC-Ih5UhaS-vzU-Gb2V2sf5xKWlsFrAVOh3pLgU62VrXP-V90KtYwqRMKXvWbw.jpg",
    "first_seen": "2026-12-12T21:58:01Z",
    "work": "hide",
    "status": "ending"
@@ -366,49 +517,6 @@
    "community": true,
    "activity_slug": null,
    "image": "https://pbs.twimg.com/media/HY_ECX_bMAABXiL.jpg",
-   "first_seen": "2026-12-12T05:45:35Z",
-   "work": "core",
-   "status": "active"
-  },
-  {
-   "id": "kucoin-tgc-kucoin_news-37552",
-   "exchange": "KuCoin",
-   "title": "Day 2: Make a 200 USDT net deposit into Copy Trading today for 1 Futures Lucky Draw entry.",
-   "type": "airdrop",
-   "type_uk": "Аірдроп / клейм",
-   "free": false,
-   "min_cost": {
-    "usd": 1.0,
-    "by": "volume_fut"
-   },
-   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
-   "excerpt": "New to KuCoin? Complete your first 100 USDT Futures trade to unlock a 20 USDT Airdrop Position (up to 2 USDT withdrawable).",
-   "prize": "200 USDT",
-   "prize_usd": 200.0,
-   "prize_usd_fmt": null,
-   "start": null,
-   "deadline": null,
-   "published": "2026-12-11T16:04:31Z",
-   "url": "https://www.kucoin.com/competition/futures_proof_TisSeason261210?tabKey=6b17b101cc43ce0007f13de5&amp;amp;subTabKey=6b17b101cc43ce0007f13de7&amp;amp;moduleKey=6b17b101cc43ce0007f13de9",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": null,
-   "per_user": null,
-   "via": "telegram",
-   "community": true,
-   "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/kGQ1IVGeK7HmBgRwxxyVE7Mf6OONpijhE1i4aCbz7Hc3CXKn8KxtXcdhEueOiqA0WUND1EYGh577tu1K80FzTDjE2-vbUPrtPQ94ncU_Cn5KI6GnUKSAWpfWLPY6UsL3asKouLhDTuYTC_1QS53v1Z8PJM9Exwex8q6IMIF_GT9B1QY0lCOqRX4mYWTJahmmFtRTfcs7zCJtIPaak14GsGQZaEl2E78El7438eJokwFWj8DUmI9quCOpRa0fXMgCp83blSYsEgY_g2jpjiUz-HpCwO3zUSvwmFBNbeIEHy0ynxHjQ_UwZ4iktJ044R3ijMxV0-6aPrsSVcXg2SUnAw.jpg",
    "first_seen": "2026-12-12T05:45:35Z",
    "work": "core",
    "status": "active"
@@ -489,7 +597,7 @@
    "community": true,
    "activity_slug": null,
    "image": "https://cdn4.telesco.pe/file/TsKMIGhzQvd4YegGuRDoCtq8baZel89l-rREuOvzjQ6P90AYFVPu5cXTllS-twWKuvru8DuLhjIuMy4KivpB_WqeFrpdh1ZK_eFKh_6VBEE2ZfJt6sDfggQK0ROKKAoIoywBRghvDHhbiJygpphlyPq1WDqLWD1Wbdgy4Xev_CDtxOCCOF1J9fQl0MOg1nb7BowuLa8i6ooMUdTy_vo_MNuw2UmD_mF1VUl81bUuDx74fHNfTeGAzWB98higdSmh7d-arRv8ox0nMJga74ruTL35j1FY08zYJIPY6XRaDar7c4oOo0i5t_pPlY0HAAm95nJp8fQpADRnjGe16uH_hw.jpg",
-   "first_seen": "2026-12-12T21:58:01Z",
+   "first_seen": "2026-12-13T09:34:49Z",
    "work": "core",
    "status": "active"
   },
@@ -532,46 +640,6 @@
    "first_seen": "2026-12-12T05:45:35Z",
    "work": "core",
    "status": "active"
-  },
-  {
-   "id": "bitget-campaign-0a2717c1f8294aa09eecb05731e14e7a",
-   "exchange": "Bitget",
-   "title": "⏳ Last 24 Hours: Share Your Bitget AI Experience & Win!",
-   "type": "other",
-   "type_uk": "Акція",
-   "free": false,
-   "min_cost": null,
-   "summary": "Акція біржі: деталі й умови за посиланням.",
-   "excerpt": "Your final chance to share feedback on Bitget AI products, from GetAgent to Agent Hub, and win a share of 1,000 USDT . 📈",
-   "prize": "1 000 USDT",
-   "prize_usd": 1000.0,
-   "prize_usd_fmt": null,
-   "start": null,
-   "deadline": "2026-12-12T23:59:00Z",
-   "published": "2026-12-11T12:02:50Z",
-   "url": "https://www.bitget.com/campaigns/0a2717c1f8294aa09eecb05731e14e7a",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": null,
-   "per_user": null,
-   "via": "telegram",
-   "community": true,
-   "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/M21voUZj6u4xdF1AbnU_bWil-KwOJyPsmC2_u5vG9qeYQgmEtiJihyBYgV4fiWcAdXxO-ikSLXpQV7OI13-cAcUoR-e7C9Nrd1BIJxMcqOwNxw58yZdkOU7owiD4QZNUPgFymalQKGi9SXWQybSV3BATHazlvaaVOx2zNvP5N2h41CHzIhl_V15JgYVrQEaPYVYkhpzuf9s53oz3BsKAv6-5CDr9T1WhH9G40OMhIR4VM7-Q4zv3paccoA4Vzr9ckZ4dNBPWpFMrFM09_5WSK3iDz6_v4DjdDoo9QzL8fqALimjUe4yG0JI8uIC_yz8BcM6Rcrsc64-S4s_BdVXrmw.jpg",
-   "first_seen": "2026-12-07T18:58:34Z",
-   "work": "core",
-   "status": "ending"
   },
   {
    "id": "bitget-tgc-bitget_ukraine-4264",
@@ -741,7 +809,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/Dsr-jOVxLpLFv_FxdSFZe3lAnaB1hVfqPvDGWf6XZ_yK0GAT63sgn6NIcXoKwuO8sHCe8pZBgiH5ZHpHp7yWYrwLElzb0JFSlGAoCFBBB1U_jUmYmCZI8ryMOYT5MuY-YUnwZh1dyh40udoqkYxjJDq2R4L0981WfOnRQ6yQndC8x7ddpNfjbBjGf2GExmoLgQub1YGHN_pu5HtiZLMsG0Gt3So6aNQC496c_Wip2LWkv94-t9f72gV6OH0XHrqhQQJpcBwuJxHz7FPmQCXs27x0hGG6XAEGyN0dnBRj0vj_FTSxQVwW2Zu8rHfkYBd06qgPu5Bamp9or0hgIEnqoQ.jpg",
+   "image": "https://cdn5.telesco.pe/file/tyLWD2SOr1ZpRx-Dz_ZEDKojO-I7G4O7XAQSy-H0UZd6XAA5CdFYddUONi8DguPVY6WIvbip32SqWD2hmbPd8yQpLU0xqzYZbD9nWhujM3G1a_A_cp3wO8ALIuvsg21CrGWubjgohQLRpK-X-2LiLUX61Y_ahuzCODiWdWP9M7SjdygSo42iEh1Jlx_zmmqEYnfcEO8cGrNqQ2g4V5ZRn-LCE5sO07n9rJK_o_Mvq-A2GO31vrmvCFybqBXzOxQLVOEoqKwGYiu3UUBeRmz-08QWv1pcOOZSEP9g3jq3j1w9Fu91V4voB4iOMLT_yt7fmbjqDwkaVevKgvEBZ0kRVA.jpg",
    "first_seen": "2026-12-11T11:31:24Z",
    "work": "extra",
    "status": "active"
@@ -781,7 +849,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn4.telesco.pe/file/AQikei2uUISQxnF4tJMvl5PqMy6jKH1RCSuQpQOlOHrdMzVIGooZn44QFx8ZqLp-Jc2Ej0lKWpnG0F2jD1EWIyOpH_ls_agl7V1WjIehiCaJGoRea3rNNqc45Z7GBCJS5lJz5OVNHip_6CBhboYoiQvRrsAQUzdMlwCd9469Ju8QpFSRSlwDfKlox5c8lYgnF-nH--eF6EPbPvg9oCjD2VBcJD1vXDMAR_J7sMynsBbq6ZzS-bwfk4D2ZyAPFHijDwnkoKhy1Hm_Wt8b2T7VMlPry3YTAfegYOkKgU6AV9TxMdcwVS2tkXfRykWn90RHQ-ZPnRdZefQMLzRk1BcejA.jpg",
+   "image": "https://cdn4.telesco.pe/file/lm_5V4WOuXXRuWdeDQaW-pHiqsKuz3Mrnysc2SsDEmYvjnaM1P2aWBs3Lf65bDfUfuN2pllGhDDRoDnNxcNs5yBL-ORQLzTHnS6kb2mV2tgZFsTcyYLEVYKx6RynjKjTzt1808FXsjLSwRBiKIRd8JQYkaeaeg2YZ1JN4zijPvEPvvb2qRyLxFHugT-FP641J7gq-98xrN-U-SnxZfT3rDDxO1OBYhnuzyztKJsz29ZvBM_q2-oWuQlelAAuAwQX6cr4zsFd5abPCb59ZyCx0gyu2b4WsdBhXW0cURLVqqhkJj7broQx1Ih-dMlDqwNhZbe1O68LRrgr-eIRng5soA.jpg",
    "first_seen": "2026-12-11T11:31:24Z",
    "work": "core",
    "status": "active"
@@ -851,8 +919,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "📅 Campaign Period: Dec 11–17, 2026, 14:00 (UTC+8)",
    "prize": "3 млн ZETA",
-   "prize_usd": 78990.0,
-   "prize_usd_fmt": "$78 990",
+   "prize_usd": 76200.0,
+   "prize_usd_fmt": "$76 200",
    "start": "2026-12-11T06:00:00Z",
    "deadline": null,
    "published": "2026-12-11T06:00:27Z",
@@ -875,7 +943,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/jHbb05xdocbQvr_RzRA32BsLaryixewdZuvwGUrRoPvn12V71XKiM5LYI0HahsNyU2l3A3ovuxWEQPfl9C3fBOrszZJY33v09OJaAQ4v5QZw0e9bb-HFswwpTt3mAWljUL8n1LPStRsMsgJw1PNFm7qzEkpwg1-P32S5-uyyOy-fUSyHql_s8NHLglmyNl--f8hEFsh63PrdUftDfFPB5PBUqPjY71wck_C3PZDa46V7hFor1c686di5oa9egmh2t_HDc7ynbSYfz9W61DhE0cYaN-mIB2XN_JBZrUnCpWeUSTV8gvcmAYROaGbY4pi68CRKpzTHU55D-UsHjItsWQ.jpg",
+   "image": "https://cdn5.telesco.pe/file/ljX5kzcOtQs3oR-lfoc_o1RX0_3vhp7GnpydsWMCzIIqfgaII22PC0ofhZcYqLJc1c5EiYihmLC8Srvmo7A4zPb07eOjlKJgqMl8b4ye7-5ndGMGTeMe1n0hursWLrTZdXKieQ0AHimTx_a9y_uKD_P0lWg06wxc5X8d03OJm11yYa7dr8HBLmeuRNF0MeXEfu07MV-V7or0SA1DtF4BFtPfvA6aTvE118P01Dzf9D1zKSkyUpZrUCj0mihdDvS2JxACV7btUXun99681gcSCJcZlwxTFUhQH5DCKpentbx3pEuSvspre-u_BOuIJgmOTkizWZQSG9zchq_nC5hqWQ.jpg",
    "first_seen": "2026-12-11T11:31:24Z",
    "work": "core",
    "status": "active"
@@ -919,7 +987,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/jng748ntDCs6h5AwimsWyE1U6Z1JJdq9bcCEQEsz7h9uWFF8uPqnEV47fRBeKzRPH4vCcgOAUqdpbp9xIjqT0h8noNrveDuLKLXVKo56chi2e4CIxXW8NAnu9QnLHI8R-Oz0t2cAEhdkX2MimEIRHtYYcCwvdLsZUl18pxoxl1l7zGJpNAFSped1bLZvjK76mUBAnFOd1H-Di35aKqHNz28K-Ku0IZh58-NkSiBMYqEgC32v62IpuG-MI8RltCzrze3U6K82Y1npm3ISQJip9uQg4AFX80j_oqKZwDOJm0C6WGGCLoZ48dXhVrxcHhrTQFFoLIFj_1dJljWmzUIZ0Q.jpg",
+   "image": "https://cdn5.telesco.pe/file/A7wYQe1IG1BRHv-2IYdlGRX3f-z3DabDjNlYnJr5-GSanB0p-iG8Q44NL2YmTR0djSHgg1R3yA_EJgfwwsIMyeh3KpVZcnS7u33H-wD73dp5ZKZxDcOlqpf7ECmXRRkyKka31iif0GWC2-11GA0ZCyTpJUUUD7DyAx2lIt279IwopQvOQRdavJqAaBAFSyAOt0Mr-ANiJnVGOMZe90vhuX5YelY5zBLQWejnOXj6ZjyUMyG3ufJgl2oCwbLszYjHF8IS3v6BtXaKzGQTr9M_wJHZWwGiPrBrXioS-mc_4rREyLDY_SSHmEOWeHGJUljZQJybdizvTQdDzs7BVWLXrg.jpg",
    "first_seen": "2026-12-03T12:58:24Z",
    "work": "core",
    "status": "active"
@@ -966,7 +1034,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/XAxsNy7nsWL_-mETvA8doeCY-0pjQaCT4kJEpZSlHieu6nISv-cLB9MarifdZprHmLstyrGIEHqV7Jr8PRK243-xN8czifLrMzcCNpwj-fxi0uHWLhGXwrTEqjlU-yZTLPS7et6mkfy0nwIsRCh3NOgy7pZdXDCVn_z2ysMZ5oD4KCM3A1s3KQTpOdMiMr1UbILNdwdouUhE0at_WxDEKyPl7C9qX0UAczofP2KwVI100Fd_GMIXRf0VdwrI1M0M3n8RHnM6nl4Dw1rVOPBXGMm8GRd2mqIXKbZjaHw7lDuagUWK1b3Lh_sytexunSg0UTbjxSNjFKCeicLRmbxW2A.jpg",
+   "image": "https://cdn5.telesco.pe/file/LXmWlrwTdnoY21jOh9EFONpQuTiLxVZce6eH1i9MFhnXVBl7CCVhM5GNzKluork4NAqNt53_g-G_RZCZCEfiO5dLDWAV9QBW_e1mtf2t_FAma1lTQijNTBcrNgJfvsu135yeCj8D69NClh8Jy8eNpJDpM0lYoX1rj0Z1qLEfIyYK89x7WUSCtJRveHGjhxkBNuq5PqskrvF2XWtqpXMHLwOyp6SUIftEf5-y-fCXTp6NxvR6sJvpelxFXGoawYIiZoH6ZFVZsEXUmsNwuw2ENRDu8TwThqmeSQw9eLymwQkLPM1Px2vUJOLf5mEzxP4EPIXgAZIwRNzhT82A8ZRC9w.jpg",
    "first_seen": "2026-12-11T11:31:24Z",
    "work": "extra",
    "status": "active"
@@ -1022,7 +1090,7 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 17.12.2026 15:00 (за Києвом)",
    "prize": "500 STRN",
-   "prize_usd": 42.37,
+   "prize_usd": 42.23,
    "prize_usd_fmt": "$42",
    "start": null,
    "deadline": null,
@@ -1404,7 +1472,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn4.telesco.pe/file/bDHPrrDRDeswYslN2UN_fB9qiTb_ntC84hVtWBZ_1hq6xSZFZ2BEkYJyNSOKJoQw2ndUvD2m6QMRK7QbzR0wyRkP7p-Yc8Er_llGZmjUzLHOonB9zywDHB_tZmA2pNz0mazip-NbJ4S9hrWPT2L4YlmX0SbsND_HshCvbz0412mluiJAcbHsHYE9aJ3MweDLAO_chlvk4_K1K4Z6CXqv1lH-DR1BUKb6JHA5eLRXAlpQLtwxW1ASfGPaSfinXTW7VaPmk2NA63EqsXH2T5i1_Vh2eanUqjkop5oqYeVPzPvOcZsjUMQij0RRP99hae5yIBGOwi6HQ92-XeuBo68UXg.jpg",
+   "image": "https://cdn4.telesco.pe/file/W2E1wjSQOOtzOD3MHTvAYT70Ot-WwYV7PzD2jBn2hOu8hXs58d4kXOXLGZFi0IgZ-jxhH-7LCCbbiP103mGRRfmtUu3Ow54-pV381kN3UvpMwUk4wvlC1s868__o5HQVGSYCKcxifBtrBRFNWAmpFxi_w4k1fkOh6JUPihLvw-Ze7JSGU9rzbTu4ItgGnfWIRTppQjnUG_lhGAG9myECyxm2zPvkCtOg1Te6QlzpaohbytKtvyAdDHCodxlWzOsWpbkljYuLIj5C0irzXI07MtE33kLUr0IJfR7wp1inXZvXn0xs4_kbOOedMQ1fTCJyR13NEpxEe9_xyVZA7rEKLg.jpg",
    "first_seen": "2026-12-10T09:43:35Z",
    "work": "core",
    "status": "active"
@@ -1444,7 +1512,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn4.telesco.pe/file/SZD1zBHtee9un6Z3dh13q3RIw8hkDahk4Rk01Cthx91Ku0z7K3pr9WRsAZKoiG2fJFMOYUoSm9JIOf3weu2ZzcmagFAA-pbDpAD3wf80a8QYObm0SqFi8Hg9-NgDYtBPGz1qcx4CEjumdHRk36JmkTzrh46METRv-hTxhhBl6Aonjdny0h6JvozKIh_jSaRRPlnzYCNKFQyOLhxOXdf1-Aa2sLjaPEdkqAmbqcIU2kQXxN8bzH3ObVYRmVXVsMjAaUQkIKvr4Pt5Tt9SIYB1Jmq1le6KTf0GIjW5NQmYpyueFh36cPbhXZIBsDAMcW1o-Dg3SGzNqUZdhI7iMXqXWg",
+   "image": "https://cdn4.telesco.pe/file/Yrz5FXwArmTVIOyiyp-RLJ4-mGMM7Ti0Iu7G9-TygZillejIb9bmpOwbjOlKM7JELr4j2G5_-tJQAnUaOpyTH9VrLGW-5ol1YdpJMC59ouuutoCAIEw0WXrMNqrhAK9fEtHBARyYqt318kDglLuLZMVFvelsYFsTjmNVX3wrDFZ_gzjJmv_kfTuU9tQezu2i_mJe1fsPHkMU9fyIMNlTInWMAKKAfGlaSM_9tp93BKeIRCwYWR8xg_dE-UUhMCkgLAvB3yV-wOUkidAfVhfdrlvvi_HgBMMwxqWoiIIboocT1_RblUpDyb3uxNTRXnssqF5mrIGm0_MDCWj5pswKoA",
    "first_seen": "2026-12-10T09:13:34Z",
    "work": "core",
    "status": "active"
@@ -1463,7 +1531,7 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers!",
    "prize": "400 BNB",
-   "prize_usd": 180844.0,
+   "prize_usd": 181340.0,
    "prize_usd_fmt": "$181 тис.",
    "start": "2026-12-10T10:00:00Z",
    "deadline": "2026-12-17T10:00:00Z",
@@ -1595,8 +1663,8 @@
    "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
    "excerpt": "Binance Earn is excited to renew the campaign for KGST Simple Earn Flexible Products!",
    "prize": "100 000 KGST",
-   "prize_usd": 1125.3,
-   "prize_usd_fmt": "$1 130",
+   "prize_usd": 1125.0,
+   "prize_usd_fmt": "$1 120",
    "start": "2026-12-12T00:00:00Z",
    "deadline": "2027-01-10T23:59:00Z",
    "published": "2026-12-10T08:00:07Z",
@@ -1944,8 +2012,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Trade STRN on our DEX from now till Dec 11, 12pm UTC, and win from a 3.4M STRN prize pool when you rank amongst the top 8K traders by eligible trading volume.",
    "prize": "3.4 млн STRN",
-   "prize_usd": 287300.0,
-   "prize_usd_fmt": "$287 тис.",
+   "prize_usd": 287606.0,
+   "prize_usd_fmt": "$288 тис.",
    "start": null,
    "deadline": null,
    "published": "2026-12-10T01:45:53Z",
@@ -1968,7 +2036,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/EkPt1wlGCbISCgQcr5X-NUaNVsarqM549oy_VD3veBrIqGn_qSCQ8_aejb1xw-4VWy0IRn8StiZWNt6Aq73vQI7tZYwGJgEkzZrVRBOF_1dRvq1HCOlrDCts4JaRM3Uhqyo6VISxpPINWrVLEkIQxschk1H8LGeQlKuI5O5H_u4FQ8eXOIlIYkSipGu1cHH9hg3pitcIkkEV1EouaZFlxhbNFK9RKmGYGRVQIru0cY_6Mdm8Zu6BQwlIwE1zhJ1a0qVosImzTH3qUrCqO53dNe9W1A1oSWsgR-bXiX5VbjanCvfIdCqIP0QHmZBxXtC8rk6KH6Sh8CVgdIgbOuGmEg.jpg",
+   "image": "https://cdn5.telesco.pe/file/nOzEMg0WXXD1K1A96Nltv7fC8gHkuyEtZKcwsySTAyMdyt7YGZaZfRsTCqyriojqlZOkhyE-aplBEVQjGu7KqHvkkziVZVsFfDPKyq9uyCVJuYSOxQ8Je0RSSNNOHV4tflT-b3AOe1INw_KPKfRES7Fyz4xcN9p3a0f1XU-PuKtLsA7uafUZQETWQv_UEgxXQeK8e0nxUYLkJpo2AbDh6VuaShVOCsyzNGhEovGcrv4nlcrOUAnRR7FpyE_QNkAzo5F1BAkA8PXa3X0YMY4S29M2tgzPpwZ-ww1G0485Hv9SSwpa9-WI2EblYaCMdT2NDOpk-qXmZS3uKUT7lbgGOA.jpg",
    "first_seen": "2026-12-10T01:51:08Z",
    "work": "core",
    "status": "active"
@@ -1987,8 +2055,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "STRN spot trading campaign pool (new users only)",
    "prize": "625 000 STRN",
-   "prize_usd": 52843.75,
-   "prize_usd_fmt": "$52 840",
+   "prize_usd": 52952.5,
+   "prize_usd_fmt": "$52 950",
    "start": "2026-12-10T04:00:00Z",
    "deadline": "2026-12-17T04:00:00Z",
    "published": "2026-12-09T18:00:00Z",
@@ -2154,7 +2222,7 @@
    "community": true,
    "activity_slug": null,
    "image": "https://cdn4.telesco.pe/file/VP318ZptzNiloSLIXMbmaj-CvLxbm0wpOJ6Q15a5sNMx9BIPpjlBpOUwbPYWy5OszKU1TkvlR4tM-2S_Pao_xweUfkoTc_cHSseuKTsoG-8-fE7IxpjpydInVX7AqdiesYoHWxQ5Il_M-91JLBSftj5ch-ukawLO1vW51WZDq_1XiOsxlG9KEX7QBVPOsBUBv_dlLu8kXB_VBUf1w-MAVj6ppBTLk-hweCENUfVBOXhQ1UckBZmrtk-HixMpTU0Z1hFAWDKE2YVcRJnnfUtmWdb8kDyRSeJ3vvaHWNvPs1LovwjoL3C0Yqe55bG_h1k4dp2efOVlBdTL5lMrYS08ow.jpg",
-   "first_seen": "2026-12-12T21:58:01Z",
+   "first_seen": "2026-12-13T09:34:49Z",
    "work": "core",
    "status": "active"
   },
@@ -2169,7 +2237,7 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "📅 Campaign Period: Dec 9-16, 20:30 (UTC+8)",
    "prize": "1.8 млн STRN",
-   "prize_usd": 152100.0,
+   "prize_usd": 152262.0,
    "prize_usd_fmt": "$152 тис.",
    "start": "2026-12-09T12:30:00Z",
    "deadline": null,
@@ -2313,7 +2381,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn4.telesco.pe/file/gDRz1m_cuX9OmXUwAo_31pavFkWNhHaGeyI6CBFg16gaL0pwDBQyTxqyOHLj_wUiEp4ibVIDDTn0tV7fg7rX2H_qEQYKh1OHGJfnoGoKQJJesBN5zIQPyNBZod-f-MxNmGWUkrLziYGGrwWKrVzlGoByICTA-5WWEaObiuGFB8R-w3WiHYM5IyfIbm1EfuV9lxGL_WbKNzzA-y213gb9khr2EEbnYntKm1eEHlihJB5Fy0Iil4_q8C5987JLWPbTasmOdpe3-a3ku8qLYvWwHuz9nSjdEt0o72LM1dSQvOgESph4H1KmVD0YkzE49hq7wj9J28SIrOKFw_9OqVlP-A.jpg",
+   "image": "https://cdn4.telesco.pe/file/T-BAEDqk7UNFpFf-k-xf1XZjG8xB8CFILF-zZ_SWJuFBO4HTcsAoWe3BkgEOP76IkCojoW368mnc1TmcIjga_cLUG9MrY91GZP0bM3-vKBbqydbU_mvy9bvfHAXeY5B4ytoPyVBm2P8ql95r2OIeaL9uohoI4Eh8dWKoL9xxFkSgxIDWsuXt2ghFxyC5jU1zQdM-LbV6dJixMmezxBR8zRfrP8mDAtWwt586nngSvKBIf1yCJRlwpSw6GAmJbjsDonFdHPNZGCPs3QwOFVVZlbfm_3Q7VTa_zlGTtg5ZI_mwGJGUQCysruWsNOv79NRo_scvsKEznojA80c0G__Dew.jpg",
    "first_seen": "2026-12-09T10:43:56Z",
    "work": "core",
    "status": "active"
@@ -2332,8 +2400,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Saturn (STRN) being listed on KuCoin, we will be launching a campaign to give away a 483,333 STRN prize pool to qualified KuCoin users!",
    "prize": "483 333 STRN",
-   "prize_usd": 40952.81,
-   "prize_usd_fmt": "$40 950",
+   "prize_usd": 40827.14,
+   "prize_usd_fmt": "$40 830",
    "start": "2026-12-09T12:00:00Z",
    "deadline": "2026-12-25T08:00:00Z",
    "published": "2026-12-09T09:57:00Z",
@@ -2423,7 +2491,7 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 8,000,000 SENT (Sentient) in token vouchers!",
    "prize": "8 млн SENT",
-   "prize_usd": 211040.0,
+   "prize_usd": 211360.0,
    "prize_usd_fmt": "$211 тис.",
    "start": "2026-12-09T10:00:00Z",
    "deadline": "2026-12-16T10:00:00Z",
@@ -2685,7 +2753,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/oyGy84I2zC5hCey_wLXqg533RE6jJBR8L_qMRoDY3lQEjXn8X7VOQcLip8IAdV8HF4cfdWIFjVeHjbY7HUYCQa3V6dJ3Z6O1u838ZTWaH-PWu-c487afQd5pMk8hxBccuFHo-69_VJQrSEJDkQeM22nO84DghUhWqTE3bQygbSP3hh-mdR-U2EM6KZpVxE0ix9pCpKgeES0tjZgVMwmKyaOyHNmjKvDOJ2Zlu9HaIISydmH4MqWUdPIkBdlnqMTZXlL5gcUjmYupAlr-fjAhPphHQd4Ezfjmcy90h3AoFT1pJy6SKlyaRz7mXBCitBHIV1RJxUNx3ep7Lq8chndv1w.jpg",
+   "image": "https://cdn5.telesco.pe/file/MhiXG_YVuYGDweHKuJKyz8LptUH_cOWGytd95jUBwMN2VChcdQg7l6jaa1lF6h7gaag_GVMCcCNwbkbzhAzvBy0f-UwBNO4TKPo2_-X338jRQOEr6eKH7Hfs_YcRaEh7c3hG9zj5pxUyLBNro4_SaXMgFjGVoeKPztrWuiLUF1JLtKwgeM0y1I04NJx0CaTJ4YXKG2KIiB9j77mA3mDLZGbG0WiIplqT89mFlwCYTDc3I3fCymvp9Unm6_0po0wN2M7Y5gZa9kSAYtMOfExopVxtHTA2K7GlaNtjsDOUGU00SFZi99BkXWTcTN2_eUH3J6bsQ87XILHnhh_esMKrRA.jpg",
    "first_seen": "2026-12-09T01:45:59Z",
    "work": "extra",
    "status": "active"
@@ -2904,7 +2972,7 @@
    "community": true,
    "activity_slug": null,
    "image": "https://cdn4.telesco.pe/file/JZeMBy23mFFSrj66WmT9T-9kS4NYkYg0zzoeJTYufjJtOxbx7ai0XtTFR8dIkugwFyUXzrzgsOethAERWevGaz-e6vuASLsniM6d2LCdML4F_l3t_XWvr1wa_I8AHQ83fQDCdgSMjHI7zheMHbe3ieUvvM_41hBoS9WTn7KjfDOyFckEX8_j9vKq0Z6akrmRQ6h0GXIr7mOy2tBTiWo0RzXe53gjB8TM85z-jhVC1Azm9qIw0qdWMc32qdnwiKBBC6ufKdSG1gJwectkkNyWpSehTDWNMhT4rs4IH_wjEMuS-WXkFJvaM2LbJnX-kJ_VCxYGcy2gNilTLdy9VfH_xQ.jpg",
-   "first_seen": "2026-12-12T21:58:01Z",
+   "first_seen": "2026-12-13T09:34:49Z",
    "work": "core",
    "status": "active"
   },
@@ -2919,8 +2987,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 15.12.2026 15:00 (за Києвом)",
    "prize": "12 500 BILL",
-   "prize_usd": 47.5,
-   "prize_usd_fmt": "$48",
+   "prize_usd": 46.62,
+   "prize_usd_fmt": "$47",
    "start": null,
    "deadline": null,
    "published": "2026-12-08T13:00:41Z",
@@ -3162,7 +3230,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/C1QXHNYfqnVm8npBhHRPRH5ATu5EOE-9tFonBLJTsmWqbc79TO9jq-JnU4Zv7kAi_9y1QiI7TiSgSkimi3s3UjOmbSDG_5oYAGCqYZvRpgkrjKQpguO7t22KN9R-xaOaGc0n1g9rEcqNNQ3DjznDanaLhXTS7IWyuNM2OOHo-PNY6R9wl81CngxAUCZzSHu5hy-cbEi-fci7Jw5_--avxa4y9E7lUYzZoPp6ZR_I5yIXXRtIAPYbgRImUqWuysks4B9m56yibAECAm3pTxuiLE9zXUDnYYDxhgGB5iYdied9JAbgVvUCtBHjc3dzUTF9xwphbhmew0jA3rLl95Vqfg.jpg",
+   "image": "https://cdn5.telesco.pe/file/hFpYEoAwRP8JTBsJFN3VRjCqsj9Gw-BkFX_LGPwRANAY3CWc4Z95qsgFyDXvKvF33kryJhWIh8FDtIvePeC6JAyHZVqvxxPVjL2cSwRJ9Cw9yXDh6u99cdw-0t4HgxdY6zy5t17CxA_kFOGDdAi_3TDwDyVm0YRREGhLvwMXjqYcvWYPABIa6Rbdm_N5SkiBwN5UD9kYrqiPIazK7KSgLbLbDlQ9jc4Elt-o8S4Xv-1F3Dge7LshHPVtMl4EpJWQJTvQB80b39ijYkHU-CdhO1gBRKHn9_IVdMekAI3HN8lOKM1qxYCZfUYwvx30Ikf9PFzkUaY57_GlhCt5vLJJ-g.jpg",
    "first_seen": "2026-12-08T06:15:34Z",
    "work": "extra",
    "status": "ending"
@@ -3250,7 +3318,7 @@
    "community": true,
    "activity_slug": null,
    "image": "https://cdn4.telesco.pe/file/O77Q7adkGZw7J8c0EECrhwWi-sj1UbGmsqHVqjmnxRAcjPcIS1KrCgvBZPuZBwmanQx3VA7c5AiIma309kWG6ZEIkOhaBH9HPFeESzyiAOl9y6o0-3NaL4vhkn8ia5SRMWkYJq85XBHKfOGk8qP5Xl9tY7EQmj0TJUWdw9FAADK6Tr05dTdTExknTdC__nXYHbjJTXOAYIXYZ3viUvqhcP_iUWta8VyAHkIZdzuuoHrhoNNHObbDlkNhDqYHmEhQjCi-pFZyFnhZeWJmQ1REj_4NpybqhuwPvHXUVU4Z8dISbDQ3ikAw1vBXuZuSSS2wv_TN2xe-oCR2djvWmj3tgg.jpg",
-   "first_seen": "2026-12-12T21:58:01Z",
+   "first_seen": "2026-12-13T09:34:49Z",
    "work": "core",
    "status": "active"
   },
@@ -3336,9 +3404,66 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/opYFbnH7Y8m9ISp6zCt2Rdwhs5VmE0NWwyXohnZ1y7wlZMl4vi9XA37lea0j-809B-4ISBS2GS0iIWKbUIytKXPJQNe3hnhhDCgAsjhIqQioQc7PV8zVFBGkOVq-naT5Rw3Dxt5UlFEQaMP7wlErTTzRNapfUy9l67GIajfJa7ee9n33xibpOWhD7uJbEKU6ed3VY-RXxjgVsYk4YXk0MVmP0AkarD9jn_n_9LrwQLnN5dqxLb2I-MIzuz4aY-NS_1Se488pMM03ix4-Up5Glg_6jUP0TyLrWGuL7cnka9Kg_9t1ZL4HuOT6gbFUReqFzfweV3LyfCPhhy9_qwTlnA.jpg",
+   "image": "https://cdn5.telesco.pe/file/iyfBqyEjuN3j_4HWNxTdX-GI1Z24V1svBguBn4-ZyFF1YLoxix_5m0gA1V4DoD0YM1IMGyxo-MtTJBEesp-VEVmoPGvkFr28dQE-0jebaTQOLRQEuPj2XhArPR8N_EQklME6ewbcXAmnlS9uWuQZpx5Hd7FompRHTej704q_lO-q-PPiHf0LGaev_VnaMWd2shjZdnRDBp-3tjuUvnSkDtse-Le_ZHDvPXUxAmXgvIYpbp2yv8lx-F-0yFFvdbueTggImlSWjiwTxD4_jG0NoAhmX926a07s9e_cwSNqxgI-g_Qi3tfDGx_m3X2Zl_HyCpoyXcm5_W0QaeHSwErS2Q.jpg",
    "first_seen": "2026-12-07T10:28:03Z",
    "work": "core",
+   "status": "active"
+  },
+  {
+   "id": "bitget-12560603902992",
+   "exchange": "Bitget",
+   "title": "Bitget Insights Creator Incentive Program is now live! With a total prize pool of 10,000 USDT, you can earn up to 200 USDT individually—simply post to qualify. First come, first…",
+   "type": "competition",
+   "type_uk": "Торговий турнір",
+   "free": false,
+   "min_cost": {
+    "usd": 50000.0,
+    "by": "deposit"
+   },
+   "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком.",
+   "excerpt": "The new Bitget Insights Creator Rewards program is live! It includes three campaigns, each running in 2-week periods for 5 periods, with a total prize pool of 10,000 USDT.",
+   "prize": "10 000 USDT",
+   "prize_usd": 10000.0,
+   "prize_usd_fmt": null,
+   "start": "2026-12-07T16:00:00Z",
+   "deadline": "2026-12-21T15:59:00Z",
+   "published": "2026-12-07T08:00:00Z",
+   "url": "https://www.bitget.com/support/articles/12560603902992",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": {
+    "min": 6.8,
+    "max": 20.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "потрібен чистий депозит на біржу"
+    ],
+    "lines": [],
+    "label": "від 6.8 до 20% APR"
+   },
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": null,
+    "single": false,
+    "share": true
+   },
+   "per_user": null,
+   "via": "official",
+   "community": false,
+   "activity_slug": null,
+   "image": null,
+   "first_seen": "2026-12-13T09:34:49Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -3379,7 +3504,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/gW293zHg15SRDVbRYIZ_XVPRuyOM0nTS-EUBKORNg83IxI7iY-eOgLYNjWoJjYNTsoDlmXp97FX90gnVbvG4HwzYsh5vD-sQu2THRgs_tmeKV_TDHpPUmagSenxtDKVfAMw8A42j5ML6YW9Z66UkkqAwwAyh--mLf6dVz2rg7bEMGaVQvBv0XBoNi7AVF9T_0lhN4QXBbkzOTftn0xmDsjC0lj2TfyLgRC86FJqY0fT0zS-CQIR7TwQKTcd-gZU_Zrwj7nlwN_itBhXSlazIGAEKTrVnNVuT7B7mB_VEkVC8mXfeYPWz20b2zRK6QG2M_lCY6NIRd_28oQQTzdgsGA.jpg",
+   "image": "https://cdn5.telesco.pe/file/OlCfVR44F4Nnevorec7Yea0P4BS_2k1fsqw27gElfJMzT4j9jO9eWFx5z0zMRoea_NgrXwP7f25Erqg0OqyGgpou_Gyv7kyEcd4ewo_Pmi65rcay77UOcgWxM-sDrYyqlJsO_MX_GR_JfWFMnpa6ItjWdYIuofBytjDvP_h742rdf-iXzStwPCvumLf3-yWkUVBFTizHkmDFwEVP5PDFj-qPtIOPemkdOwuNiSuxBbnT_j8sOcKz5ddU58s-s2mrHxqxQqxmtVsQNk6qDkagEfENJTepU0sl9Ud2gX9syMARh2627DQBBrO_J-nnrxlHm8adD1ZIFIWS39zoCrtLkw.jpg",
    "first_seen": "2026-12-07T05:06:51Z",
    "work": "hide",
    "status": "active"
@@ -3454,8 +3579,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "BGBTC pool airdrop per user = user's locked BGBTC ÷ total locked BGBTC of all eligible participants × corresponding pool airdrop.",
    "prize": "8 300 UNI",
-   "prize_usd": 31739.2,
-   "prize_usd_fmt": "$31 740",
+   "prize_usd": 33092.1,
+   "prize_usd_fmt": "$33 090",
    "start": "2026-12-07T11:00:00Z",
    "deadline": "2026-12-16T09:00:00Z",
    "published": "2026-12-07T03:00:00Z",
@@ -3492,7 +3617,7 @@
    "image": null,
    "first_seen": "2026-12-07T11:28:05Z",
    "work": "core",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "binance-5cc98c2c05994a828b152be4232a3913",
@@ -3508,8 +3633,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Hong Kong Stocks on Binance”. Read selected articles to learn more about this topic and participate in this week’s WOTD…",
    "prize": "14 BNB",
-   "prize_usd": 6329.54,
-   "prize_usd_fmt": "$6 330",
+   "prize_usd": 6346.9,
+   "prize_usd_fmt": "$6 350",
    "start": "2026-12-07T00:00:00Z",
    "deadline": "2026-12-13T23:59:00Z",
    "published": "2026-12-07T02:00:03Z",
@@ -4069,8 +4194,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Permacast (PWT) being listed on KuCoin, we will be launching a campaign to give away a 153,400 PWT prize pool to qualified KuCoin users!",
    "prize": "153 400 PWT",
-   "prize_usd": 16490.5,
-   "prize_usd_fmt": "$16 490",
+   "prize_usd": 14143.48,
+   "prize_usd_fmt": "$14 140",
    "start": "2026-12-03T09:00:00Z",
    "deadline": "2026-12-22T08:00:00Z",
    "published": "2026-12-03T08:17:00Z",
@@ -4099,67 +4224,6 @@
    "activity_slug": null,
    "image": null,
    "first_seen": "2026-12-03T08:18:57Z",
-   "work": "core",
-   "status": "active"
-  },
-  {
-   "id": "bitget-12560603901294",
-   "exchange": "Bitget",
-   "title": "Slide Into Santa's Party: Grab Your Share of 500,000 USDT!",
-   "type": "airdrop",
-   "type_uk": "Аірдроп / клейм",
-   "free": false,
-   "min_cost": {
-    "usd": 30.0,
-    "by": "deposit"
-   },
-   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Не забудь натиснути «Join / Register» на сторінці акції.",
-   "excerpt": "Santa’s Party Is On, and You’re on the Guest List! 🎅🎄",
-   "prize": "500 000 USDT",
-   "prize_usd": 500000.0,
-   "prize_usd_fmt": null,
-   "start": "2026-12-07T00:00:00Z",
-   "deadline": null,
-   "published": "2026-12-03T03:00:00Z",
-   "url": "https://www.bitget.com/support/articles/12560603901294",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": {
-    "min": 8.0,
-    "max": 8.0,
-    "kind": "APR",
-    "why": [
-     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
-     "підвищений відсоток для нових користувачів"
-    ],
-    "lines": [],
-    "label": "8% APR"
-   },
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": {
-    "n": null,
-    "single": false,
-    "share": true
-   },
-   "per_user": {
-    "lo": null,
-    "hi": null,
-    "cap": 10000.0
-   },
-   "via": "official",
-   "community": false,
-   "activity_slug": null,
-   "image": null,
-   "first_seen": "2026-12-03T11:19:09Z",
    "work": "core",
    "status": "active"
   },
@@ -4286,7 +4350,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/SUhFLBojldWiGxcKktBTOIzoQj9iGPDNIso53keTeOaR_gdGJUVXqvBdc9FFCAJDVUs3Cx74VAuuf6eJ_5l8-Meua5AXQsR1ye9XKyOYXVFbij_G1j9tSBFoyvRjQ7WlOmb4Q_ioXIaW5wO6-2SXJ9XFSYSRkOEY796YQZSQUfURQuVBKUfDQov52L7iH1_OZZA42FV5d_fSba5vuYR1Pu9AOq3A3ZxdOgwZurhGqdi2f3FdMMwiCrnmq_pi2ZnuRHRqzbS8kDO-dxcwlNFJIToUdGkP07sD1y7V7t6a7qy_d2o9aDXXPOlyYM1Rzq1REkdHKnHCP4uQhpcv0BN1Ag.jpg",
+   "image": "https://cdn5.telesco.pe/file/NbLdCPKVytyijH2x8_V7s_1jp05EFUzH3l3iRGvKjCdEoM8kwhNQSj2eK62_vvMN4DMAVQw4yXsf1KV_y3rVP0rrionMLkOtj3oG8M8eWq2EkdNn43tJiAHs_PPUZvks1db44PLjk6w0ABLEmSZOIxTJCXr9wMTAZb-q53wbW4aIX6Ho7yUrviOrW2U5sICCR46nouoAOqgY1wkkIfBN75kbwZXuBbrvt7z7T1iVeeucgEuFL2hbTyW4U80FhCsh1WblX8xaTBapWWvmgQVnpIJtwAmYztmqBS0WPDAhcTP5ERHaWQj8efW9C3uZ589p-oB7NZv82ajTTsfqh3UkBw.jpg",
    "first_seen": "2026-12-02T01:30:05Z",
    "work": "core",
    "status": "active"
@@ -4302,7 +4366,7 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Simply add liquidity to eligible pools across tokenized equities, tokenized gold, major crypto assets and stablecoins to participate.",
    "prize": "200 000 USDG",
-   "prize_usd": 200160.0,
+   "prize_usd": 200140.0,
    "prize_usd_fmt": "$200 тис.",
    "start": null,
    "deadline": "2027-01-04T07:00:00Z",
@@ -4326,7 +4390,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/VNhYOUltMwo6ianu8WTv8G7zcyt5L6vO8_vYb_LEGQ2cpSEjY_uCb8tuWU9YMsIbb9yncFhOiAHhob1WuY-sElohSgfWXOQJtHmYItvZdYqro7mnQjdLEa2qAst6kOdLtdvGqTVBaTcAizJAJ9CNr-5Z0W6VUumGRIz8yDJdVyojMligyhryfdjbHXwMf9npgmh050HAtMlDc0Ymshcx6KQvA98gY9JLqRGOLnlyAFwzytgRR4OnMkka_FaE2PhqKLqm6XB4nFPj9zsCvG8geVR_YEtzxCKUgbmv5HilNeCUHjJ7q_U0GqTaxdMEtAfS0hK8kTjEE4q3V0PVb834Hw.jpg",
+   "image": "https://cdn5.telesco.pe/file/XIuBSiV7n9ZeD6sQSzVMdZVYk0qvWxKwDpRf4lOrrU6ZUrqqcxel_v_c1F74_xzhV_lbwYEn89d6UUBRHdNL8-GtP16nib3mnHwFlQMALht01dUWiXOQIlZwMIuACn1OAijGNejCSiEYq7TcUvLPEWNCDsJHIju7jZsjFdOMH3NyTin68IrOT4UcsE866O_KV3vLAmMeNAL9-95cmUnPiDM7DOxSEqgVbPjfa9eXv34CQCWIsTa0j-oY54_2CpxGVtYHGYLkGJkA2LViGCKmVlPVViml4k0TuY9RgPjJGMkrwyiPVonILDe2opW3T4NDDdtxxoBd5yujpNZRtblhMg.jpg",
    "first_seen": "2026-12-01T10:17:23Z",
    "work": "extra",
    "status": "active"
@@ -4406,8 +4470,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GAIB (GAIB) being listed on KuCoin, we will be launching a campaign to give away a 2,600,000 GAIB prize pool to qualified KuCoin users!",
    "prize": "2.6 млн GAIB",
-   "prize_usd": 25976.6,
-   "prize_usd_fmt": "$25 980",
+   "prize_usd": 25451.4,
+   "prize_usd_fmt": "$25 450",
    "start": "2026-11-27T12:00:00Z",
    "deadline": "2026-12-14T08:00:00Z",
    "published": "2026-11-27T08:50:00Z",
@@ -4453,8 +4517,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Kinetiq (KNTQ) being listed on KuCoin, we will be launching a campaign to give away a 328,400 KNTQ prize pool to qualified KuCoin users!",
    "prize": "328 400 KNTQ",
-   "prize_usd": 57667.04,
-   "prize_usd_fmt": "$57 670",
+   "prize_usd": 58356.68,
+   "prize_usd_fmt": "$58 360",
    "start": "2026-11-27T09:00:00Z",
    "deadline": "2026-12-15T08:00:00Z",
    "published": "2026-11-27T07:36:00Z",
@@ -4959,62 +5023,6 @@
    "first_seen": "2026-11-30T16:00:53Z",
    "work": "core",
    "status": "ending"
-  },
-  {
-   "id": "bitget-12560603896813",
-   "exchange": "Bitget",
-   "title": "USDGO HodlerYield holding rewards promotion extended through December 31",
-   "type": "airdrop",
-   "type_uk": "Аірдроп / клейм",
-   "free": false,
-   "min_cost": {
-    "usd": 1.0,
-    "by": "deposit"
-   },
-   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
-   "excerpt": "To thank you for your long-standing trust and support, we will continue to offer USDGO holding rewards to all Bitget users. Simply hold USDGO in your Bitget account to start earning rewards automatically.",
-   "prize": "20 млн USDGO",
-   "prize_usd": 20010000.0,
-   "prize_usd_fmt": "$20 млн",
-   "start": "2026-10-09T16:00:00Z",
-   "deadline": "2026-12-31T15:59:00Z",
-   "published": "2026-10-09T02:00:00Z",
-   "url": "https://www.bitget.com/support/articles/12560603896813",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": {
-    "min": 3.6,
-    "max": 40.0,
-    "kind": "APR",
-    "why": [
-     "залежить від суми внеску: підвищений відсоток діє лише на певну суму"
-    ],
-    "lines": [],
-    "label": "від 3.6 до 40% APR"
-   },
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": {
-    "n": null,
-    "single": false,
-    "share": true
-   },
-   "per_user": null,
-   "via": "official",
-   "community": false,
-   "activity_slug": null,
-   "image": null,
-   "first_seen": "2026-12-09T14:14:01Z",
-   "work": "core",
-   "status": "active"
   }
  ]
 }
