@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T01:47:44Z",
+ "generated": "2026-12-14T17:15:38Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,7 +43,7 @@
   {
    "exchange": "KuCoin",
    "coin": "USDT",
-   "apr": 42.32,
+   "apr": 40.17,
    "days": 35,
    "kind": "locked",
    "base": null,
@@ -56,11 +56,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 9.96,
+   "apr": 9.78,
    "days": 0,
    "kind": "flex",
-   "base": 1.96,
-   "note": "9.96% до 200 USDT, далі 1.96%",
+   "base": 1.78,
+   "note": "9.78% до 200 USDT, далі 1.78%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -82,11 +82,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.17,
+   "apr": 4.18,
    "days": 0,
    "kind": "flex",
-   "base": 1.17,
-   "note": "4.17% на перші 200 USDT, далі 1.17%",
+   "base": 1.18,
+   "note": "4.18% на перші 200 USDT, далі 1.18%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -145,9 +145,22 @@
    "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
+   "exchange": "KuCoin",
+   "coin": "USDT",
+   "apr": 3.0,
+   "days": 90,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 3.2,
+   "apr": 2.8,
    "days": 14,
    "kind": "locked",
    "base": null,
@@ -160,7 +173,7 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 3.0,
+   "apr": 2.5,
    "days": 7,
    "kind": "locked",
    "base": null,
@@ -169,19 +182,6 @@
    "min": null,
    "cap": 5000000.0,
    "url": "https://www.bitget.com/uk/earning/savings"
-  },
-  {
-   "exchange": "KuCoin",
-   "coin": "USDT",
-   "apr": 3.0,
-   "days": 90,
-   "kind": "locked",
-   "base": null,
-   "note": null,
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.kucoin.com/uk/earn"
   },
   {
    "exchange": "KuCoin",
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.35,
+   "apr": 4.29,
    "days": 0,
    "kind": "flex",
-   "base": 1.35,
-   "note": "4.35% на перші 5 000 USDC, далі 1.35%",
+   "base": 1.29,
+   "note": "4.29% на перші 5 000 USDC, далі 1.29%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -420,7 +420,7 @@
   {
    "exchange": "OKX",
    "coin": "ETH",
-   "apr": 2.25,
+   "apr": 2.31,
    "days": 0,
    "kind": "staking",
    "base": null,
@@ -433,7 +433,7 @@
   {
    "exchange": "KuCoin",
    "coin": "ETH",
-   "apr": 2.04,
+   "apr": 2.21,
    "days": 0,
    "kind": "staking",
    "base": null,
@@ -576,11 +576,11 @@
   {
    "exchange": "Binance",
    "coin": "ETH",
-   "apr": 0.89,
+   "apr": 0.88,
    "days": 0,
    "kind": "flex",
-   "base": 0.79,
-   "note": "0.89% на перші 0.2 ETH, далі 0.79%",
+   "base": 0.78,
+   "note": "0.88% на перші 0.2 ETH, далі 0.78%",
    "newbie": false,
    "min": 0.002,
    "cap": 0.2,
@@ -717,19 +717,6 @@
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
   },
   {
-   "exchange": "Bitget",
-   "coin": "SOL",
-   "apr": 3.5,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": null,
-   "newbie": false,
-   "min": null,
-   "cap": 50000.0,
-   "url": "https://www.bitget.com/uk/earning/savings"
-  },
-  {
    "exchange": "Binance",
    "coin": "SOL",
    "apr": 3.2,
@@ -741,6 +728,19 @@
    "min": 1.0,
    "cap": null,
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
+  },
+  {
+   "exchange": "Bitget",
+   "coin": "SOL",
+   "apr": 3.2,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": 50000.0,
+   "url": "https://www.bitget.com/uk/earning/savings"
   },
   {
    "exchange": "Bitget",
@@ -771,7 +771,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.43,
+   "apr": 1.32,
    "days": 0,
    "kind": "flex",
    "base": null,

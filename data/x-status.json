@@ -54,7 +54,7 @@
    "at": "2026-12-10T16:44:27Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-13T09:35:00Z",
+   "tried": "2026-12-14T17:14:18Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
@@ -66,22 +66,22 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-13T09:35:09Z",
+   "tried": "2026-12-14T17:14:27Z",
    "ok": true,
    "method": "syndication",
    "posts": 21,
    "at": "2026-12-12T05:46:10Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: порожня стрічка",
     "nitter:xcancel.com: HTTP Error 451: "
    ]
   },
   "gate": {
-   "tried": "2026-12-13T09:36:01Z",
+   "tried": "2026-12-14T17:15:20Z",
    "ok": true,
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: порожня стрічка",
     "nitter:xcancel.com: HTTP Error 451: "
    ],
@@ -110,11 +110,11 @@
    "errors": []
   }
  },
- "deep_checked": "2026-12-14T01:46:23Z",
+ "deep_checked": "2026-12-14T17:13:59Z",
  "methods": {
   "fxtwitter": {
    "ok": false,
-   "error": "HTTP Error 500: Internal Server Error"
+   "error": "HTTP Error 404: Not Found"
   },
   "syndication": {
    "ok": false,
