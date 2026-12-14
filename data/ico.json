@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13T09:36+00:00",
- "count": 13,
+ "generated": "2026-12-14T01:47+00:00",
+ "count": 12,
  "sources": {
   "ICO Drops": {
    "ok": true,
@@ -238,7 +238,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$157.17 M",
-   "mcap": "$130.78 M",
+   "mcap": "$129.81 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -707,83 +707,6 @@
    "ath": 129.65,
    "ath_where": "Gate (ANTX)",
    "why": "перевірено вручну"
-  },
-  {
-   "id": "icodrops-predict-binance-prime-sale",
-   "name": "Predict.fun",
-   "ticker": "PREDICT",
-   "logo": null,
-   "category": "Predictions",
-   "sale": "Binance Prime Sale",
-   "kind": "IEO",
-   "platform": "Binance",
-   "status": "ended",
-   "when_txt": "Oct 29, 2026",
-   "start": null,
-   "end": "2026-10-29T12:00+00:00",
-   "price": null,
-   "goal": null,
-   "raised": null,
-   "goal_usd": null,
-   "tokens": null,
-   "tokens_pct": null,
-   "valuation": null,
-   "fdv": "$870.8 M",
-   "mcap": "$136.8 M",
-   "roi": null,
-   "chain": "Binance",
-   "vesting": null,
-   "tge": null,
-   "tge_status": "Launched",
-   "listing": {
-    "date": null,
-    "q": null,
-    "state": "done",
-    "where": "Binance"
-   },
-   "funding": null,
-   "investors": [
-    "YZi Labs (prev Binance Labs)",
-    "Susquehanna Crypto"
-   ],
-   "desc": "PREDICT: October 29, 2026, 08:00-10:00 UTC (11:00-13:00 Moscow time). Eligible users must satisfy the Binance Alpha Points requirements. The announcement does not yet disclose the token price, token allocation, raise target, payment asset or exact points threshold. The event portal and full terms will be announced by Binance Wallet. A pre-market price must not be used as the sale price.",
-   "currency": null,
-   "min": null,
-   "max": null,
-   "access": [
-    "Binance Alpha Points"
-   ],
-   "links": {
-    "website": "https://predict.fun/",
-    "twitter": "https://x.com/predictdotfun"
-   },
-   "sale_url": "https://x.com/BinanceWallet/status/2115345773865181458",
-   "url": "https://icodrops.com/predict/",
-   "via": "ICO Drops",
-   "premarket": null,
-   "spot": [
-    {
-     "venue": "Binance",
-     "price": 0.8524
-    },
-    {
-     "venue": "KuCoin",
-     "price": 0.8531
-    },
-    {
-     "venue": "Gate",
-     "price": 0.8472
-    },
-    {
-     "venue": "BingX",
-     "price": 0.8556
-    }
-   ],
-   "profit_x": null,
-   "profit_src": null,
-   "ath": 0.9605,
-   "ath_where": "Gate",
-   "why": "великий майданчик"
   },
   {
    "start": null,
