@@ -18,40 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-14T01:46:27Z",
+   "tried": "2026-12-15T13:51:32Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 11,
-   "at": "2026-12-10T16:44:09Z",
-   "errors": [
-    "syndication: HTTP Error 429: Too Many Requests",
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
+   "method": "syndication",
+   "posts": 19,
+   "at": "2026-12-15T13:51:33Z",
+   "errors": []
   },
   "okx": {
-   "tried": "2026-12-14T01:46:36Z",
+   "tried": "2026-12-15T13:51:42Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 15,
-   "at": "2026-12-10T16:44:18Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "syndication",
+   "posts": 20,
+   "at": "2026-12-15T13:51:42Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-14T01:46:44Z",
+   "tried": "2026-12-15T13:51:50Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "fxtwitter",
-   "posts": 11,
-   "at": "2026-12-10T16:44:27Z"
+   "errors": [],
+   "method": "syndication",
+   "posts": 20,
+   "at": "2026-12-15T13:51:50Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-14T17:14:18Z",
@@ -110,7 +98,7 @@
    "errors": []
   }
  },
- "deep_checked": "2026-12-14T17:13:59Z",
+ "deep_checked": "2026-12-15T13:51:28Z",
  "methods": {
   "fxtwitter": {
    "ok": false,
@@ -173,6 +161,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 3,
  "total": 8
 }

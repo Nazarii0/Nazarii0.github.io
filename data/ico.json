@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T17:15+00:00",
+ "generated": "2026-12-15T13:52+00:00",
  "count": 12,
  "sources": {
   "ICO Drops": {
@@ -237,8 +237,8 @@
    "tokens": null,
    "tokens_pct": null,
    "valuation": null,
-   "fdv": "$157.17 M",
-   "mcap": "$133.06 M",
+   "fdv": "$97.13 M",
+   "mcap": "$97.45 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -417,7 +417,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Gate"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -455,10 +455,10 @@
    "sale_url": "https://support.kraken.com/articles/anthropic-ipo-access",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.488,
+   "profit_x": 1.519,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 129.65,
-   "ath_where": "Gate (ANTX)",
+   "ath": 132.38,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -482,7 +482,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Gate"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": "10 USDT",
@@ -516,10 +516,10 @@
    "sale_url": "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.488,
+   "profit_x": 1.519,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 129.65,
-   "ath_where": "Gate (ANTX)",
+   "ath": 132.38,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -543,7 +543,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Gate"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDC",
    "min": "$100",
@@ -579,10 +579,10 @@
    "sale_url": "https://news.bitcoin.com/exchanges/binance-wallet-500m-anthropic-ipo-xstocks-token-sale/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.488,
+   "profit_x": 1.519,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 129.65,
-   "ath_where": "Gate (ANTX)",
+   "ath": 132.38,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -606,7 +606,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Gate"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -641,10 +641,10 @@
    "sale_url": "https://www.bitget.com/campaigns/anthropic-ipo",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.488,
+   "profit_x": 1.519,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 129.65,
-   "ath_where": "Gate (ANTX)",
+   "ath": 132.38,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -668,7 +668,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Gate"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -702,10 +702,10 @@
    "sale_url": "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.562,
+   "profit_x": 1.595,
    "profit_src": "на піку (ATH)",
-   "ath": 129.65,
-   "ath_where": "Gate (ANTX)",
+   "ath": 132.38,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
