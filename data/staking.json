@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T08:21:05Z",
+ "generated": "2026-12-17T16:29:30Z",
  "coins": [
   "USDT",
   "USDC",
@@ -23,7 +23,7 @@
   },
   "KuCoin": {
    "ok": true,
-   "count": 34
+   "count": 36
   }
  },
  "offers": [
@@ -43,7 +43,7 @@
   {
    "exchange": "KuCoin",
    "coin": "USDT",
-   "apr": 36.41,
+   "apr": 36.07,
    "days": 35,
    "kind": "locked",
    "base": null,
@@ -56,11 +56,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.12,
+   "apr": 10.22,
    "days": 0,
    "kind": "flex",
-   "base": 2.12,
-   "note": "10.12% до 200 USDT, далі 2.12%",
+   "base": 2.22,
+   "note": "10.22% до 200 USDT, далі 2.22%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -82,11 +82,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.25,
+   "apr": 4.41,
    "days": 0,
    "kind": "flex",
-   "base": 1.25,
-   "note": "4.25% на перші 200 USDT, далі 1.25%",
+   "base": 1.41,
+   "note": "4.41% на перші 200 USDT, далі 1.41%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -228,8 +228,8 @@
    "apr": 6.0,
    "days": 0,
    "kind": "flex",
-   "base": 2.81,
-   "note": "6.00% до 300 USDC, далі 2.81%",
+   "base": 2.83,
+   "note": "6.00% до 300 USDC, далі 2.83%",
    "newbie": false,
    "min": null,
    "cap": 300.0,
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.79,
+   "apr": 4.83,
    "days": 0,
    "kind": "flex",
-   "base": 1.79,
-   "note": "4.79% на перші 5 000 USDC, далі 1.79%",
+   "base": 1.83,
+   "note": "4.83% на перші 5 000 USDC, далі 1.83%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -355,6 +355,19 @@
   {
    "exchange": "KuCoin",
    "coin": "BTC",
+   "apr": 0.4,
+   "days": 90,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "BTC",
    "apr": 0.3,
    "days": 60,
    "kind": "locked",
@@ -384,6 +397,19 @@
    "apr": 0.2,
    "days": 30,
    "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "BTC",
+   "apr": 0.01,
+   "days": 0,
+   "kind": "flex",
    "base": null,
    "note": null,
    "newbie": false,
@@ -576,11 +602,11 @@
   {
    "exchange": "Binance",
    "coin": "ETH",
-   "apr": 0.88,
+   "apr": 0.89,
    "days": 0,
    "kind": "flex",
-   "base": 0.78,
-   "note": "0.88% на перші 0.2 ETH, далі 0.78%",
+   "base": 0.79,
+   "note": "0.89% на перші 0.2 ETH, далі 0.79%",
    "newbie": false,
    "min": 0.002,
    "cap": 0.2,
@@ -771,7 +797,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.22,
+   "apr": 1.23,
    "days": 0,
    "kind": "flex",
    "base": null,
