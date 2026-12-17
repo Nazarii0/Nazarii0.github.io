@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:52+00:00",
+ "generated": "2026-12-17T01:24+00:00",
  "count": 13,
  "sources": {
   "ICO Drops": {
@@ -114,7 +114,7 @@
    "kind": "IDO",
    "platform": "Kraken Launch",
    "status": "active",
-   "when_txt": "40h left",
+   "when_txt": "34h left",
    "start": null,
    "end": null,
    "price": "$0.004",
@@ -299,7 +299,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$96.81 M",
+   "mcap": "$96.39 M",
    "roi": null,
    "chain": null,
    "vesting": null,
