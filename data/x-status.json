@@ -1,7 +1,7 @@
 {
  "order": [
-  "syndication",
   "fxtwitter",
+  "syndication",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,40 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-17T21:57:46Z",
+   "tried": "2026-12-18T08:00:55Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-12-17T08:19:40Z",
-   "errors": [
-    "syndication: HTTP Error 429: Too Many Requests",
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
-  },
-  "okx": {
-   "tried": "2026-12-17T21:57:56Z",
-   "ok": true,
-   "method": "fxtwitter",
-   "posts": 15,
-   "at": "2026-12-17T08:19:48Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
-  },
-  "Bybit_Official": {
-   "tried": "2026-12-17T21:58:06Z",
-   "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-17T08:19:57Z"
+   "at": "2026-12-18T08:00:55Z",
+   "errors": []
+  },
+  "okx": {
+   "tried": "2026-12-18T08:01:03Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 16,
+   "at": "2026-12-18T08:01:04Z",
+   "errors": []
+  },
+  "Bybit_Official": {
+   "tried": "2026-12-18T08:01:13Z",
+   "ok": true,
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 14,
+   "at": "2026-12-18T08:01:13Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-17T21:58:15Z",
@@ -98,11 +86,12 @@
    "errors": []
   }
  },
- "deep_checked": "2026-12-17T16:27:48Z",
+ "deep_checked": "2026-12-18T08:00:51Z",
  "methods": {
   "fxtwitter": {
-   "ok": false,
-   "error": "HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "posts": 20,
+   "ms": 929
   },
   "syndication": {
    "ok": false,
@@ -161,6 +150,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 4,
+ "ok": 3,
  "total": 8
 }
