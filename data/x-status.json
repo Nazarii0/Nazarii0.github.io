@@ -66,35 +66,35 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-17T16:28:10Z",
+   "tried": "2026-12-18T01:23:55Z",
    "ok": true,
    "method": "syndication",
    "posts": 21,
-   "at": "2026-12-17T16:28:13Z",
+   "at": "2026-12-18T01:23:55Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-17T16:29:02Z",
+   "tried": "2026-12-18T01:24:45Z",
    "ok": true,
    "errors": [],
    "method": "syndication",
    "posts": 14,
-   "at": "2026-12-17T16:29:03Z"
+   "at": "2026-12-18T01:24:46Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-17T16:29:11Z",
+   "tried": "2026-12-18T01:24:52Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
-   "at": "2026-12-17T16:29:11Z",
+   "at": "2026-12-18T01:24:52Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-10T20:39:48Z",
+   "tried": "2026-12-18T01:24:57Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 19,
-   "at": "2026-12-10T20:39:49Z",
+   "method": "syndication",
+   "posts": 0,
+   "at": "2026-12-18T01:24:57Z",
    "errors": []
   }
  },
@@ -161,6 +161,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 3,
+ "ok": 4,
  "total": 8
 }
