@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -66,40 +66,28 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-19T01:11:08Z",
-   "ok": true,
-   "method": "syndication",
-   "posts": 21,
-   "at": "2026-12-18T01:23:55Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
-  },
-  "gate": {
-   "tried": "2026-12-19T01:12:03Z",
-   "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "syndication",
-   "posts": 14,
-   "at": "2026-12-18T01:24:46Z"
-  },
-  "BingXOfficial": {
-   "tried": "2026-12-19T01:12:13Z",
+   "tried": "2026-12-19T14:01:39Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
-   "at": "2026-12-18T01:24:52Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-19T14:01:39Z",
+   "errors": []
+  },
+  "gate": {
+   "tried": "2026-12-19T14:02:29Z",
+   "ok": true,
+   "errors": [],
+   "method": "syndication",
+   "posts": 16,
+   "at": "2026-12-19T14:02:29Z"
+  },
+  "BingXOfficial": {
+   "tried": "2026-12-19T14:02:35Z",
+   "ok": true,
+   "method": "syndication",
+   "posts": 21,
+   "at": "2026-12-19T14:02:35Z",
+   "errors": []
   },
   "WhiteBit": {
    "tried": "2026-12-18T01:24:57Z",
@@ -110,15 +98,17 @@
    "errors": []
   }
  },
- "deep_checked": "2026-12-18T20:27:45Z",
+ "deep_checked": "2026-12-19T14:01:19Z",
  "methods": {
   "fxtwitter": {
-   "ok": false,
-   "error": "HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "posts": 3,
+   "ms": 987
   },
   "syndication": {
-   "ok": false,
-   "error": "HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "posts": 21,
+   "ms": 193
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
@@ -173,6 +163,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 3,
  "total": 8
 }

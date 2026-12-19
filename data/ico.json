@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T07:46+00:00",
+ "generated": "2026-12-19T14:02+00:00",
  "count": 13,
  "sources": {
   "ICO Drops": {
@@ -238,7 +238,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$65.8 M",
+   "mcap": "$65.78 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -369,7 +369,6 @@
    },
    "funding": "$3 M",
    "investors": [
-    "A new round has been added in the last 48 hours",
     "Moonrock Capital",
     "Outlier Ventures",
     "Borderless Capital",
