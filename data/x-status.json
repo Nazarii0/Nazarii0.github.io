@@ -18,28 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-19T18:15:35Z",
+   "tried": "2026-12-20T04:45:41Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 3,
-   "at": "2026-12-19T18:15:36Z",
+   "posts": 5,
+   "at": "2026-12-20T04:45:43Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-19T18:15:44Z",
+   "tried": "2026-12-20T04:45:50Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 10,
-   "at": "2026-12-19T18:15:45Z",
+   "at": "2026-12-20T04:45:52Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-19T18:15:53Z",
+   "tried": "2026-12-20T04:45:59Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-19T18:15:53Z"
+   "at": "2026-12-20T04:46:00Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-19T18:16:00Z",
@@ -102,17 +102,15 @@
    ]
   }
  },
- "deep_checked": "2026-12-19T14:01:19Z",
+ "deep_checked": "2026-12-20T04:45:37Z",
  "methods": {
   "fxtwitter": {
-   "ok": true,
-   "posts": 3,
-   "ms": 987
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
   },
   "syndication": {
-   "ok": true,
-   "posts": 21,
-   "ms": 193
+   "ok": false,
+   "error": "HTTP Error 429: Too Many Requests"
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
