@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-21T08:45+00:00",
- "count": 13,
+ "generated": "2026-12-21T19:47+00:00",
+ "count": 14,
  "sources": {
   "ICO Drops": {
    "ok": true,
-   "count": 32,
+   "count": 33,
    "link": "https://icodrops.com/"
   },
   "KuCoin Spotlight": {
@@ -159,6 +159,62 @@
    "why": "великий майданчик"
   },
   {
+   "id": "icodrops-slikai-icm-on-metadao",
+   "name": "slikai",
+   "ticker": "SLIK",
+   "logo": null,
+   "category": "Artificial Intelligence (AI)",
+   "sale": "ICM on MetaDAO",
+   "kind": "ICM",
+   "platform": "MetaDAO",
+   "status": "active",
+   "when_txt": "44h left",
+   "start": null,
+   "end": null,
+   "price": "$0.003",
+   "goal": "$30 K",
+   "raised": null,
+   "goal_usd": 30000.0,
+   "tokens": "10 M SLIK",
+   "tokens_pct": 38.76,
+   "valuation": "$77.4 K",
+   "fdv": null,
+   "mcap": null,
+   "roi": null,
+   "chain": "Solana",
+   "vesting": null,
+   "tge": null,
+   "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
+   "funding": null,
+   "investors": [
+    "A new round has been added in the last 48 hours"
+   ],
+   "desc": "The live platform remains authoritative. Goal: $30,000 in USDC on Solana for 10 million SLIK. The displayed $0.003 price and $77,400 FDV are reference values at the goal; settlement determines final terms. This is a fundraising target, not completed proceeds. MetaDAO uses weighted allocations and returns unallocated USDC; a failed minimum raise is refunded. The exact TGE date remains unannounced.",
+   "currency": "USDC on Solana",
+   "min": null,
+   "max": null,
+   "access": [],
+   "links": {
+    "website": "https://slikai.me/",
+    "twitter": "https://x.com/slikaime"
+   },
+   "sale_url": "https://metadao.fi/companies/slikai",
+   "url": "https://icodrops.com/slikai/",
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null,
+   "profit_x": null,
+   "profit_src": null,
+   "ath": null,
+   "why": "великий майданчик"
+  },
+  {
    "id": "icodrops-opendelta-private-sale",
    "name": "OpenDelta",
    "ticker": "USDO",
@@ -238,7 +294,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$65.68 M",
+   "mcap": "$65.75 M",
    "roi": null,
    "chain": null,
    "vesting": null,
