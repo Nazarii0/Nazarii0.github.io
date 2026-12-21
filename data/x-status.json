@@ -66,40 +66,32 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-20T21:28:15Z",
+   "tried": "2026-12-21T08:44:38Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
    "at": "2026-12-19T14:01:39Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
+    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
    ]
   },
   "gate": {
-   "tried": "2026-12-20T21:29:07Z",
+   "tried": "2026-12-21T08:45:30Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "syndication",
-   "posts": 16,
-   "at": "2026-12-19T14:02:29Z"
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 17,
+   "at": "2026-12-21T08:45:31Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-20T21:29:16Z",
+   "tried": "2026-12-21T08:45:37Z",
    "ok": true,
-   "method": "syndication",
-   "posts": 21,
-   "at": "2026-12-19T14:02:35Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "fxtwitter",
+   "posts": 20,
+   "at": "2026-12-21T08:45:38Z",
+   "errors": []
   },
   "WhiteBit": {
    "tried": "2026-12-19T22:57:34Z",
@@ -114,20 +106,19 @@
    ]
   }
  },
- "deep_checked": "2026-12-20T17:11:13Z",
+ "deep_checked": "2026-12-21T08:44:25Z",
  "methods": {
   "fxtwitter": {
    "ok": false,
-   "error": "HTTP Error 500: Internal Server Error"
+   "error": "HTTP Error 404: Not Found"
   },
   "syndication": {
-   "ok": true,
-   "posts": 20,
-   "ms": 257
+   "ok": false,
+   "error": "HTTP Error 429: Too Many Requests"
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
-   "error": "порожня стрічка"
+   "error": "HTTP Error 403: Forbidden"
   },
   "nitter:xcancel.com": {
    "ok": false,
@@ -178,6 +169,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 2,
  "total": 8
 }
