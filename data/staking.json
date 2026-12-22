@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T08:45:54Z",
+ "generated": "2026-12-22T17:31:49Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.1,
+   "apr": 9.89,
    "days": 0,
    "kind": "flex",
-   "base": 2.1,
-   "note": "10.10% до 200 USDT, далі 2.10%",
+   "base": 1.89,
+   "note": "9.89% до 200 USDT, далі 1.89%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.53,
+   "apr": 4.58,
    "days": 0,
    "kind": "flex",
-   "base": 1.53,
-   "note": "4.53% на перші 200 USDT, далі 1.53%",
+   "base": 1.58,
+   "note": "4.58% на перші 200 USDT, далі 1.58%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -228,8 +228,8 @@
    "apr": 6.0,
    "days": 0,
    "kind": "flex",
-   "base": 3.51,
-   "note": "6.00% до 300 USDC, далі 3.51%",
+   "base": 3.73,
+   "note": "6.00% до 300 USDC, далі 3.73%",
    "newbie": false,
    "min": null,
    "cap": 300.0,
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.94,
+   "apr": 5.12,
    "days": 0,
    "kind": "flex",
-   "base": 1.94,
-   "note": "4.94% на перші 5 000 USDC, далі 1.94%",
+   "base": 2.12,
+   "note": "5.12% на перші 5 000 USDC, далі 2.12%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -366,6 +366,19 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
+   "exchange": "Binance",
+   "coin": "BTC",
+   "apr": 0.3,
+   "days": 0,
+   "kind": "flex",
+   "base": 0.05,
+   "note": "0.30% на перші 0.01 BTC, далі 0.05%",
+   "newbie": false,
+   "min": 0.0015,
+   "cap": 0.01,
+   "url": "https://www.binance.com/uk-UA/earn/simple-earn"
+  },
+  {
    "exchange": "KuCoin",
    "coin": "BTC",
    "apr": 0.3,
@@ -377,19 +390,6 @@
    "min": null,
    "cap": null,
    "url": "https://www.kucoin.com/uk/earn"
-  },
-  {
-   "exchange": "Binance",
-   "coin": "BTC",
-   "apr": 0.29,
-   "days": 0,
-   "kind": "flex",
-   "base": 0.04,
-   "note": "0.29% на перші 0.01 BTC, далі 0.04%",
-   "newbie": false,
-   "min": 0.0015,
-   "cap": 0.01,
-   "url": "https://www.binance.com/uk-UA/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -444,19 +444,6 @@
    "url": "https://www.bitget.com/uk/earning/savings"
   },
   {
-   "exchange": "KuCoin",
-   "coin": "ETH",
-   "apr": 2.39,
-   "days": 0,
-   "kind": "staking",
-   "base": null,
-   "note": null,
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.kucoin.com/uk/earn"
-  },
-  {
    "exchange": "OKX",
    "coin": "ETH",
    "apr": 2.15,
@@ -468,6 +455,19 @@
    "min": 0.001,
    "cap": null,
    "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "ETH",
+   "apr": 2.15,
+   "days": 0,
+   "kind": "staking",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
   },
   {
    "exchange": "Binance",
@@ -509,6 +509,19 @@
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
   },
   {
+   "exchange": "OKX",
+   "coin": "ETH",
+   "apr": 1.7,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
    "exchange": "KuCoin",
    "coin": "ETH",
    "apr": 1.6,
@@ -533,19 +546,6 @@
    "min": null,
    "cap": 2000.0,
    "url": "https://www.bitget.com/uk/earning/savings"
-  },
-  {
-   "exchange": "OKX",
-   "coin": "ETH",
-   "apr": 1.4,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -602,11 +602,11 @@
   {
    "exchange": "Binance",
    "coin": "ETH",
-   "apr": 0.87,
+   "apr": 0.86,
    "days": 0,
    "kind": "flex",
-   "base": 0.77,
-   "note": "0.87% на перші 0.2 ETH, далі 0.77%",
+   "base": 0.76,
+   "note": "0.86% на перші 0.2 ETH, далі 0.76%",
    "newbie": false,
    "min": 0.002,
    "cap": 0.2,
@@ -797,7 +797,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.08,
+   "apr": 1.09,
    "days": 0,
    "kind": "flex",
    "base": null,
