@@ -1,20 +1,7 @@
 {
- "generated": "2026-12-22T17:29:43Z",
- "count": 156,
+ "generated": "2026-12-22T22:56:00Z",
+ "count": 155,
  "events": [
-  {
-   "id": "bitget-12560603902738:winners",
-   "promo": "bitget-12560603902738",
-   "exchange": "Bitget",
-   "kind": "winners",
-   "at": "2026-12-08T18:00:00Z",
-   "approx": false,
-   "title": "Bitget Live Streamer Rewards: Period 2 (Nov 25– Dec 8, 2026) Winners Announcement",
-   "type": "rewards",
-   "prize": null,
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603902738"
-  },
   {
    "id": "kucoin-364927:start",
    "promo": "kucoin-364927",
@@ -25,7 +12,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$22 320",
+   "prize_usd_fmt": "$22 620",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -38,7 +25,7 @@
    "title": "STRN Spot Trading Competition: Share 1.8M STRN!",
    "type": "competition",
    "prize": "1.8 млн STRN",
-   "prize_usd_fmt": "$83 180",
+   "prize_usd_fmt": "$84 530",
    "url": "https://t.me/OKXAnnouncements/7461"
   },
   {
@@ -90,7 +77,7 @@
    "title": "ZETA Spot Trade to Earn: Share 3M ZETA!",
    "type": "airdrop",
    "prize": "3 млн ZETA",
-   "prize_usd_fmt": "$62 100",
+   "prize_usd_fmt": "$65 070",
    "url": "https://t.me/OKXAnnouncements/7464"
   },
   {
@@ -103,7 +90,7 @@
    "title": "Openhelix (PHELIX) Listing Campaign — 560,000 PHELIX Giveaway",
    "type": "airdrop",
    "prize": "560 000 PHELIX",
-   "prize_usd_fmt": "$12 280",
+   "prize_usd_fmt": "$12 540",
    "url": "https://www.kucoin.com/announcement/en-openhelix-phelix-listing-campaign-560000-phelix-giveaway?lang=en_US"
   },
   {
@@ -129,7 +116,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$28 320",
+   "prize_usd_fmt": "$28 110",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -168,7 +155,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$63 020",
+   "prize_usd_fmt": "$62 330",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -194,7 +181,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "type": "airdrop",
    "prize": "1 672 000 GEN",
-   "prize_usd_fmt": "$59 370",
+   "prize_usd_fmt": "$59 170",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US"
   },
   {
@@ -207,7 +194,7 @@
    "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
    "type": "earn",
    "prize": "4200 млн GEN",
-   "prize_usd_fmt": "$149.1 млн",
+   "prize_usd_fmt": "$148.6 млн",
    "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US"
   },
   {
@@ -285,7 +272,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$176 тис.",
+   "prize_usd_fmt": "$187 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a"
   },
   {
@@ -298,7 +285,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "type": "airdrop",
    "prize": "2 млн GEN",
-   "prize_usd_fmt": "$71 020",
+   "prize_usd_fmt": "$70 780",
    "url": "https://www.bitget.com/support/articles/12560603903359"
   },
   {
@@ -350,7 +337,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "type": "competition",
    "prize": "2 млн KITE",
-   "prize_usd_fmt": "$114 тис.",
+   "prize_usd_fmt": "$121 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58"
   },
   {
@@ -415,7 +402,7 @@
    "title": "We are launching Flash Earn Lite with STRN (Saturn) to share 4,000,000 STRN in rewards | Dec 18-23, 2026",
    "type": "airdrop",
    "prize": "4 млн STRN",
-   "prize_usd_fmt": "$185 тис.",
+   "prize_usd_fmt": "$188 тис.",
    "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn?channelid=ACE505900"
   },
   {
@@ -428,7 +415,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "type": "airdrop",
    "prize": "368 000 POWER",
-   "prize_usd_fmt": "$55 020",
+   "prize_usd_fmt": "$55 490",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US"
   },
   {
@@ -441,7 +428,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Quantum Security” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 160",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/0e5e97c083c346a6a9fa2dc049477811"
   },
   {
@@ -506,7 +493,7 @@
    "title": "MTX Simple Earn Limited-Time High-Yield Event Is Live - Earn Up to 30% APR",
    "type": "earn",
    "prize": "500 000 MTX",
-   "prize_usd_fmt": "$52 700",
+   "prize_usd_fmt": "$53 700",
    "url": "https://www.bitget.com/support/articles/12560603903911"
   },
   {
@@ -532,7 +519,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$2 380",
+   "prize_usd_fmt": "$2 390",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -545,7 +532,7 @@
    "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
    "type": "earn",
    "prize": "4200 млн GEN",
-   "prize_usd_fmt": "$149.1 млн",
+   "prize_usd_fmt": "$148.6 млн",
    "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US"
   },
   {
@@ -584,7 +571,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "type": "airdrop",
    "prize": "1.6 млн GEN",
-   "prize_usd_fmt": "$56 820",
+   "prize_usd_fmt": "$56 620",
    "url": "https://www.bitget.com/support/articles/12560603904027"
   },
   {
@@ -597,7 +584,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$176 тис.",
+   "prize_usd_fmt": "$187 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a"
   },
   {
@@ -610,7 +597,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "type": "airdrop",
    "prize": "2 млн GEN",
-   "prize_usd_fmt": "$71 020",
+   "prize_usd_fmt": "$70 780",
    "url": "https://www.bitget.com/support/articles/12560603903359"
   },
   {
@@ -675,7 +662,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "type": "competition",
    "prize": "2 млн KITE",
-   "prize_usd_fmt": "$114 тис.",
+   "prize_usd_fmt": "$121 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58"
   },
   {
@@ -740,7 +727,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$22 320",
+   "prize_usd_fmt": "$22 620",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -831,7 +818,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 160",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e"
   },
   {
@@ -883,7 +870,7 @@
    "title": "CandyBomb x GEN: Trade to share 2,000,000 GEN",
    "type": "airdrop",
    "prize": "2 млн GEN",
-   "prize_usd_fmt": "$71 020",
+   "prize_usd_fmt": "$70 780",
    "url": "https://www.bitget.com/support/articles/12560603903359"
   },
   {
@@ -922,7 +909,7 @@
    "title": "Openhelix (PHELIX) Listing Campaign — 560,000 PHELIX Giveaway",
    "type": "airdrop",
    "prize": "560 000 PHELIX",
-   "prize_usd_fmt": "$12 280",
+   "prize_usd_fmt": "$12 540",
    "url": "https://www.kucoin.com/announcement/en-openhelix-phelix-listing-campaign-560000-phelix-giveaway?lang=en_US"
   },
   {
@@ -935,7 +922,7 @@
    "title": "Bitget PoolX is listing GenLayer (GEN): Lock ETH to get 1,600,000 GEN airdrop",
    "type": "airdrop",
    "prize": "1.6 млн GEN",
-   "prize_usd_fmt": "$56 820",
+   "prize_usd_fmt": "$56 620",
    "url": "https://www.bitget.com/support/articles/12560603904027"
   },
   {
@@ -1069,19 +1056,6 @@
    "url": "https://announcements.bybit.com/en/article/ama-powering-up-p2p-in-latam-join-the-conversation--art297529068ac5/"
   },
   {
-   "id": "bybit-article.art0ee3504ec96b:end",
-   "promo": "bybit-article.art0ee3504ec96b",
-   "exchange": "Bybit",
-   "kind": "end",
-   "at": "2026-12-31T00:00:00Z",
-   "approx": false,
-   "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
-   "type": "competition",
-   "prize": "3.2 млн USDT",
-   "prize_usd_fmt": null,
-   "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/"
-  },
-  {
    "id": "bybit-article.art40359b67fe16:end",
    "promo": "bybit-article.art40359b67fe16",
    "exchange": "Bybit",
@@ -1093,6 +1067,19 @@
    "prize": "150 USDT",
    "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/south-asia-convert-go-swap-and-earn-up-to-150-usdt--art40359b67fe16/"
+  },
+  {
+   "id": "bybit-article.art0ee3504ec96b:end",
+   "promo": "bybit-article.art0ee3504ec96b",
+   "exchange": "Bybit",
+   "kind": "end",
+   "at": "2026-12-31T00:00:00Z",
+   "approx": false,
+   "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
+   "type": "competition",
+   "prize": "3.2 млн USDT",
+   "prize_usd_fmt": null,
+   "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/"
   },
   {
    "id": "bybit-article.art10376399e577:end",
@@ -1130,7 +1117,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "type": "airdrop",
    "prize": "1 672 000 GEN",
-   "prize_usd_fmt": "$59 370",
+   "prize_usd_fmt": "$59 170",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US"
   },
   {
@@ -1186,19 +1173,6 @@
    "url": "https://www.gate.com/announcements/article/103379"
   },
   {
-   "id": "bitget-12560603903061:end",
-   "promo": "bitget-12560603903061",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-31T13:00:00Z",
-   "approx": false,
-   "title": "Bitget CFD Championship (phase 26): Four reward pools, 75,000 USDT to share",
-   "type": "competition",
-   "prize": "75 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603903061"
-  },
-  {
    "id": "bybit-article.art392cb599e3b3:end",
    "promo": "bybit-article.art392cb599e3b3",
    "exchange": "Bybit",
@@ -1210,6 +1184,19 @@
    "prize": "500 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/stock-buzz-ai-season-share-up-to-500-000-usdt--art392cb599e3b3/"
+  },
+  {
+   "id": "bitget-12560603903061:end",
+   "promo": "bitget-12560603903061",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-31T13:00:00Z",
+   "approx": false,
+   "title": "Bitget CFD Championship (phase 26): Four reward pools, 75,000 USDT to share",
+   "type": "competition",
+   "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603903061"
   },
   {
    "id": "bitget-12560603903399:end",
@@ -1429,7 +1416,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Quantum Security” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 160",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/0e5e97c083c346a6a9fa2dc049477811"
   },
   {
@@ -1455,7 +1442,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "type": "airdrop",
    "prize": "368 000 POWER",
-   "prize_usd_fmt": "$55 020",
+   "prize_usd_fmt": "$55 490",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US"
   },
   {
@@ -1546,7 +1533,7 @@
    "title": "Spot Trading Tournament Season 17: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$176 тис.",
+   "prize_usd_fmt": "$187 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/95e82e3a51a74f3ba435e1be00e3e92a"
   },
   {
@@ -1585,7 +1572,7 @@
    "title": "Spot Trading Tournament Season 18: Trade to Share Up to 2,000,000 KITE Token Vouchers",
    "type": "competition",
    "prize": "2 млн KITE",
-   "prize_usd_fmt": "$114 тис.",
+   "prize_usd_fmt": "$121 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28f61f58121945e883e7a4fa20288b58"
   },
   {
@@ -1663,7 +1650,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 160",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e"
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:31+00:00",
+ "generated": "2026-12-22T22:57+00:00",
  "count": 14,
  "sources": {
   "ICO Drops": {
@@ -168,7 +168,7 @@
    "kind": "ICM",
    "platform": "MetaDAO",
    "status": "active",
-   "when_txt": "22h left",
+   "when_txt": "17h left",
    "start": null,
    "end": null,
    "price": "$0.003",

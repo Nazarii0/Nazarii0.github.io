@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T17:31:49Z",
+ "generated": "2026-12-22T22:57:33Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 9.89,
+   "apr": 10.06,
    "days": 0,
    "kind": "flex",
-   "base": 1.89,
-   "note": "9.89% до 200 USDT, далі 1.89%",
+   "base": 2.06,
+   "note": "10.06% до 200 USDT, далі 2.06%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.58,
+   "apr": 4.61,
    "days": 0,
    "kind": "flex",
-   "base": 1.58,
-   "note": "4.58% на перші 200 USDT, далі 1.58%",
+   "base": 1.61,
+   "note": "4.61% на перші 200 USDT, далі 1.61%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -228,8 +228,8 @@
    "apr": 6.0,
    "days": 0,
    "kind": "flex",
-   "base": 3.73,
-   "note": "6.00% до 300 USDC, далі 3.73%",
+   "base": 3.74,
+   "note": "6.00% до 300 USDC, далі 3.74%",
    "newbie": false,
    "min": null,
    "cap": 300.0,
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 5.12,
+   "apr": 5.17,
    "days": 0,
    "kind": "flex",
-   "base": 2.12,
-   "note": "5.12% на перші 5 000 USDC, далі 2.12%",
+   "base": 2.17,
+   "note": "5.17% на перші 5 000 USDC, далі 2.17%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -366,19 +366,6 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
-   "exchange": "Binance",
-   "coin": "BTC",
-   "apr": 0.3,
-   "days": 0,
-   "kind": "flex",
-   "base": 0.05,
-   "note": "0.30% на перші 0.01 BTC, далі 0.05%",
-   "newbie": false,
-   "min": 0.0015,
-   "cap": 0.01,
-   "url": "https://www.binance.com/uk-UA/earn/simple-earn"
-  },
-  {
    "exchange": "KuCoin",
    "coin": "BTC",
    "apr": 0.3,
@@ -390,6 +377,19 @@
    "min": null,
    "cap": null,
    "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "Binance",
+   "coin": "BTC",
+   "apr": 0.29,
+   "days": 0,
+   "kind": "flex",
+   "base": 0.04,
+   "note": "0.29% на перші 0.01 BTC, далі 0.04%",
+   "newbie": false,
+   "min": 0.0015,
+   "cap": 0.01,
+   "url": "https://www.binance.com/uk-UA/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
