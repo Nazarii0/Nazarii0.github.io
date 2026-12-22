@@ -397,6 +397,7 @@
    "ref": "https://trgo.co/uk/r/KSIX11",
    "links": [
     {
+     "id": "kolo",
      "t": "1. Kolo: картка, +$20 за витрату $100",
      "url": "https://get.kolo.xyz/p764968"
     },
@@ -405,6 +406,7 @@
      "url": "https://trgo.co/uk/r/KSIX11"
     },
     {
+     "id": "wirex",
      "t": "Картка Wirex (замість Kolo)",
      "url": "https://wirex.onelink.me/gi8H/referral?deep_link_sub1=referral_code:0xD749eE302264658A2679e0cde774b9A91Afa44f0"
     }
