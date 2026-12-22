@@ -1,33 +1,53 @@
-import json, time, urllib.error, urllib.request
-from concurrent.futures import ThreadPoolExecutor
-def get(u, h=False):
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=25)
-        b = r.read(); d = json.loads(b); hd = {k.lower(): v for k, v in r.headers.items()}
-        print("## 200", len(b), u[:170], {k: hd[k] for k in hd if k in ("age", "date", "expires", "last-modified", "cache-control", "x-cache", "cf-cache-status", "etag", "via") or "ratelimit" in k}, flush=True); return d
-    except urllib.error.HTTPError as e: print("##", e.code, u[:170], e.read(200))
-    except Exception as e: print("## ERR", u[:170], repr(e)[:200])
-def show(x, n=1500): print("  ", json.dumps(x, ensure_ascii=False)[:n], flush=True)
-P = "https://guest.api.arcadia.pinnacle.com/0.1"
-def pin(_=0):
-    d = get(P + "/sports/29/markets/straight?primaryOnly=true&withSpecials=false") or []
-    return {(m["matchupId"], m["key"]): m["version"] for m in d}
-a = pin(); t0 = time.time()
-M = "https://api.matchbook.com/edge/rest/events?states=open&include-prices=true&odds-type=DECIMAL&price-depth=1&exchange-type=back-lay&side=back&currency=EUR&per-page=20&market-per-page=8"
-now = int(time.time())
-for s in (15, 9, 4, 6):
-    d = get(f"{M}&sport-ids={s}&after={now}&before={now+129600}") or {}
-    ev = d.get("events", []); print("   total", d.get("total"), len(ev), sorted({(m["name"], m["market-type"], m.get("handicap") is not None) for e in ev for m in e["markets"]})[:14])
-    for e in ev[:1]:
-        for m in e["markets"][:5]: show([e["name"], e["start"], m["name"], m["market-type"], m.get("handicap"), m.get("asian-handicap"), [(r["name"], r.get("handicap"), r.get("asian-handicap"), [(p["odds"], p["available-amount"], p["side"]) for p in r["prices"][:2]]) for r in m["runners"]]], 700)
-S = "https://api.smarkets.com/v3"
-for t in ("football_match", "tennis_match", "basketball_match", "ice_hockey_match", "esports_match"):
-    d = get(f"{S}/events/?type={t}&state=upcoming&limit=100&sort=start_datetime,id") or {}
-    ev = d.get("events", []); print("  ", t, len(ev), [(e["name"], e["start_datetime"]) for e in ev[:2]])
-    if ev:
-        ms = (get(f"{S}/events/{','.join(e['id'] for e in ev[:50])}/markets/") or {}).get("markets", [])
-        c = {}
-        for m in ms: k = (m["name"], json.dumps(m["market_type"])); c[k] = c.get(k, 0) + 1
-        print("  ", len(ms), sorted(c.items(), key=lambda x: -x[1])[:14])
-for i in range(3):
-    time.sleep(max(0, t0 + 40 * (i + 1) - time.time())); b = pin(); print("  PIN changed after", round(time.time() - t0), sum(1 for k in a if k in b and a[k] != b[k]), "of", len(a), "new", len(set(b) - set(a)))
+"""Проганяє сканер на справжніх даних 100 секунд і друкує підсумок."""
+import asyncio, collections, logging, os, sys, time
+sys.path.insert(0, "scanner")
+import aiohttp
+from arb.__main__ import SOURCES
+from arb.engine import Engine
+from arb.calc import drop_broken
+logging.basicConfig(level=logging.WARNING, format="LOG %(message)s")
+FREE = ["vbet", "betking", "beton", "pinnacle", "unibet", "matchbook", "smarkets"]
+async def main():
+    e = Engine({"min_profit": 0.0, "max_age_prematch": 900 if os.environ.get("LOOSE") else 180, "max_age_live": 15})
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40)) as http:
+        ts = [asyncio.create_task(c({"live": True, "enabled": True}, "", http).run(e)) for c in SOURCES if c.name in FREE]
+        t0 = time.time()
+        while time.time() - t0 < 100:
+            await asyncio.sleep(10); t = time.perf_counter(); e.recompute(); d = time.perf_counter() - t
+        for t in ts: t.cancel()
+    print("## calc", round(d, 2), "s", e.stats)
+    for n in FREE:
+        ev = [x for (s, _), v in e.parts.items() if s == n for x in v]; q = [y for x in ev for y in x.quotes]
+        kept = sum(len(drop_broken(x.quotes)) for x in ev)
+        print("## SRC", n, e.status.get(n), "events", collections.Counter((x.sport, x.live) for x in ev), "quotes", len(q), "kept", kept, "oldest", round(time.time() - min((y.ts for y in q), default=0)))
+    by = collections.defaultdict(set); sz = collections.Counter()
+    for m in e.matcher.matches.values():
+        by[len(m.members)].add(m.id)
+        srcs = sorted({s for s, _ in m.members})
+        for i, a in enumerate(srcs):
+            for b in srcs[i + 1:]: sz[a, b] += 1
+    print("## matches by number of sources", {k: len(v) for k, v in sorted(by.items())}); print("## pairs", dict(sz))
+    pairs = [m.names for m in e.matcher.matches.values() if len({(a.lower(), b.lower()) for a, b in m.names}) > 1]
+    print("## name variants"); [print("   ", x) for x in pairs[:45]]
+    a = e.sorted(); print("## ARBS", len(a), "suspicious", sum(x.suspicious for x in a), "live", sum(x.live for x in a))
+    ua = {"VBET", "Betking", "Beton"}; u = [x for x in a if {l.quote.book for l in x.legs} <= ua]; print("## UA-only arbs", len(u))
+    for x in u[:15] + a[:30]:
+        print("   ", x.profit, "LIVE" if x.live else "pre", x.sport, x.home, "-", x.away, time.strftime("%d %H:%M", time.gmtime(x.start)), x.scope, "|", " + ".join(f"{l.quote.book} {l.label} {l.quote.odds}" for l in x.legs))
+    # Однакова ставка в різних конторах має коштувати приблизно однаково: різкі розбіжності видають помилку розбору.
+    g = collections.defaultdict(dict)
+    for ev in e.parts.values():
+        for x in ev:
+            r = e.matcher.assign(x)
+            if r and not x.live:
+                from arb.calc import flip
+                for y in drop_broken(x.quotes):
+                    y = flip(y) if r[1] else y; g[r[0].id, y.market, y.scope, y.outcome, y.line][y.book] = y.odds
+    dev = collections.defaultdict(list); worst = []
+    for k, v in g.items():
+        if len(v) >= 3:
+            med = sorted(1 / o for o in v.values())[len(v) // 2]
+            for b, o in v.items():
+                dev[b, k[1], k[2]].append(abs(1 / o - med)); worst.append((abs(1 / o - med), k, v))
+    print("## mean deviation from median probability"); [print("   ", k, len(v), round(sum(v) / len(v), 4), "max", round(max(v), 3)) for k, v in sorted(dev.items())]
+    print("## worst"); [print("   ", round(w, 3), e.matcher.matches[k[0]].names[:3] if k[0] in e.matcher.matches else k[0], k[1:], v) for w, k, v in sorted(worst, key=lambda z: -z[0])[:16]]
+asyncio.run(main())

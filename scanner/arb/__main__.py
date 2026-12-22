@@ -13,13 +13,19 @@ from aiohttp import web
 
 from .engine import Engine
 from .server import Api
+from .sources.altenar import Betking, Beton
 from .sources.cloudbet import Cloudbet
 from .sources.demo import Demo
+from .sources.kambi import Kambi
+from .sources.matchbook import Matchbook
 from .sources.odds_api_io import OddsApiIo
+from .sources.pinnacle import Pinnacle
+from .sources.smarkets import Smarkets
 from .sources.sxbet import SxBet
 from .sources.the_odds_api import TheOddsApi
+from .sources.vbet import Vbet
 
-SOURCES = [OddsApiIo, TheOddsApi, Cloudbet, SxBet]
+SOURCES = [Vbet, Betking, Beton, Pinnacle, Kambi, Matchbook, Smarkets, OddsApiIo, TheOddsApi, Cloudbet, SxBet]
 log = logging.getLogger("arb")
 
 
@@ -46,7 +52,7 @@ async def main() -> None:
                 key = os.environ.get(cls.env, "").strip()
                 if not c.get("enabled"):
                     continue
-                if not key:
+                if cls.env and not key:
                     log.warning("%s увімкнено, але ключа %s немає в .env: пропускаю", cls.name, cls.env)
                     engine.fail(cls.name, "немає ключа")
                     continue

@@ -13,6 +13,45 @@ suspicious_from = 12      # від цього прибутку вважаємо,
 max_age_prematch = 180    # скільки секунд коефіцієнт вважається свіжим до матчу
 max_age_live = 12         # те саме для лайву
 
+# ---- Українські контори з ліцензією. Ключі не потрібні. ----
+[sources.vbet]
+enabled = true
+every = 45
+live = false
+hours = 48
+
+[sources.betking]
+enabled = true
+every = 45
+live = false
+
+[sources.beton]
+enabled = true
+every = 45
+live = false
+
+# ---- Іноземні. Ключі не потрібні, але ліцензії в Україні немає. ----
+# Увімкни, лише якщо маєш де там ставити.
+[sources.pinnacle]
+enabled = false           # безкоштовні ціни оновлюються раз на ~15 хв
+every = 60
+
+[sources.unibet]
+enabled = false
+every = 45
+live = false
+
+[sources.matchbook]
+enabled = false
+every = 45
+commission = 0.02
+
+[sources.smarkets]
+enabled = false
+every = 90
+commission = 0.02
+
+# ---- Далі потрібні ключі ----
 # Платний збірник: GG.bet, Vbet, 1xbet, Marathonbet, Stake та інші.
 # Скільки контор можна вписати, залежить від тарифу.
 [sources."odds-api.io"]
@@ -21,7 +60,7 @@ bookmakers = ["GG.bet", "Vbet"]
 sports = ["football", "tennis", "basketball", "ice-hockey"]
 every = 90
 live = false
-every_live = 10
+every_live = 15
 hours = 36
 max_events = 200
 
