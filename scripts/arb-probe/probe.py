@@ -12,7 +12,7 @@ async def main():
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40)) as http:
         ts = [asyncio.create_task(c({"live": True, "enabled": True}, "", http).run(e)) for c in SOURCES if c.name in FREE]
         t0 = time.time()
-        while time.time() - t0 < 100:
+        while time.time() - t0 < 45:
             await asyncio.sleep(10); t = time.perf_counter(); e.recompute(); d = time.perf_counter() - t
         for t in ts: t.cancel()
     print("## calc", round(d, 2), "s", e.stats)
@@ -29,7 +29,7 @@ async def main():
     print("## matches by number of sources", {k: len(v) for k, v in sorted(by.items())}); print("## pairs", dict(sz))
     pairs = [m.names for m in e.matcher.matches.values() if len({(a.lower(), b.lower()) for a, b in m.names}) > 1]
     print("## name variants"); [print("   ", x) for x in pairs[:45]]
-    a = e.sorted(); print("## ARBS", len(a), "suspicious", sum(x.suspicious for x in a), "live", sum(x.live for x in a))
+    a = e.sorted(); print("## NEAR", [(x.profit, x.home, x.legs[0].quote.book, x.legs[1].quote.url) for x in e.near]); print("## ARBS", len(a), "suspicious", sum(x.suspicious for x in a), "live", sum(x.live for x in a))
     ua = {"VBET", "Betking", "Beton"}; u = [x for x in a if {l.quote.book for l in x.legs} <= ua]; print("## UA-only arbs", len(u))
     for x in u[:15] + a[:30]:
         print("   ", x.profit, "LIVE" if x.live else "pre", x.sport, x.home, "-", x.away, time.strftime("%d %H:%M", time.gmtime(x.start)), x.scope, "|", " + ".join(f"{l.quote.book} {l.label} {l.quote.odds}" for l in x.legs))

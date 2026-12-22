@@ -21,6 +21,7 @@ def decimal(american: int) -> float:
 
 class Pinnacle(Source):
     name, base = "pinnacle", "https://guest.api.arcadia.pinnacle.com/0.1"
+    book = "Pinnacle"
 
     def jobs(self) -> list[Job]:
         return [Job(str(s), self.cfg.get("every", 60), lambda s=s: self.collect(s)) for s in SPORTS]

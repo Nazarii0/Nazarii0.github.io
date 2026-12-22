@@ -11,6 +11,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import web
 
+from .alerts import Alerts
 from .engine import Engine
 from .server import Api
 from .sources.altenar import Betking, Beton
@@ -47,6 +48,7 @@ async def main() -> None:
         if args.demo:
             sources.append(Demo({}, "", http))
         else:
+            engine.titles = {c.name: c.book or c.name for c in SOURCES}
             for cls in SOURCES:
                 c = cfg.get("sources", {}).get(cls.name, {})
                 key = os.environ.get(cls.env, "").strip()
@@ -57,13 +59,18 @@ async def main() -> None:
                     engine.fail(cls.name, "немає ключа")
                     continue
                 sources.append(cls(c, key, http))
+        engine.live = args.demo or any(s.cfg.get("live") for s in sources)
+        tasks = [engine.run(), *(s.run(engine) for s in sources)]
+        token, chat = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
+        if token and chat and not args.demo:
+            tasks.append(Alerts(cfg.get("alerts", {}), token, chat, http).run(engine))
         if not sources:
             log.warning("Жодного джерела не підключено: вилок не буде. Дивись README.md")
         runner = web.AppRunner(Api(engine, srv.get("origins", []), args.demo).app())
         await runner.setup()
         await web.TCPSite(runner, os.environ.get("ARB_HOST") or srv.get("host", "127.0.0.1"), srv.get("port", 8090)).start()
         log.info("працюю: джерел %d", len(sources))
-        await asyncio.gather(engine.run(), *(s.run(engine) for s in sources))
+        await asyncio.gather(*tasks)
 
 
 if __name__ == "__main__":

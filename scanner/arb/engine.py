@@ -13,6 +13,7 @@ from .matching import Matcher
 from .models import HCAP, Arb, Event
 
 log = logging.getLogger("arb")
+NEAR = -5          # від якого відсотка показуємо «майже вилки»
 
 
 class Engine:
@@ -27,6 +28,9 @@ class Engine:
         self.arbs: dict[str, Arb] = {}
         self.status: dict[str, dict] = {}
         self.stats = {"events": 0, "matched": 0, "books": []}
+        self.near: list[Arb] = []            # найближче до вилки, коли самих вилок немає
+        self.titles: dict[str, str] = {}     # назва джерела -> назва контори для сайту
+        self.live = False                    # чи збираємо лайв узагалі
         self.version = 0
         self.dirty = asyncio.Event()
         self.changed = asyncio.Condition()
@@ -63,25 +67,33 @@ class Engine:
         self.matcher.prune(alive)
 
         fresh: dict[str, Arb] = {}
-        matched = 0
+        matched, near = 0, []
         for mid, items in groups.items():
             m, live = self.matcher.matches[mid], mid in live_ids
             limit = self.max_age_live if live else self.max_age
             quotes = [calc.flip(q) if sw else q for e, sw in items for q in e.quotes
                       if -5 <= now - q.ts <= limit
                       # У лайві одні контори рахують фору від поточного рахунку, інші від початку матчу.
-                      and not (live and m.sport == "football" and q.market == HCAP)]
+                      and not (live and m.sport in ("football", "hockey") and q.market == HCAP)]
             names = {q.book for q in quotes}
             books |= names
             if len(names) < 2:
                 continue
             matched += 1
-            for item in calc.find_arbs(m.sport, quotes, self.min_profit):
+            items = calc.find_arbs(m.sport, quotes, min(self.min_profit, NEAR))
+            if items:
+                top = max(items, key=lambda i: i[2])
+                near.append((top[2], m, live, top))
+            for item in items:
+                if item[2] < self.min_profit:
+                    continue
                 a = calc.build(m, live, item, self.suspicious_from)
                 a.first_seen = self.arbs[a.id].first_seen if a.id in self.arbs else now
                 fresh[a.id] = a
         self._log_closed([a for i, a in self.arbs.items() if i not in fresh], now)
         self.arbs = fresh
+        near.sort(key=lambda x: -x[0])
+        self.near = [] if fresh else [calc.build(m, live, i, self.suspicious_from) for _, m, live, i in near[:3]]
         self.stats = {"events": len(groups), "matched": matched, "books": sorted(books)}
         self.version += 1
         return self.sorted()
@@ -115,7 +127,7 @@ class Engine:
                 await asyncio.to_thread(self.recompute)
             except Exception:
                 log.exception("помилка перерахунку")
-                self.arbs = {}               # краще нічого, ніж застарілі вилки
+                self.arbs, self.near = {}, []    # краще нічого, ніж застарілі вилки
                 self.version += 1
             async with self.changed:
                 self.changed.notify_all()

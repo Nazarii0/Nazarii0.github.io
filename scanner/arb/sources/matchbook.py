@@ -15,6 +15,7 @@ RESULTS = {"football": {"Match Odds": REG}, "tennis": {"Moneyline": FULL, "Match
 
 class Matchbook(Source):
     name, base = "matchbook", "https://api.matchbook.com/edge/rest"
+    book = "Matchbook"
 
     def jobs(self) -> list[Job]:
         return [Job(str(s), self.cfg.get("every", 45), lambda s=s: self.collect(s)) for s in SPORTS]

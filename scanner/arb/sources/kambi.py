@@ -22,6 +22,7 @@ SIDES = {RESULT: {"OT_ONE": "H", "OT_CROSS": "D", "OT_TWO": "A"}, TOTAL: {"OT_OV
 
 class Kambi(Source):
     name, base = "unibet", "https://eu-offering-api.kambicdn.com/offering/v2018/ub"
+    book = "Unibet"
 
     def jobs(self) -> list[Job]:
         return [Job(s, self.cfg.get("every", 8 if self.cfg.get("live") else 45), lambda s=s: self.collect(s))

@@ -1,4 +1,4 @@
-"""Betking і Beton: обидві українські контори працюють на платформі Altenar.
+"""Betkings і Beton: обидві українські контори працюють на платформі Altenar.
 
 Їхні сторінки читають лінію з цієї адреси без входу, тож і ми робимо так само. Ціни звірено із сайтами 22.12.2026.
 """
@@ -11,7 +11,8 @@ import time
 from ..models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from .base import Job, Source, iso, num
 
-SITES = {"betking": ("Betking", "https://betking.com.ua/sports-book/"), "beton": ("Beton", "https://beton.ua/sportsbook")}
+LINKS = {"betking": "https://betkings.com.ua/sports-book/?page=event&eventId={id}&sportId={sport}",
+         "beton": "https://beton.ua/sportsbook/page/event/eventId/{id}/sportId/{sport}"}
 SPORTS = {66: "football", 67: "basketball", 68: "tennis", 70: "hockey", 145: "esports"}
 OT = re.compile(r"incl\. (?:overtime|OT)", re.I)
 WIN, HAND, OU = {1: "H", 2: "D", 3: "A"}, {1714: "home", 1715: "away"}, {12: "over", 13: "under"}
@@ -44,10 +45,6 @@ def meaning(sport: str, type_id: int, name: str) -> tuple | None:
 class Altenar(Source):
     base = "https://sb2frontend-altenar2.biahosted.com/api/widget"
 
-    def __init__(self, cfg, key, http) -> None:
-        super().__init__(cfg, key, http)
-        self.book, self.url = SITES[self.name]
-
     def jobs(self) -> list[Job]:
         out = [Job(f"{s}/pre", self.cfg.get("every", 45), lambda s=s: self.collect(s, False)) for s in SPORTS]
         if self.cfg.get("live"):
@@ -71,6 +68,7 @@ class Altenar(Source):
             if not sep or g["sportId"] != sport_id or iso(g["startDate"]) > until:
                 continue
             e = Event(self.name, str(g["id"]), sport, champs.get(g.get("champId"), ""), home, away, iso(g["startDate"]), live)
+            url, best = LINKS[self.name].format(id=g["id"], sport=sport_id), {}
             for mid in g["marketIds"]:
                 m = markets.get(mid)
                 known = m and meaning(sport, m["typeId"], m["name"])
@@ -85,14 +83,18 @@ class Altenar(Source):
                     if o and o["typeId"] in sides and o.get("oddStatus") == 0 and o.get("price"):
                         # Сайт показує й приймає два знаки, решту відкидає: 1.7778 це 1.77.
                         price = math.floor(o["price"] * 100 + 1e-6) / 100
-                        e.quotes.append(Quote(self.book, market, scope, sides[o["typeId"]], price, now, line, url=self.url))
+                        # Той самий ринок буває двічі (звичайний і «0% маржі»): беремо кращу ціну.
+                        k = market, scope, sides[o["typeId"]], line
+                        if k not in best or price > best[k].odds:
+                            best[k] = Quote(self.book, market, scope, k[2], price, now, line, url=url)
+            e.quotes = list(best.values())
             out.append(e)
         return out
 
 
 class Betking(Altenar):
-    name = "betking"
+    name, book = "betking", "Betkings"
 
 
 class Beton(Altenar):
-    name = "beton"
+    name, book = "beton", "Beton"

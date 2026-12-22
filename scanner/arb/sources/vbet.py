@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from urllib.parse import quote
 
 from ..models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from .base import ApiError, Job, Source
@@ -33,7 +34,7 @@ SIDES = {RESULT: {"W1": "H", "X": "D", "W2": "A", "1X": "HD", "X2": "DA", "12": 
 
 
 class Vbet(Source):
-    name, base = "vbet", "wss://eu-swarm-ws-re.betconstruct.com/"
+    name, book, base = "vbet", "VBET", "wss://eu-swarm-ws-re.betconstruct.com/"
     site = 18746530          # номер vbet.ua на платформі
 
     def jobs(self) -> list[Job]:
@@ -56,20 +57,24 @@ class Vbet(Source):
                 return d["data"]
             await ask("1", "request_session", {"language": "eng", "site_id": self.site})
             data = await ask("2", "get", {"source": "betting", "subscribe": False, "what": {
-                "competition": ["name"], "game": ["id", "team1_name", "team2_name", "start_ts", "type", "is_blocked"],
+                "region": ["alias"], "competition": ["id", "name"], "game": ["id", "team1_name", "team2_name", "start_ts", "type", "is_blocked"],
                 "market": ["name", "market_type", "is_blocked"], "event": ["type_1", "base", "price"]}, "where": {
                 "sport": {"alias": alias}, "game": game,
                 "market": {"market_type": {"@in": sorted({k[1] for k in MARKETS if k[0] == sport})}}}})
-        return self.parse(data.get("data", data), sport, live, time.time())
+        return self.parse(data.get("data", data), alias, live, time.time())
 
-    def parse(self, data: dict, sport: str, live: bool, now: float) -> list[Event]:
-        out = []
-        for c in (data.get("competition") or {}).values():
+    def parse(self, data: dict, alias: str, live: bool, now: float) -> list[Event]:
+        sport, out = SPORTS[alias], []
+        leagues = [(r, c) for r in (data.get("region") or {}).values() for c in (r.get("competition") or {}).values()]
+        for r, c in leagues:
             for g in (c.get("game") or {}).values():
                 if not g.get("team1_name") or not g.get("team2_name") or g.get("is_blocked"):
                     continue
                 e = Event(self.name, str(g["id"]), sport, c.get("name", ""), g["team1_name"].strip(), g["team2_name"].strip(),
                           float(g["start_ts"]), live)
+                # Замість назв сайт приймає будь-який текст після номера, а без нього матч не відкриває.
+                url = "https://www.vbet.ua/" if live else "https://www.vbet.ua/uk/sports/pre-match/event-view/" \
+                    f"{alias}/{quote(r.get('alias') or 'x')}/{c['id']}-x/{g['id']}-x"
                 for m in (g.get("market") or {}).values():
                     known = MARKETS.get((sport, m.get("market_type"), m.get("name")))
                     if not known or m.get("is_blocked"):
@@ -81,7 +86,6 @@ class Vbet(Source):
                             continue
                         # Лінія стоїть біля кожної сторони зі своїм знаком, у нас вона завжди від господарів.
                         line = None if market == RESULT else -float(line) if k == "away" else float(line)
-                        e.quotes.append(Quote("VBET", market, scope, k, float(o["price"]), now, line,
-                                              url="https://www.vbet.ua/uk/sports/pre-match/event-view"))
+                        e.quotes.append(Quote(self.book, market, scope, k, float(o["price"]), now, line, url=url))
                 out.append(e)
         return out

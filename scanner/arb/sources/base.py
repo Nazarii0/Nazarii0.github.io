@@ -30,6 +30,7 @@ class ApiError(Exception):
 
 class Source:
     name = ""
+    book = ""       # назва контори на сайті
     base = ""
     env = ""        # змінна середовища з ключем
 

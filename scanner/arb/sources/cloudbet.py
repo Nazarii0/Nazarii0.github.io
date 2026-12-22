@@ -23,6 +23,7 @@ MARKETS = {
 
 class Cloudbet(Source):
     name, base, env = "cloudbet", "https://sports-api.cloudbet.com/pub/v2/odds", "CLOUDBET_API_KEY"
+    book = "Cloudbet"
 
     def headers(self) -> dict:
         return {"X-API-Key": self.key, "accept": "application/json"}

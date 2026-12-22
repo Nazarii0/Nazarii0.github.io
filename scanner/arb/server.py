@@ -13,7 +13,7 @@ from .models import SPORTS, Arb
 
 def pack(a: Arb) -> dict:
     return {
-        "id": a.id, "sport": a.sport, "league": a.league, "home": a.home, "away": a.away, "start": int(a.start),
+        "id": a.id, "match": a.match_id, "sport": a.sport, "league": a.league, "home": a.home, "away": a.away, "start": int(a.start),
         "live": a.live, "market": a.market, "scope": a.scope, "profit": a.profit, "notes": a.notes,
         "suspicious": a.suspicious, "max": a.max_total, "seen": int(a.first_seen),
         "legs": [{"book": x.quote.book, "label": x.label, "odds": x.quote.odds, "net": round(x.quote.net, 4),
@@ -34,7 +34,8 @@ class Api:
         if self._cache[0] != e.version:
             self._cache = (e.version, json.dumps({
                 "now": round(time.time(), 1), "demo": self.demo, "sports": SPORTS, "stats": e.stats,
-                "sources": [{"name": n, "ok": s["ok"], "updated": int(s["updated"]), "events": s["events"]}
+                "live": e.live, "near": [pack(a) for a in e.near],
+                "sources": [{"name": e.titles.get(n, n), "ok": s["ok"], "updated": int(s["updated"]), "events": s["events"]}
                             for n, s in sorted(e.status.items())],
                 "arbs": [pack(a) for a in e.sorted()[:self.limit]],
             }, ensure_ascii=False, separators=(",", ":")))

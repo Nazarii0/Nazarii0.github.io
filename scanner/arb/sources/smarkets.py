@@ -20,6 +20,7 @@ TYPES = {"football_match": "football", "tennis_match": "tennis", "basketball_mat
 
 class Smarkets(Source):
     name, base = "smarkets", "https://api.smarkets.com/v3"
+    book = "Smarkets"
 
     def __init__(self, *a) -> None:
         super().__init__(*a)

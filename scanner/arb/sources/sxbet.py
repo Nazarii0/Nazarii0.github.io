@@ -18,6 +18,7 @@ USDC = 10 ** 6
 
 class SxBet(Source):
     name, base, env = "sx.bet", "https://api.sx.bet", "SXBET_API_KEY"
+    book = "SX Bet"
 
     def headers(self) -> dict:
         return {"x-sx-api-key": self.key}
