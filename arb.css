@@ -1,0 +1,52 @@
+/* Сторінка «Вилки» */
+.ar-demo{padding:12px 16px;border-radius:16px;background:var(--yel);color:#0b0b0b;margin-bottom:14px}
+.ar-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.ar-tabs,.ar-chips,#arBooks{display:flex;flex-wrap:wrap;gap:8px}
+.ar-bar button,#arBooks button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:9px 15px;font:700 14px Manrope,system-ui;cursor:pointer}
+.ar-tabs button{font-size:16px;padding:10px 20px}
+.ar-bar button.on{background:var(--cta);color:var(--ctaInk);border-color:var(--cta)}
+#arBooks{padding-top:12px}
+#arBooks button:not(.on){opacity:.5;text-decoration:line-through}
+.ar-set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ar-set label{display:flex;flex-direction:column;gap:5px;color:var(--mute);font-weight:700;font-size:13px}
+.ar-set input[type=number],.ar-set select{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--hdr);color:var(--ink);font:700 16px Manrope,system-ui}
+.ar-set .ar-check{flex-direction:row;align-items:center;align-self:end;height:46px;color:var(--ink);font-size:14px;gap:9px}
+.ar-check input{width:20px;height:20px;accent-color:var(--cta)}
+.ar-books{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.ar-books summary{cursor:pointer;font-weight:700}
+.ar-books summary span{color:var(--mute)}
+.ar-list{display:flex;flex-direction:column;gap:12px}
+.ar-card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px}
+.ar-card.odd{border:1px dashed var(--red)}
+.ar-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:12px}
+.ar-top h3{font:800 18px/1.3 Manrope,system-ui;margin-bottom:4px}
+.ar-top p{margin:0;color:var(--mute);font-size:14px}
+.ar-card i{font-style:normal}
+.ar-live{font-style:normal;font-weight:800;font-size:12px;background:var(--red);color:#fff;border-radius:6px;padding:2px 7px}
+.ar-profit{flex:none;text-align:right;display:flex;flex-direction:column}
+.ar-profit b{font:800 26px/1.1 Unbounded,system-ui;color:#4ade80;font-variant-numeric:tabular-nums}
+.ar-profit span{font-weight:800}
+.ar-profit small,.ar-leg small{color:var(--mute);font-size:12.5px;font-weight:500;display:block}
+.ar-legs{display:flex;flex-direction:column;gap:6px}
+.ar-leg{display:grid;grid-template-columns:150px minmax(0,1fr) 92px 110px 110px 92px;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--soft);font-variant-numeric:tabular-nums}
+.ar-pick{font-weight:700}
+.ar-odds{font-weight:800;font-size:18px}
+.ar-bet b{font-size:17px}
+.ar-go{text-align:center;padding:9px 10px;border-radius:99px;background:var(--cta);color:var(--ctaInk);font-weight:800;font-size:14px;text-decoration:none}
+.ar-note{margin:10px 0 0;color:var(--mute);font-size:14px}
+.ar-card.odd .ar-note:first-of-type,.bad{color:#ff8a84!important}
+.ar-empty{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:34px 20px;text-align:center}
+.ar-empty b{font-size:19px}
+.ar-empty p{margin:6px auto 0;color:var(--mute);max-width:56ch}
+.ar-fine{margin-top:16px}
+@media(max-width:860px){
+  .ar-set{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ar-leg{grid-template-columns:1fr auto;gap:8px 12px}
+  .ar-odds{text-align:right}
+  .ar-pick{grid-column:1/-1;grid-row:2}
+  .ar-odds{grid-column:2;grid-row:1}
+  .ar-back{text-align:right}
+  .ar-go{grid-column:1/-1}
+  .ar-leg>span:empty{display:none}
+}
+@media(max-width:480px){.ar-card{padding:14px}.ar-top h3{font-size:16px}.ar-profit b{font-size:21px}}

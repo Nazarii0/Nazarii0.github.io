@@ -27,6 +27,7 @@
 | `#calendar` | Календар подій бірж | **працює** (`calendar.js/.css`, `data/calendar.json`) |
 | `#ico` | ICO / IDO / токенізовані IPO | **працює** (`ico.js/.css`, `data/ico.json`) |
 | `#staking` | Ставки Earn/стейкінгу | **працює** (`staking.js/.css`, `data/staking.json`) |
+| `#arb` | Вилки БК | сторінка готова (`arb.js/.css`), дані з власного сервера, адреса в `data/arb.json`; порожня адреса = заглушка |
 | `#guides` | Гайди | **працює** (`guides.js/.css`, `data/guides.json`: картки софту, поле `video` = YouTube-інструкція) |
 
 - `navy.html` це та сама сторінка в темно-синій темі (перемикач «Чорний / Темно-синій» внизу праворуч). **Будь-яку зміну в `index.html` повторюй у `navy.html`.** Відрізняються лише кольори в `:root`, `<title>`, `robots noindex`.
@@ -42,6 +43,7 @@ data/*.json                  дані, які пишуть парсери (ко�
 scripts/promos/              промки + календар
 scripts/ico/                 ICO
 scripts/staking/             стейкінг
+scanner/                     сканер вилок (окремий сервер, НЕ GitHub Actions), див. scanner/README.md
 .github/workflows/promos.yml єдиний робочий процес (усі парсери)
 ```
 

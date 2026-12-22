@@ -1,0 +1,5 @@
+{$ARB_DOMAIN} {
+	reverse_proxy arb:8090 {
+		flush_interval -1
+	}
+}
