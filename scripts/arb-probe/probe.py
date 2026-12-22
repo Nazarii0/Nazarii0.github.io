@@ -1,45 +1,33 @@
 import json, time, urllib.error, urllib.request
-def get(u):
-    t = time.time()
+from concurrent.futures import ThreadPoolExecutor
+def get(u, h=False):
     try:
         r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}), timeout=25)
-        b = r.read(); print(f"## 200 {len(b)}b {time.time()-t:.1f}s {u[:230]} cache={r.headers.get('cache-control')} rl={[v for k, v in r.headers.items() if 'ratelimit' in k.lower()]}"); return json.loads(b)
-    except urllib.error.HTTPError as e: print("##", e.code, u[:230], e.read(200)); return None
-    except Exception as e: print("## ERR", u[:230], repr(e)[:200]); return None
-def show(x, n=2600): print("  ", json.dumps(x, ensure_ascii=False)[:n], flush=True)
+        b = r.read(); d = json.loads(b); hd = {k.lower(): v for k, v in r.headers.items()}
+        print("## 200", len(b), u[:170], {k: hd[k] for k in hd if k in ("age", "date", "expires", "last-modified", "cache-control", "x-cache", "cf-cache-status", "etag", "via") or "ratelimit" in k}, flush=True); return d
+    except urllib.error.HTTPError as e: print("##", e.code, u[:170], e.read(200))
+    except Exception as e: print("## ERR", u[:170], repr(e)[:200])
+def show(x, n=1500): print("  ", json.dumps(x, ensure_ascii=False)[:n], flush=True)
 P = "https://guest.api.arcadia.pinnacle.com/0.1"
-sp = get(P + "/sports"); show([(s["id"], s["name"], s["matchupCount"]) for s in sp if s["matchupCount"]], 1500)
-for sid in (29, 33, 4, 19, 12):
-    mu = get(f"{P}/sports/{sid}/matchups?withSpecials=false&brandId=0") or []
-    mk = get(f"{P}/sports/{sid}/markets/straight?primaryOnly=false&withSpecials=false") or []
-    print("  ", sid, len(mu), len(mk))
-    if sid in (29, 33): show(next((m for m in mu if not m.get("parent")), None)); show([m for m in mu if m.get("parent")][:1], 1800)
-    if mk and mu:
-        ids = {m["id"] for m in mu}; one = next((m["matchupId"] for m in mk if m["matchupId"] in ids), None)
-        xs = [m for m in mk if m["matchupId"] == one]; show(xs[:1], 700); show([(m["key"], m["period"], m["type"], m.get("status"), m.get("isAlternate")) for m in xs], 900)
-        show(sorted({(str(m.get("type")), m.get("units"), m.get("parentId") is not None) for m in mu}), 600)
-K = "https://eu-offering-api.kambicdn.com/offering/v2018/ub"
-for s in ("football", "tennis", "basketball", "ice_hockey", "esports"):
-    d = get(f"{K}/listView/{s}.json?lang=en_GB&market=GB&useCombined=true") or {}
-    ev = d.get("events", []); print("  ", s, len(ev), [len(e.get("betOffers", [])) for e in ev[:8]])
-    if ev and s in ("football", "basketball"): show(next((e for e in ev if len(e["betOffers"]) > 1), ev[0]), 3800)
-    c = {}
-    for e in ev:
-        for b in e["betOffers"]: c[(b["criterion"]["englishLabel"], b["betOfferType"]["name"], b["criterion"].get("lifetime"))] = c.get((b["criterion"]["englishLabel"], b["betOfferType"]["name"], b["criterion"].get("lifetime")), 0) + 1
-    print("  ", c)
-if ev: show(get(f"{K}/betoffer/event/{ev[0]['event']['id']}.json?lang=en_GB&market=GB"), 600)
+def pin(_=0):
+    d = get(P + "/sports/29/markets/straight?primaryOnly=true&withSpecials=false") or []
+    return {(m["matchupId"], m["key"]): m["version"] for m in d}
+a = pin(); t0 = time.time()
+M = "https://api.matchbook.com/edge/rest/events?states=open&include-prices=true&odds-type=DECIMAL&price-depth=1&exchange-type=back-lay&side=back&currency=EUR&per-page=20&market-per-page=8"
+now = int(time.time())
+for s in (15, 9, 4, 6):
+    d = get(f"{M}&sport-ids={s}&after={now}&before={now+129600}") or {}
+    ev = d.get("events", []); print("   total", d.get("total"), len(ev), sorted({(m["name"], m["market-type"], m.get("handicap") is not None) for e in ev for m in e["markets"]})[:14])
+    for e in ev[:1]:
+        for m in e["markets"][:5]: show([e["name"], e["start"], m["name"], m["market-type"], m.get("handicap"), m.get("asian-handicap"), [(r["name"], r.get("handicap"), r.get("asian-handicap"), [(p["odds"], p["available-amount"], p["side"]) for p in r["prices"][:2]]) for r in m["runners"]]], 700)
 S = "https://api.smarkets.com/v3"
-d = get(S + "/events/?type=football_match&state=upcoming&limit=20&sort=start_datetime,id&with_new_type=true") or {}
-show(d.get("events", [])[:1], 1200); print("  ", d.get("pagination")); ids = ",".join(e["id"] for e in d.get("events", [])[:20])
-if ids:
-    m = (get(f"{S}/events/{ids}/markets/?limit_by_event=5") or {}).get("markets", []); show(m[:1], 1500); print("  ", sorted({(x.get("name"), str(x.get("market_type"))) for x in m})[:25])
-    mi = ",".join(x["id"] for x in m[:10])
-    show((get(f"{S}/markets/{mi}/contracts/") or {}).get("contracts", [])[:3], 1600); show(get(f"{S}/markets/{mi}/quotes/"), 700)
-M = "https://api.matchbook.com/edge/rest"
-d = get(M + "/events?sport-ids=15&per-page=3&states=open&include-prices=true&odds-type=DECIMAL&price-depth=1&exchange-type=back-lay&market-per-page=4") or {}
-print("  ", d.get("total")); show(d.get("events", [])[:2], 5000)
-show([(s["name"], s["id"]) for s in (get(M + "/lookups/sports?per-page=60") or {}).get("sports", [])], 1500)
-d = get("https://api.sx.bet/markets/active?pageSize=50&sportIds=5") or {}
-show([(m["type"], m["outcomeOneName"], m["outcomeTwoName"], m.get("line"), m["teamOneName"]) for m in d.get("data", {}).get("markets", [])], 1800); print("  ", d.get("data", {}).get("nextKey"))
-h = [m["marketHash"] for m in d.get("data", {}).get("markets", [])][:3]
-if h: show(get("https://api.sx.bet/orders-v3/odds/best?showTakerPerspective=true&marketHashes=" + ",".join(h)), 700)
+for t in ("football_match", "tennis_match", "basketball_match", "ice_hockey_match", "esports_match"):
+    d = get(f"{S}/events/?type={t}&state=upcoming&limit=100&sort=start_datetime,id") or {}
+    ev = d.get("events", []); print("  ", t, len(ev), [(e["name"], e["start_datetime"]) for e in ev[:2]])
+    if ev:
+        ms = (get(f"{S}/events/{','.join(e['id'] for e in ev[:50])}/markets/") or {}).get("markets", [])
+        c = {}
+        for m in ms: k = (m["name"], json.dumps(m["market_type"])); c[k] = c.get(k, 0) + 1
+        print("  ", len(ms), sorted(c.items(), key=lambda x: -x[1])[:14])
+for i in range(3):
+    time.sleep(max(0, t0 + 40 * (i + 1) - time.time())); b = pin(); print("  PIN changed after", round(time.time() - t0), sum(1 for k in a if k in b and a[k] != b[k]), "of", len(a), "new", len(set(b) - set(a)))
