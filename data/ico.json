@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T05:50+00:00",
+ "generated": "2026-12-23T13:36+00:00",
  "count": 14,
  "sources": {
   "ICO Drops": {
@@ -168,7 +168,7 @@
    "kind": "ICM",
    "platform": "MetaDAO",
    "status": "active",
-   "when_txt": "10h left",
+   "when_txt": "2h left",
    "start": null,
    "end": null,
    "price": "$0.003",
@@ -292,7 +292,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$65.81 M",
+   "mcap": "$65.96 M",
    "roi": null,
    "chain": null,
    "vesting": null,
