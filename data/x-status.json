@@ -66,28 +66,40 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-22T17:30:38Z",
+   "tried": "2026-12-23T05:49:36Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
    "at": "2026-12-22T17:30:38Z",
-   "errors": []
+   "errors": [
+    "syndication: HTTP Error 429: Too Many Requests",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
+   ]
   },
   "gate": {
-   "tried": "2026-12-22T17:31:28Z",
+   "tried": "2026-12-23T05:50:29Z",
    "ok": true,
-   "errors": [],
+   "errors": [
+    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ],
    "method": "syndication",
    "posts": 19,
    "at": "2026-12-22T17:31:28Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-22T17:31:34Z",
+   "tried": "2026-12-23T05:50:36Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
    "at": "2026-12-22T17:31:35Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ]
   },
   "WhiteBit": {
    "tried": "2026-12-19T22:57:34Z",
@@ -102,15 +114,16 @@
    ]
   }
  },
- "deep_checked": "2026-12-22T17:30:13Z",
+ "deep_checked": "2026-12-23T05:49:24Z",
  "methods": {
   "fxtwitter": {
    "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "syndication": {
-   "ok": false,
-   "error": "HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "posts": 20,
+   "ms": 247
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
@@ -122,7 +135,7 @@
   },
   "nitter:nitter.net": {
    "ok": false,
-   "error": "<urlopen error timed out>"
+   "error": "HTTP Error 410: Gone"
   },
   "nitter:nitter.poast.org": {
    "ok": false,
@@ -165,6 +178,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 3,
+ "ok": 0,
  "total": 8
 }

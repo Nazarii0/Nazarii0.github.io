@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:57+00:00",
+ "generated": "2026-12-23T05:50+00:00",
  "count": 14,
  "sources": {
   "ICO Drops": {
@@ -168,7 +168,7 @@
    "kind": "ICM",
    "platform": "MetaDAO",
    "status": "active",
-   "when_txt": "17h left",
+   "when_txt": "10h left",
    "start": null,
    "end": null,
    "price": "$0.003",
@@ -192,9 +192,7 @@
     "where": null
    },
    "funding": null,
-   "investors": [
-    "A new round has been added in the last 48 hours"
-   ],
+   "investors": [],
    "desc": "The live platform remains authoritative. Goal: $30,000 in USDC on Solana for 10 million SLIK. The displayed $0.003 price and $77,400 FDV are reference values at the goal; settlement determines final terms. This is a fundraising target, not completed proceeds. MetaDAO uses weighted allocations and returns unallocated USDC; a failed minimum raise is refunded. The exact TGE date remains unannounced.",
    "currency": "USDC on Solana",
    "min": null,
@@ -294,7 +292,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$65.77 M",
+   "mcap": "$65.81 M",
    "roi": null,
    "chain": null,
    "vesting": null,
