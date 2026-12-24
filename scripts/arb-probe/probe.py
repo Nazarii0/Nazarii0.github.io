@@ -23,7 +23,7 @@ async def main():
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40)) as http:
         ts = [asyncio.create_task(c({"live": True, "enabled": True}, "", http).run(e)) for c in SOURCES if c.name in FREE]
         t0 = time.time()
-        while time.time() - t0 < 45:
+        while time.time() - t0 < 110:
             await asyncio.sleep(10); t = time.perf_counter(); e.recompute(); d = time.perf_counter() - t
         for t in ts: t.cancel()
     import resource; print("## RSS MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
