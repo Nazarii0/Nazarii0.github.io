@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T08:43+00:00",
+ "generated": "2026-12-24T17:12+00:00",
  "count": 13,
  "sources": {
   "ICO Drops": {
@@ -238,7 +238,7 @@
    "tokens_pct": null,
    "valuation": null,
    "fdv": "$97.13 M",
-   "mcap": "$66.65 M",
+   "mcap": "$61.19 M",
    "roi": null,
    "chain": null,
    "vesting": null,
@@ -515,9 +515,9 @@
    "sale_url": "https://support.kraken.com/articles/anthropic-ipo-access",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.835,
+   "profit_x": 1.858,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 159.9,
+   "ath": 161.93,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -576,9 +576,9 @@
    "sale_url": "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.835,
+   "profit_x": 1.858,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 159.9,
+   "ath": 161.93,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -639,9 +639,9 @@
    "sale_url": "https://news.bitcoin.com/exchanges/binance-wallet-500m-anthropic-ipo-xstocks-token-sale/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.835,
+   "profit_x": 1.858,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 159.9,
+   "ath": 161.93,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -701,9 +701,9 @@
    "sale_url": "https://www.bitget.com/campaigns/anthropic-ipo",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.835,
+   "profit_x": 1.858,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 159.9,
+   "ath": 161.93,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -762,9 +762,9 @@
    "sale_url": "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.927,
+   "profit_x": 1.951,
    "profit_src": "на піку (ATH)",
-   "ath": 159.9,
+   "ath": 161.93,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
