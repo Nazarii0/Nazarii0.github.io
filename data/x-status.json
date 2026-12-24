@@ -18,52 +18,36 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-23T13:34:22Z",
+   "tried": "2026-12-24T00:10:25Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 18,
-   "at": "2026-12-21T19:45:56Z",
-   "errors": [
-    "syndication: HTTP Error 429: Too Many Requests",
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
-   ]
+   "method": "syndication",
+   "posts": 16,
+   "at": "2026-12-24T00:10:25Z",
+   "errors": []
   },
   "okx": {
-   "tried": "2026-12-23T13:34:33Z",
+   "tried": "2026-12-24T00:10:32Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 11,
-   "at": "2026-12-21T19:46:09Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "syndication",
+   "posts": 18,
+   "at": "2026-12-24T00:10:32Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-23T13:34:44Z",
+   "tried": "2026-12-24T00:10:40Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "fxtwitter",
-   "posts": 13,
-   "at": "2026-12-21T19:46:17Z"
+   "errors": [],
+   "method": "syndication",
+   "posts": 20,
+   "at": "2026-12-24T00:10:40Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-23T13:34:55Z",
-   "ok": false,
+   "tried": "2026-12-24T00:10:46Z",
+   "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-16T06:57:35Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-24T00:10:46Z",
+   "errors": []
   },
   "kucoincom": {
    "tried": "2026-12-23T19:53:55Z",
@@ -178,6 +162,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 4,
  "total": 8
 }

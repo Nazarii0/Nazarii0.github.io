@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:55:06Z",
+ "generated": "2026-12-24T00:11:41Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 9.94,
+   "apr": 10.27,
    "days": 0,
    "kind": "flex",
-   "base": 1.94,
-   "note": "9.94% до 200 USDT, далі 1.94%",
+   "base": 2.27,
+   "note": "10.27% до 200 USDT, далі 2.27%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.53,
+   "apr": 4.61,
    "days": 0,
    "kind": "flex",
-   "base": 1.53,
-   "note": "4.53% на перші 200 USDT, далі 1.53%",
+   "base": 1.61,
+   "note": "4.61% на перші 200 USDT, далі 1.61%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -228,8 +228,8 @@
    "apr": 6.0,
    "days": 0,
    "kind": "flex",
-   "base": 3.65,
-   "note": "6.00% до 300 USDC, далі 3.65%",
+   "base": 3.63,
+   "note": "6.00% до 300 USDC, далі 3.63%",
    "newbie": false,
    "min": null,
    "cap": 300.0,
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.98,
+   "apr": 5.11,
    "days": 0,
    "kind": "flex",
-   "base": 1.98,
-   "note": "4.98% на перші 5 000 USDC, далі 1.98%",
+   "base": 2.11,
+   "note": "5.11% на перші 5 000 USDC, далі 2.11%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -457,19 +457,6 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
-   "exchange": "OKX",
-   "coin": "ETH",
-   "apr": 2.0,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
-  },
-  {
    "exchange": "Binance",
    "coin": "ETH",
    "apr": 1.9,
@@ -481,6 +468,19 @@
    "min": 0.01,
    "cap": null,
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
+  },
+  {
+   "exchange": "OKX",
+   "coin": "ETH",
+   "apr": 1.8,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "Binance",
