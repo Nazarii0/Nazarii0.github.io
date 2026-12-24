@@ -1,33 +1,36 @@
-"""Разова перевірка (читання публічних даних без входу): Polymarket, Kalshi, Duel, BC.Game, CSGOEmpire, Roobet."""
-import asyncio, json, time, aiohttp
+"""Разова перевірка (читання публічних даних без входу): формат Polymarket і Kalshi."""
+import asyncio, json, time, aiohttp, collections
 def cut(x, n=2600): return json.dumps(x, ensure_ascii=False)[:n]
+iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
 async def main():
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=25)) as h:
-        async def g(name, url, n=1500, body=None, pick=None, **p):
-            try:
-                async with (h.post(url, json=body) if body else h.get(url, params=p)) as r:
-                    t = await r.text()
-                    try: d = json.loads(t); t = cut(pick(d) if pick else d, n)
-                    except Exception as e: d, t = None, f"({type(e).__name__} {e}) " + t[:300].replace("\n", " ")
-                    print(f"## {name} {r.status}\n    {t[:n]}")
-                    return d if r.status == 200 else None
-            except Exception as e: print("##", name, "ERR", type(e).__name__, e)
-        G, K = "https://gamma-api.polymarket.com", "https://api.elections.kalshi.com/trade-api/v2"
-        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        await asyncio.gather(
-            g("PM sports", G + "/sports", 1500, pick=lambda d: [(x.get("sport"), x.get("tags"), x.get("series")) for x in d]),
-            g("PM list", G + "/events", 6000, tag_id=100639, closed="false", limit=60, order="startTime", ascending="true", start_time_min=now,
-              pick=lambda d: [(e["title"], e.get("startTime"), e.get("live"), [t["slug"] for t in e.get("tags", [])][:5], len(e["markets"]), sorted({str(m.get("sportsMarketType")) for m in e["markets"]})[:8]) for e in d]),
-            g("KS series", K + "/series", 3000, category="Sports", pick=lambda d: [len(d["series"]), [(s["ticker"], s["title"], s.get("fee_type"), s.get("fee_multiplier")) for s in d["series"] if s["ticker"].endswith(("GAME", "MATCH"))][:90]]),
-            g("KS nba", K + "/events", 3500, series_ticker="KXNBAGAME", status="open", with_nested_markets="true", limit=1),
-            g("KS epl", K + "/events", 4500, series_ticker="KXEPLGAME", status="open", with_nested_markets="true", limit=1),
-            *(g("SITE " + u, u, 300) for u in ("https://duel.com/sports", "https://bc.game/sports", "https://csgoempire.com/match-betting", "https://roobet.com/sports")))
-        ev = await g("PM one", G + "/events", 200, tag_id=100639, closed="false", limit=8, order="volume24hr", ascending="false")
-        for e in ev or []:
-            print("## EV", e["title"], e.get("startTime"), e.get("gameId"), [t["slug"] for t in e["tags"]])
-            for m in e["markets"][:14]:
-                print("    ", cut({k: m.get(k) for k in ("question", "groupItemTitle", "sportsMarketType", "line", "outcomes", "outcomePrices", "bestBid", "bestAsk", "gameStartTime", "liquidityClob", "feeSchedule", "feesEnabled", "acceptingOrders")}, 700))
-            print("     D:", (e["markets"][0].get("description") or "")[:900].replace("\n", " "))
-        toks = [t for e in (ev or [])[:2] for m in e["markets"][:2] for t in json.loads(m["clobTokenIds"] or "[]")]
-        await g("PM books", "https://clob.polymarket.com/books", 1500, [{"token_id": t} for t in toks[:4]])
+        async def g(url, body=None, **p):
+            t0 = time.time()
+            async with (h.post(url, json=body) if body else h.get(url, params=p)) as r:
+                t = await r.text()
+                try: return r.status, json.loads(t), len(t), round(time.time() - t0, 1), dict(r.headers)
+                except Exception: return r.status, t[:200], len(t), 0, {}
+        G, K, now = "https://gamma-api.polymarket.com", "https://api.elections.kalshi.com/trade-api/v2", time.time()
+        async def tag(s):
+            st, d, *_ = await g(f"{G}/tags/slug/{s}"); i = d.get("id") if isinstance(d, dict) else None
+            st, e, n, dt, hd = await g(G + "/events", tag_id=i, closed="false", limit=100, start_time_min=iso(now), start_time_max=iso(now + 48 * 3600))
+            if not isinstance(e, list): print("## TAG", s, i, st, cut(e, 200)); return
+            print("## TAG", s, i, st, len(e), n, dt, hd.get("Age"), hd.get("Cache-Control"), collections.Counter(m.get("sportsMarketType") for x in e for m in x["markets"]).most_common(9), "v2", sum(m.get("clobTokenIds") is None for x in e for m in x["markets"]))
+            for x in e[:7]: print("    ", x["title"], "|", x.get("startTime"), x["slug"], [t["slug"] for t in x["tags"]], len(x["markets"]), [cut({k: m.get(k) for k in ("groupItemTitle", "outcomes", "line", "bestAsk", "bestBid")}, 230) for m in x["markets"] if m.get("sportsMarketType") in ("moneyline", "totals", "spreads")][:4])
+        await asyncio.gather(*(tag(s) for s in ("soccer", "basketball", "tennis", "hockey", "esports", "nfl", "cfb", "nba", "nhl")))
+        st, d, n, dt, _ = await g(G + "/markets/keyset", sports_market_types="moneyline", closed="false", limit=2)
+        print("## MKEY", st, n, cut(d, 3500))
+        st, d, n, dt, _ = await g(K + "/milestones", limit=500, minimum_start_date=iso(now), category="Sports")
+        ms = d.get("milestones", []) if isinstance(d, dict) else []
+        print("## KMILE", st, n, dt, len(ms), collections.Counter(m.get("type") for m in ms), cut(d if not ms else ms[:2], 1800))
+        for m in ms[:400:8]: print("    ", m.get("type"), m.get("title"), m.get("start_date"), m.get("primary_event_tickers"), cut(m.get("related_event_tickers"), 260))
+        st, d, n, dt, _ = await g(K + "/series", category="Sports")
+        ser = [s for s in d["series"] if s["ticker"].endswith(("GAME", "MATCH", "SPREAD", "TOTAL")) and set(s.get("tags") or []) & {"Soccer", "Basketball", "Tennis", "Hockey", "Football", "Esports"}]
+        print("## KSER", len(ser), collections.Counter(t for s in d["series"] for t in s.get("tags") or []).most_common(20)); print("    ", cut([s["ticker"] + ":" + s["title"] for s in ser if s["ticker"].endswith(("GAME", "MATCH"))], 9000))
+        for s in ("KXNBASPREAD", "KXNBATOTAL", "KXNHLGAME", "KXNFLGAME", "KXATPMATCH", "KXATPCHALLENGERMATCH", "KXCS2GAME", "KXDOTA2GAME", "KXEPLTOTAL", "KXEPLSPREAD", "KXEUROLEAGUEGAME", "KXNHLTOTAL", "KXNCAAMBGAME"):
+            st, d, n, dt, _ = await g(K + "/events", series_ticker=s, status="open", with_nested_markets="true", limit=100)
+            ev = d.get("events", []) if isinstance(d, dict) else []
+            print("## KEV", s, st, n, dt, len(ev))
+            for e in ev[:2]: print("     E", e["event_ticker"], e["title"], "|", e.get("sub_title"), [(m["ticker"], m["title"], m["yes_sub_title"], m.get("floor_strike"), m["yes_ask_dollars"], m["no_ask_dollars"], m["yes_ask_size_fp"], m["close_time"], m["occurrence_datetime"]) for m in e.get("markets", [])[:3]], (e.get("markets") or [{}])[0].get("rules_primary", "")[:260])
+        st, d, n, dt, _ = await g("https://api.elections.kalshi.com/trade-api/v2/exchange/status"); print("## KSTAT", st, d)
 asyncio.run(main())
