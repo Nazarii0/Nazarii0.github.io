@@ -15,18 +15,22 @@ from .alerts import Alerts
 from .engine import Engine
 from .server import Api
 from .sources.altenar import Betking, Beton
+from .sources.betby import BcGame, CsgoEmpire, Duel, Roobet
 from .sources.cloudbet import Cloudbet
 from .sources.demo import Demo
 from .sources.kambi import Kambi
+from .sources.kalshi import Kalshi
 from .sources.matchbook import Matchbook
 from .sources.odds_api_io import OddsApiIo
 from .sources.pinnacle import Pinnacle
 from .sources.smarkets import Smarkets
+from .sources.polymarket import Polymarket
 from .sources.sxbet import SxBet
 from .sources.the_odds_api import TheOddsApi
 from .sources.vbet import Vbet
 
-SOURCES = [Vbet, Betking, Beton, Pinnacle, Kambi, Matchbook, Smarkets, OddsApiIo, TheOddsApi, Cloudbet, SxBet]
+SOURCES = [Vbet, Betking, Beton, Duel, BcGame, CsgoEmpire, Roobet, Polymarket, Kalshi, Kambi, Matchbook, Smarkets,
+           Pinnacle, OddsApiIo, TheOddsApi, Cloudbet, SxBet]
 log = logging.getLogger("arb")
 
 

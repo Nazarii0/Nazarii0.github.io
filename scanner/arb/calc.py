@@ -13,6 +13,7 @@ WITH_DRAW = [("H", "D", "A"), ("H", "DA"), ("HD", "A"), ("D", "HA")]
 NO_DRAW = [("H", "A")]
 
 # Де фора ±0.5 з овертаймом те саме, що перемога команди.
+PREDICTION = {"Polymarket", "Kalshi"}        # ринки прогнозів: правила скасування інші, ніж у контор
 HALF_IS_WIN = {"basketball", "hockey", "baseball"}
 
 
@@ -150,6 +151,8 @@ def build(match, live: bool, item, suspicious_from: float) -> Arb:
         notes.append("Коридор: якщо рахунок влучить між лініями, виграють обидві ставки")
     if match.sport == "tennis":
         notes.append("Перевір правила обох контор на випадок зняття гравця")
+    if (markets := sorted({q.book for q in legs} & PREDICTION)):
+        notes.append(f"Якщо матч скасують, {' і '.join(markets)} розрахує його за своїми правилами, а контора просто поверне ставку")
     if any(q.commission for q in legs):
         notes.append("Комісію біржі вже враховано")
     limits = [q.max_stake * q.net * inv for q in legs if q.max_stake]

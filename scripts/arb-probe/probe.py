@@ -1,36 +1,53 @@
-"""Разова перевірка (читання публічних даних без входу): формат Polymarket і Kalshi."""
-import asyncio, json, time, aiohttp, collections
-def cut(x, n=2600): return json.dumps(x, ensure_ascii=False)[:n]
-iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+"""Проганяє сканер на справжніх даних 100 секунд і друкує підсумок."""
+import asyncio, collections, logging, os, sys, time
+sys.path.insert(0, "scanner")
+import aiohttp
+from arb.__main__ import SOURCES
+from arb.engine import Engine
+from arb.calc import drop_broken
+logging.basicConfig(level=logging.WARNING, format="LOG %(message)s")
+FREE = ["vbet", "duel", "bcgame", "csgoempire", "roobet", "polymarket", "kalshi", "pinnacle", "unibet", "matchbook", "smarkets"]
 async def main():
-    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=25)) as h:
-        async def g(url, body=None, **p):
-            t0 = time.time()
-            async with (h.post(url, json=body) if body else h.get(url, params=p)) as r:
-                t = await r.text()
-                try: return r.status, json.loads(t), len(t), round(time.time() - t0, 1), dict(r.headers)
-                except Exception: return r.status, t[:200], len(t), 0, {}
-        G, K, now = "https://gamma-api.polymarket.com", "https://api.elections.kalshi.com/trade-api/v2", time.time()
-        async def tag(s):
-            st, d, *_ = await g(f"{G}/tags/slug/{s}"); i = d.get("id") if isinstance(d, dict) else None
-            st, e, n, dt, hd = await g(G + "/events", tag_id=i, closed="false", limit=100, start_time_min=iso(now), start_time_max=iso(now + 48 * 3600))
-            if not isinstance(e, list): print("## TAG", s, i, st, cut(e, 200)); return
-            print("## TAG", s, i, st, len(e), n, dt, hd.get("Age"), hd.get("Cache-Control"), collections.Counter(m.get("sportsMarketType") for x in e for m in x["markets"]).most_common(9), "v2", sum(m.get("clobTokenIds") is None for x in e for m in x["markets"]))
-            for x in e[:7]: print("    ", x["title"], "|", x.get("startTime"), x["slug"], [t["slug"] for t in x["tags"]], len(x["markets"]), [cut({k: m.get(k) for k in ("groupItemTitle", "outcomes", "line", "bestAsk", "bestBid")}, 230) for m in x["markets"] if m.get("sportsMarketType") in ("moneyline", "totals", "spreads")][:4])
-        await asyncio.gather(*(tag(s) for s in ("soccer", "basketball", "tennis", "hockey", "esports", "nfl", "cfb", "nba", "nhl")))
-        st, d, n, dt, _ = await g(G + "/markets/keyset", sports_market_types="moneyline", closed="false", limit=2)
-        print("## MKEY", st, n, cut(d, 3500))
-        st, d, n, dt, _ = await g(K + "/milestones", limit=500, minimum_start_date=iso(now), category="Sports")
-        ms = d.get("milestones", []) if isinstance(d, dict) else []
-        print("## KMILE", st, n, dt, len(ms), collections.Counter(m.get("type") for m in ms), cut(d if not ms else ms[:2], 1800))
-        for m in ms[:400:8]: print("    ", m.get("type"), m.get("title"), m.get("start_date"), m.get("primary_event_tickers"), cut(m.get("related_event_tickers"), 260))
-        st, d, n, dt, _ = await g(K + "/series", category="Sports")
-        ser = [s for s in d["series"] if s["ticker"].endswith(("GAME", "MATCH", "SPREAD", "TOTAL")) and set(s.get("tags") or []) & {"Soccer", "Basketball", "Tennis", "Hockey", "Football", "Esports"}]
-        print("## KSER", len(ser), collections.Counter(t for s in d["series"] for t in s.get("tags") or []).most_common(20)); print("    ", cut([s["ticker"] + ":" + s["title"] for s in ser if s["ticker"].endswith(("GAME", "MATCH"))], 9000))
-        for s in ("KXNBASPREAD", "KXNBATOTAL", "KXNHLGAME", "KXNFLGAME", "KXATPMATCH", "KXATPCHALLENGERMATCH", "KXCS2GAME", "KXDOTA2GAME", "KXEPLTOTAL", "KXEPLSPREAD", "KXEUROLEAGUEGAME", "KXNHLTOTAL", "KXNCAAMBGAME"):
-            st, d, n, dt, _ = await g(K + "/events", series_ticker=s, status="open", with_nested_markets="true", limit=100)
-            ev = d.get("events", []) if isinstance(d, dict) else []
-            print("## KEV", s, st, n, dt, len(ev))
-            for e in ev[:2]: print("     E", e["event_ticker"], e["title"], "|", e.get("sub_title"), [(m["ticker"], m["title"], m["yes_sub_title"], m.get("floor_strike"), m["yes_ask_dollars"], m["no_ask_dollars"], m["yes_ask_size_fp"], m["close_time"], m["occurrence_datetime"]) for m in e.get("markets", [])[:3]], (e.get("markets") or [{}])[0].get("rules_primary", "")[:260])
-        st, d, n, dt, _ = await g("https://api.elections.kalshi.com/trade-api/v2/exchange/status"); print("## KSTAT", st, d)
+    e = Engine({"min_profit": 0.0, "max_age_prematch": 900 if os.environ.get("LOOSE") else 180, "max_age_live": 15})
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40)) as http:
+        ts = [asyncio.create_task(c({"live": True, "enabled": True}, "", http).run(e)) for c in SOURCES if c.name in FREE]
+        t0 = time.time()
+        while time.time() - t0 < 45:
+            await asyncio.sleep(10); t = time.perf_counter(); e.recompute(); d = time.perf_counter() - t
+        for t in ts: t.cancel()
+    print("## calc", round(d, 2), "s", e.stats)
+    for n in FREE:
+        ev = [x for (s, _), v in e.parts.items() if s == n for x in v]; q = [y for x in ev for y in x.quotes]
+        kept = sum(len(drop_broken(x.quotes)) for x in ev)
+        print("## SRC", n, e.status.get(n), "events", collections.Counter((x.sport, x.live) for x in ev), "quotes", len(q), "kept", kept, "oldest", round(time.time() - min((y.ts for y in q), default=0)))
+    by = collections.defaultdict(set); sz = collections.Counter()
+    for m in e.matcher.matches.values():
+        by[len(m.members)].add(m.id)
+        srcs = sorted({s for s, _ in m.members})
+        for i, a in enumerate(srcs):
+            for b in srcs[i + 1:]: sz[a, b] += 1
+    print("## matches by number of sources", {k: len(v) for k, v in sorted(by.items())}); print("## pairs", dict(sz))
+    pairs = [m.names for m in e.matcher.matches.values() if len({(a.lower(), b.lower()) for a, b in m.names}) > 1]
+    print("## name variants"); [print("   ", x) for x in pairs[:70]]
+    a = e.sorted(); print("## NEAR", [(x.profit, x.home, x.legs[0].quote.book, x.legs[1].quote.url) for x in e.near]); print("## ARBS", len(a), "suspicious", sum(x.suspicious for x in a), "live", sum(x.live for x in a))
+    ua = {"VBET", "Betking", "Beton"}; u = [x for x in a if {l.quote.book for l in x.legs} <= ua]; print("## UA-only arbs", len(u))
+    for x in u[:15] + a[:30]:
+        print("   ", x.profit, "LIVE" if x.live else "pre", x.sport, x.home, "-", x.away, time.strftime("%d %H:%M", time.gmtime(x.start)), x.scope, "|", " + ".join(f"{l.quote.book} {l.label} {l.quote.odds}" for l in x.legs))
+    # Однакова ставка в різних конторах має коштувати приблизно однаково: різкі розбіжності видають помилку розбору.
+    g = collections.defaultdict(dict)
+    for ev in e.parts.values():
+        for x in ev:
+            r = e.matcher.assign(x)
+            if r and not x.live:
+                from arb.calc import flip
+                for y in drop_broken(x.quotes):
+                    y = flip(y) if r[1] else y; g[r[0].id, y.market, y.scope, y.outcome, y.line][y.book] = y.odds
+    dev = collections.defaultdict(list); worst = []
+    for k, v in g.items():
+        if len(v) >= 3:
+            med = sorted(1 / o for o in v.values())[len(v) // 2]
+            for b, o in v.items():
+                dev[b, k[1], k[2]].append(abs(1 / o - med)); worst.append((abs(1 / o - med), k, v))
+    print("## mean deviation from median probability"); [print("   ", k, len(v), round(sum(v) / len(v), 4), "max", round(max(v), 3)) for k, v in sorted(dev.items())]
+    print("## worst"); [print("   ", round(w, 3), e.matcher.matches[k[0]].names[:3] if k[0] in e.matcher.matches else k[0], k[1:], v) for w, k, v in sorted(worst, key=lambda z: -z[0])[:16]]
 asyncio.run(main())

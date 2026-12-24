@@ -46,11 +46,17 @@ class Source:
     async def get(self, path: str, **params):
         flat = [(k, str(x)) for k, v in params.items() if v is not None
                 for x in (v if isinstance(v, (list, tuple)) else [v])]
-        async with self.http.get(self.base + path, params=flat, headers=self.headers()) as r:
+        async with self.http.get(path if path.startswith("https://") else self.base + path, params=flat, headers=self.headers()) as r:
             if r.status != 200:
                 wait = r.headers.get("Retry-After", "")
                 raise ApiError(r.status, self.hide(await r.text()), float(wait) if wait.isdigit() else 0)
             self.on_headers(r.headers)
+            return await r.json(content_type=None)
+
+    async def post(self, url: str, body):
+        async with self.http.post(url, json=body, headers=self.headers()) as r:
+            if r.status != 200:
+                raise ApiError(r.status, self.hide(await r.text()))
             return await r.json(content_type=None)
 
     def hide(self, text: str) -> str:

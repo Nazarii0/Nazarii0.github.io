@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 SPORTS = {
     "football": "Футбол", "basketball": "Баскетбол", "tennis": "Теніс",
     "hockey": "Хокей", "baseball": "Бейсбол", "esports": "Кіберспорт",
+    "amfootball": "Амер. футбол",
 }
 
 # Період, на який приймається ставка. Різні періоди НІКОЛИ не змішуються в одній вилці:
