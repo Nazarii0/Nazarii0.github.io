@@ -24,6 +24,7 @@ class Engine:
         self.max_age_live = cfg.get("max_age_live", 12)
         self.history = history
         self.parts: dict[tuple[str, str], list[Event]] = {}
+        self.since: dict[tuple[str, str], dict[tuple, tuple]] = {}   # коли кожен коефіцієнт змінився востаннє
         self.matcher = Matcher()
         self.arbs: dict[str, Arb] = {}
         self.status: dict[str, dict] = {}
@@ -38,6 +39,14 @@ class Engine:
     def update(self, source: str, part: str, events: list[Event]) -> None:
         """Нові дані повністю замінюють попередні для цієї частини джерела."""
         self.parts[source, part] = events
+        old, now = self.since.get((source, part), {}), {}
+        for e in events:
+            for q in e.quotes:
+                key = e.id, q.book, q.market, q.scope, q.outcome, q.line
+                before = old.get(key)
+                q.since = before[1] if before and before[0] == q.odds else q.ts
+                now[key] = q.odds, q.since
+        self.since[source, part] = now
         st = self.status.setdefault(source, {})
         st.update(ok=True, error="", updated=time.time(),
                   events=sum(len(v) for (s, _), v in self.parts.items() if s == source))

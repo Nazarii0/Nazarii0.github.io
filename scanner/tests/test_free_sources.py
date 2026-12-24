@@ -2,7 +2,6 @@
 
 import pytest
 
-from arb.alerts import Alerts, text
 from arb.engine import Engine
 from arb.models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from arb.sources.altenar import Betking, Beton, meaning
@@ -80,14 +79,3 @@ def test_near_only_when_there_are_no_arbs():
     e = make((2.1, 1.7), (1.7, 2.1))
     assert e.arbs and not e.near
     assert make((1.7, 1.7), (1.7, 1.7)).near == []
-
-def test_alert_waits_then_fires_once():
-    e = make((2.1, 1.7), (1.7, 2.1))
-    al = Alerts({}, "SECRET", "1", None)
-    assert al.pick(e.sorted(), NOW + 5) == []
-    (a,) = al.pick(e.sorted(), NOW + 11)
-    assert al.pick(e.sorted(), NOW + 12) == [] and al.pick(e.sorted(), NOW + 4000)
-    t = text(a, 1000)
-    assert "5.00% (+50 ₴ з 1000 ₴)" in t and "постав 500 ₴" in t and "SECRET" not in t
-    a.suspicious = True
-    assert Alerts({}, "x", "1", None).pick([a], NOW + 11) == []

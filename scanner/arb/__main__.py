@@ -11,20 +11,20 @@ from pathlib import Path
 import aiohttp
 from aiohttp import web
 
-from .alerts import Alerts
+from .bot import Bot
 from .engine import Engine
 from .server import Api
 from .sources.altenar import Betking, Beton
 from .sources.betby import BcGame, CsgoEmpire, Duel, Roobet
 from .sources.cloudbet import Cloudbet
 from .sources.demo import Demo
-from .sources.kambi import Kambi
 from .sources.kalshi import Kalshi
+from .sources.kambi import Kambi
 from .sources.matchbook import Matchbook
 from .sources.odds_api_io import OddsApiIo
 from .sources.pinnacle import Pinnacle
-from .sources.smarkets import Smarkets
 from .sources.polymarket import Polymarket
+from .sources.smarkets import Smarkets
 from .sources.sxbet import SxBet
 from .sources.the_odds_api import TheOddsApi
 from .sources.vbet import Vbet
@@ -65,12 +65,13 @@ async def main() -> None:
                 sources.append(cls(c, key, http))
         engine.live = args.demo or any(s.cfg.get("live") for s in sources)
         tasks = [engine.run(), *(s.run(engine) for s in sources)]
-        token, chat = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
-        if token and chat and not args.demo:
-            tasks.append(Alerts(cfg.get("alerts", {}), token, chat, http).run(engine))
+        token, bot = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), None
+        if token and not args.demo:
+            bot = Bot(cfg.get("bot", {}), token, http, data / "telegram.json")
+            tasks.append(bot.run(engine))
         if not sources:
             log.warning("Жодного джерела не підключено: вилок не буде. Дивись README.md")
-        runner = web.AppRunner(Api(engine, srv.get("origins", []), args.demo).app())
+        runner = web.AppRunner(Api(engine, srv.get("origins", []), args.demo, bot).app())
         await runner.setup()
         await web.TCPSite(runner, os.environ.get("ARB_HOST") or srv.get("host", "127.0.0.1"), srv.get("port", 8090)).start()
         log.info("працюю: джерел %d", len(sources))

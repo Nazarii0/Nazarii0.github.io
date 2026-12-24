@@ -23,7 +23,7 @@ def flip(q: Quote) -> Quote:
         return q
     line = -q.line if q.market == HCAP and q.line is not None else q.line
     return Quote(q.book, q.market, q.scope, SWAP[q.outcome], q.odds, q.ts, line, q.max_stake, q.currency,
-                 q.commission, q.url)
+                 q.commission, q.url, q.since)
 
 
 def valid_quote(q: Quote) -> bool:
@@ -66,7 +66,7 @@ def as_result(q: Quote, sport: str) -> Quote | None:
         o = "H" if q.outcome == "home" else "A"
     else:
         return None
-    return Quote(q.book, RESULT, q.scope, o, q.odds, q.ts, None, q.max_stake, q.currency, q.commission, q.url)
+    return Quote(q.book, RESULT, q.scope, o, q.odds, q.ts, None, q.max_stake, q.currency, q.commission, q.url, q.since)
 
 
 def _num(x: float) -> str:
@@ -148,7 +148,7 @@ def build(match, live: bool, item, suspicious_from: float) -> Arb:
     if market in (TOTAL, HCAP) and any(q.line % 1 != 0.5 for q in legs):
         notes.append("Можливе повернення ставки: тоді прибуток буде меншим або нульовим")
     if wide:
-        notes.append("Коридор: якщо рахунок влучить між лініями, виграють обидві ставки")
+        notes.append(f"Коридор: якщо рахунок влучить між лініями, виграють обидві ставки, а це приблизно +{(2 / inv - 1) * 100:.0f}%")
     if match.sport == "tennis":
         notes.append("Перевір правила обох контор на випадок зняття гравця")
     if (markets := sorted({q.book for q in legs} & PREDICTION)):

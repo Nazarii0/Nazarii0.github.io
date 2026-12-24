@@ -1,4 +1,4 @@
-"""SX Bet: біржа ставок з офіційним API. Без комісії на одиночні ставки.
+"""SX Bet: біржа ставок з офіційним API. Комісія 1% з виграшу.
 
 Документація: https://docs.sx.bet
 """
@@ -93,4 +93,5 @@ class SxBet(Source):
                 continue
             p, size = int(side["percentageOdds"]) / SCALE, int(side["size"]) / USDC
             if 0 < p < 1 and size >= self.cfg.get("min_size", 20):
-                e.quotes.append(Quote("SX Bet", market, scope, k, round(1 / p, 4), now, line, round(size, 2), "USDC"))
+                e.quotes.append(Quote("SX Bet", market, scope, k, round(1 / p, 4), now, line, round(size, 2), "USDC",
+                                      self.cfg.get("commission", 0.01)))

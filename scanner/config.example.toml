@@ -13,11 +13,10 @@ suspicious_from = 12      # від цього прибутку вважаємо,
 max_age_prematch = 180    # скільки секунд коефіцієнт вважається свіжим до матчу
 max_age_live = 12         # те саме для лайву
 
-# Повідомлення в Telegram. Працюють, коли в .env вписано TELEGRAM_BOT_TOKEN і TELEGRAM_CHAT_ID.
-[alerts]
-min_profit = 1            # від якого прибутку писати, %
+# Telegram-бот. Працює, коли в .env вписано TELEGRAM_BOT_TOKEN. Від якої вилки писати, кожен обирає сам на сайті.
+[bot]
+site = "https://nazarii0.github.io/#arb"
 lived = 10                # вилка має прожити хоча б стільки секунд
-bank = 1000               # на яку суму рахувати ставки, ₴
 repeat = 3600             # про той самий матч не частіше, секунд
 
 # ---- Українські контори з ліцензією. Ключі не потрібні. ----
@@ -37,26 +36,53 @@ enabled = true
 every = 45
 live = false
 
-# ---- Іноземні. Ключі не потрібні, але ліцензії в Україні немає. ----
-# Увімкни, лише якщо маєш де там ставити.
-[sources.pinnacle]
-enabled = false           # безкоштовні ціни оновлюються раз на ~15 хв
-every = 60
+# ---- Іноземні. Ключі не потрібні, ліцензії в Україні немає. ----
+# Кожен відвідувач сам вибирає на сторінці свої контори.
+# Duel, BC.Game, CSGOEmpire і Roobet не відповідають серверам з деяких країн (зі США точно).
+[sources.duel]
+enabled = true
+every = 30
+
+[sources.bcgame]
+enabled = true
+every = 30
+
+[sources.csgoempire]
+enabled = true
+every = 30
+
+[sources.roobet]
+enabled = true
+every = 30
+
+[sources.polymarket]
+enabled = true
+every = 30
+min_size = 20             # менші обсяги не показуємо, $
+
+[sources.kalshi]
+enabled = true
+every = 40
+min_size = 20
 
 [sources.unibet]
-enabled = false
+enabled = true
 every = 45
 live = false
 
 [sources.matchbook]
-enabled = false
+enabled = true
 every = 45
 commission = 0.02
 
 [sources.smarkets]
-enabled = false
+enabled = true
 every = 90
 commission = 0.02
+
+[sources.pinnacle]
+enabled = false           # безкоштовні ціни оновлюються раз на ~15 хв, тож вилок майже не дасть
+every = 60
 
 # ---- Далі потрібні ключі ----
 # Платний збірник: GG.bet, Vbet, 1xbet, Marathonbet, Stake та інші.

@@ -35,6 +35,7 @@ class Quote:
     currency: str = ""
     commission: float = 0.0          # комісія біржі з виграшу, частка
     url: str = ""
+    since: float = 0.0               # відколи коефіцієнт не змінювався
 
     @property
     def net(self) -> float:
