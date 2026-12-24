@@ -29,13 +29,15 @@ class Kalshi(Source):
 
     def jobs(self) -> list[Job]:
         self.catalog: dict[str, tuple[Event, dict[str, list[tuple]]]] = {}
-        self.loaded = 0.0
-        return [Job("all", self.cfg.get("every", 40), self.collect)]
+        self.gate = asyncio.Lock()
+        # Список матчів великий, тому збираємо його окремо: ціни вже знайдених матчів не чекають на решту.
+        return [Job("list", 600, self.load_catalog), Job("all", self.cfg.get("every", 40), self.collect)]
 
     async def ask(self, path: str, **params):
         """Не частіше ніж 4 запити на секунду, а після відмови трохи чекаємо."""
         for attempt in range(4):
-            await asyncio.sleep(0.25 + attempt * 2)
+            async with self.gate:
+                await asyncio.sleep(0.25 + attempt * 2)
             try:
                 return await self.get(path, **params)
             except ApiError as e:
@@ -44,9 +46,7 @@ class Kalshi(Source):
 
     async def collect(self) -> list[Event]:
         now = time.time()
-        if now - self.loaded > 600:
-            self.catalog, self.loaded = await self.load_catalog(now), now
-        games = [(e, plan) for e, plan in self.catalog.values() if e.start > now]
+        games = [(e, plan) for e, plan in list(self.catalog.values()) if e.start > now]
         tickers, prices = [t for _, plan in games for t in plan], {}
         for i in range(0, len(tickers), 100):
             data = await self.ask("/markets", tickers=",".join(tickers[i:i + 100]), limit=1000)
@@ -54,7 +54,8 @@ class Kalshi(Source):
             prices.update({m["ticker"]: (m, ts) for m in data["markets"]})
         return [self.price(e, plan, prices) for e, plan in games]
 
-    async def load_catalog(self, now: float) -> dict:
+    async def load_catalog(self) -> list:
+        now = time.time()
         fmt = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
         until, starts, cursor = now + self.cfg.get("hours", 48) * 3600, {}, None
         for _ in range(10):
@@ -70,7 +71,7 @@ class Kalshi(Source):
             cursor = data.get("cursor")
             if not cursor or data["milestones"] and iso(data["milestones"][-1]["start_date"]) > until:
                 break
-        games: dict[str, tuple[Event, dict]] = {}
+        games = {} if self.catalog else self.catalog       # уперше показуємо матчі, щойно знайшли
         # Спершу переможець матчу: з нього беремо назви команд, потім фори й тотали.
         series = sorted({t.partition("-")[0] for t in starts}, key=lambda s: s.endswith(("SPREAD", "TOTAL")))
         for s in series:
@@ -83,7 +84,8 @@ class Kalshi(Source):
                 cursor = data.get("cursor")
                 if not cursor:
                     break
-        return games
+        self.catalog = games
+        return []
 
     def add(self, games: dict, raw: dict, sport: str, prefix: str, kind: str, start: float) -> None:
         code = prefix + "-" + raw["event_ticker"].partition("-")[2]

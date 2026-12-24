@@ -6,7 +6,18 @@ from arb.__main__ import SOURCES
 from arb.engine import Engine
 from arb.calc import drop_broken
 logging.basicConfig(level=logging.WARNING, format="LOG %(message)s")
-FREE = ["vbet", "duel", "bcgame", "csgoempire", "roobet", "polymarket", "kalshi", "pinnacle", "unibet", "matchbook", "smarkets"]
+FREE = ["vbet", "polymarket", "kalshi", "pinnacle", "unibet", "matchbook", "smarkets"]
+import arb.sources.kalshi as K
+_g = K.Kalshi.load_catalog
+async def timed(self):
+    t = time.time()
+    try: return await _g(self)
+    finally: print("## KALSHI list", round(time.time() - t), "s", len(self.catalog), "games", sum(len(p) for _, p in self.catalog.values()), "markets")
+K.Kalshi.load_catalog = timed
+_a = K.Kalshi.ask; calls = collections.Counter()
+async def ask(self, path, **p):
+    calls[path] += 1; return await _a(self, path, **p)
+K.Kalshi.ask = ask
 async def main():
     e = Engine({"min_profit": 0.0, "max_age_prematch": 900 if os.environ.get("LOOSE") else 180, "max_age_live": 15})
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40)) as http:
@@ -19,7 +30,8 @@ async def main():
     for n in FREE:
         ev = [x for (s, _), v in e.parts.items() if s == n for x in v]; q = [y for x in ev for y in x.quotes]
         kept = sum(len(drop_broken(x.quotes)) for x in ev)
-        print("## SRC", n, e.status.get(n), "events", collections.Counter((x.sport, x.live) for x in ev), "quotes", len(q), "kept", kept, "oldest", round(time.time() - min((y.ts for y in q), default=0)))
+        print("## SRC", n, e.status.get(n), "events", collections.Counter((x.sport, x.live) for x in ev), "quotes", len(q), "kept", kept, "leagues", collections.Counter(x.league for x in ev).most_common(12) if n == "kalshi" else "", "oldest", round(time.time() - min((y.ts for y in q), default=0)))
+    print("## calls", calls)
     by = collections.defaultdict(set); sz = collections.Counter()
     for m in e.matcher.matches.values():
         by[len(m.members)].add(m.id)
