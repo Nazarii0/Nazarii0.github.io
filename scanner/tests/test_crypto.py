@@ -69,7 +69,7 @@ def market(kind, outcomes, line=None, title="", desc="90 minutes", n=1, **kw):
 
 
 def poly(title, markets, *tags):
-    return {"title": title, "slug": "x-more-markets", "startTime": "2026-12-26T15:00:00Z", "tags": [{"slug": t} for t in ("games", *tags)], "markets": markets}
+    return {"title": title, "slug": "x-more-markets", "startTime": "2036-12-26T15:00:00Z", "tags": [{"slug": t} for t in ("games", *tags)], "markets": markets}
 
 
 def sides(found):
@@ -145,19 +145,40 @@ def test_note_about_cancelled_match():
 def test_one_broken_sport_does_not_hide_the_rest():
     p = Polymarket({}, "", None)
     p.jobs()
+    p.pause = 0
 
     async def get(path, tag_id, **kw):
         if tag_id == 28:
             raise TimeoutError
         return [poly("A vs. B", [market("moneyline", ["A", "B"])])] if tag_id == 864 else []
     p.get = get
-    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set()
+    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set() and p.note == "basketball: TimeoutError"
 
     async def broken(path, **kw):
         raise TimeoutError
     p.get = broken
     with pytest.raises(TimeoutError):
         asyncio.run(p.load_catalog())
+    assert len(p.catalog) == 1                       # матчі, знайдені минулого разу, лишились
+
+
+def test_polymarket_pages_and_retries():
+    p = Polymarket({}, "", None)
+    p.jobs()
+    p.pause, calls = 0, []
+
+    async def get(path, tag_id, offset, limit, **kw):
+        if tag_id != 864:
+            return []
+        calls.append(offset)
+        if len(calls) % 2:                           # кожен другий запит зривається
+            raise TimeoutError
+        rows = [poly("A vs. B", [market("moneyline", ["A", "B"])]) | {"slug": f"g{i}"} for i in range(60)]
+        rows[7]["startTime"] = "казна-що"            # один зламаний матч не заважає решті
+        return rows[offset:offset + limit]
+    p.get = get
+    asyncio.run(p.load_catalog())
+    assert len(p.catalog) == 59 and not p.note
 
 
 def test_protection_page_is_explained_in_words():
