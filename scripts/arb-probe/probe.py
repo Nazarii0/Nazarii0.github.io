@@ -9,3 +9,4 @@ async def main():
         t = time.time(); ev = await p.collect(); print("## prices", round(time.time() - t, 1), "s", len(ev), "with quotes", sum(bool(e.quotes) for e in ev), "tokens", sum(len(x) for _, x in p.catalog))
         print("## void", collections.Counter((e.sport, q.market, q.outcome, q.void) for e in ev for q in e.quotes).most_common(45))
 asyncio.run(main())
+# 2

@@ -23,8 +23,9 @@ CLOB = "https://clob.polymarket.com"
 TAGS = {100350: "football", 28: "basketball", 864: "tennis", 100088: "hockey", 899: "hockey", 64: "esports",
         450: "amfootball", 100351: "amfootball"}
 ESPORTS = {"counter-strike-2", "dota-2", "league-of-legends", "valorant"}
-# «If the game is canceled entirely, with no make-up game, this market will resolve 50-50.» У футболі на перемогу інакше: "No".
-CANCELED = re.compile(r"cancell?ed[^.]*?resolve (?:to )?[\"“”]?(yes|no|50.50)\b")
+# «If the game is canceled ..., this market will resolve 50-50.» Буває ще "No" і "to the last fair market price".
+CANCELED = re.compile(r"cancell?ed[^.]*?resolve (?:to )?[\"“”]?(yes|no|50.50|the last fair market price)\b")
+FAIR = "ринкова ціна"
 FLIP = {"H": "DA", "D": "HA", "A": "HD"}
 
 
@@ -96,8 +97,8 @@ class Polymarket(Source):
         now = time.time()
         fmt = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
         games: dict[str, tuple[Event, list[tuple]]] = {}
-        size, error = 25, None
-        for page in range(40):
+        size, error = 10, None          # 50 матчів футболу важать понад 10 МБ, такі відповіді не встигають дійти
+        for page in range(100):
             for attempt in range(3):
                 try:
                     data = await self.get("/events", tag_id=tag, closed="false", limit=size, offset=page * size,
@@ -177,7 +178,7 @@ class Polymarket(Source):
             else:
                 continue
             rule = CANCELED.search(text)
-            void = {"yes": (1, 0), "no": (0, 1)}.get(rule[1], (.5, .5)) if rule else (None, None)
+            void = {"yes": (1, 0), "no": (0, 1), "the last fair market price": (FAIR, FAIR)}.get(rule[1], (.5, .5)) if rule else (None, None)
             plan += [(mk, scope, k, ln, fee, v, t) for (mk, k, ln), v, t in zip(keys, void, ids)]
         slug = raw["slug"].removesuffix("-more-markets")
         e = Event(self.name, slug, sport, (raw.get("seriesSlug") or "").replace("-", " ").title(), home, away, iso(raw["startTime"]))
@@ -190,5 +191,5 @@ class Polymarket(Source):
             top = best_level([(float(a["price"]), float(a["size"])) for a in asks], self.cfg.get("min_size", 20))
             if top and 0.005 < top[0] < 0.99:
                 out.quotes.append(Quote(self.book, market, scope, k, round(1 / top[0], 4), ts, line, round(top[1], 2), "USDC",
-                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}", void=void))
+                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}", void=top[0] if void == FAIR else void))
         return out

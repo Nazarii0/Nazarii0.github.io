@@ -104,6 +104,8 @@ def test_polymarket_price_includes_fee_and_depth():
     out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, .5, "t")], {"t": ([{"price": "0.99", "size": "9"}, {"price": "0.5", "size": "100"}], 7)})
     (q,) = out.quotes
     assert q.odds == 2 and q.max_stake == 50 and q.net == pytest.approx(1 / (.5 + .05 * .25), abs=1e-3) and q.void == .5
+    out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, "ринкова ціна", "t")], {"t": ([{"price": "0.4", "size": "100"}], 7)})
+    assert out.quotes[0].void == .4
     assert all(share_fee(p / 100, .07) < .1 for p in range(1, 100))
 
 
@@ -216,10 +218,12 @@ def test_cancelled_match_note():
     rule = lambda t: (m := CANCELED.search(t.lower())) and m[1]
     base = "If the game is postponed, this market will remain open until the game has been completed. If the game is canceled entirely, with no make-up game, this market will resolve "
     assert [rule(base + x) for x in ('50-50.', '50–50.', '"No".', 'to "Yes".')] == ["50-50", "50–50", "no", "yes"] and rule("Nothing here.") is None
+    assert rule("If the match is canceled, delayed, or is abandoned and not resumed within 48 hours, this market will resolve to the last fair market price.") == "the last fair market price"
     m = Event("x", "1", "hockey", "", "A", "B", 9)
     def note(price, void):
         legs = [Quote("Polymarket", RESULT, FULL, "H", 1 / price, 1, void=void), Quote("VBET", RESULT, FULL, "A", 1 / (.95 - price), 1)]
         return next(n for n in build(m, False, find_arbs("hockey", legs, 0)[0], 12).notes if "скасу" in n)
     # 41 цент за частку, повертають 50: плюс 9 центів з 95. За 62 центи: мінус 12.
     assert "плюс приблизно 9%" in note(.41, .5) and "мінус приблизно 13%" in note(.62, .5)
+    assert "приблизно в нуль" in note(.41, .41)
     assert "мінус приблизно 43%" in note(.41, 0) and "за своїми правилами" in note(.41, None)
