@@ -10,6 +10,7 @@
   };
   let banks = [], tips = [], cur = "all";
   const link = b => /^https?:\/\//.test(b.ref || "") ? b.ref : "https://t.me/+5u8c4GeHQU9mZjEy";
+  const refAttr = (x, id) => /^https?:\/\//.test(x.ref || "") ? ` data-ref="${esc(id)}"` : ""; // для refs.js: лише справжні рефки
   const icon = (b, cls = "bn-ic") => `<img class="${cls}" src="${esc(b.icon)}" alt="${esc(b.name)}" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls} txt&quot;>${esc(b.name[0])}</span>'">`;
   const card = b => {
     const cat = CATS[b.cat];
@@ -17,7 +18,7 @@
       <div class="bn-top">${icon(b)}<div class="bn-name"><b>${esc(b.name)}</b><small>${esc(b.app)}</small></div></div>
       <div class="bn-sum${b.bonus ? "" : " na"}"><span>${esc(b.bonusText)}</span><small>${esc(b.sub || (b.bonus ? "тобі на картку" : "умови уточнюються"))}</small></div>
       ${cat ? `<span class="bn-cat" style="--t:${cat.c}">${esc(b.catText || cat.s)}</span>` : `<span class="bn-cat" style="--t:var(--mute)">Скоро</span>`}
-      <div class="bn-go"><button class="pill ghost bn-q" type="button" data-id="${esc(b.id)}">Деталі реєстрації</button><a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener">Забрати</a></div>
+      <div class="bn-go"><button class="pill ghost bn-q" type="button" data-id="${esc(b.id)}">Деталі реєстрації</button><a class="pill"${refAttr(b, b.id)} href="${esc(link(b))}" target="_blank" rel="noopener">Забрати</a></div>
     </article>`;
   };
   const render = () => {
@@ -45,7 +46,7 @@
       <div class="bn-row"><div><b>Ти отримаєш</b><span>${esc(b.bonusText)}</span></div><div><b>Категорія</b><span>${cat ? esc(b.catText || cat.n) : "Скоро"}</span></div></div>
       <div><h5>Що зробити</h5><ol>${(b.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
       ${b.note ? `<p class="bn-note">${esc(b.note)}${b.src ? ` <a href="${esc(b.src)}" target="_blank" rel="noopener">Джерело</a>` : ""}</p>` : ""}
-      ${b.links && b.links.length ? `<div class="bn-links">${b.links.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join("")}</div>` : `<a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`}
+      ${b.links && b.links.length ? `<div class="bn-links">${b.links.map(l => `<a class="pill" data-ref="${esc(l.id || b.id)}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join("")}</div>` : `<a class="pill"${refAttr(b, b.id)} href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`}
       <a class="bn-chat" href="https://t.me/+Um1iJJX9Kmw3Mjdi" target="_blank" rel="noopener">💬 Щось незрозуміло? Запитай у чаті →</a>`;
     p.querySelector(".bn-x").onclick = close;
     document.body.append(bg, p);
