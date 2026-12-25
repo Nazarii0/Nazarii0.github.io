@@ -1,0 +1,165 @@
+"""Duel та інші на Betby, Polymarket, Kalshi. Відповіді скорочено зі справжніх, знятих 24.12.2026."""
+import asyncio
+import json
+import time
+
+import pytest
+
+from arb.calc import build, find_arbs
+from arb.models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
+from arb.sources.betby import Duel, Roobet
+from arb.sources.kalshi import Kalshi
+from arb.sources.polymarket import Polymarket, best_level, share_fee
+from arb.teams import full_name
+
+
+def rows(e):
+    return {(q.market, q.scope, q.outcome, q.line, q.odds) for q in e.quotes}
+
+
+def betby(sport, markets, **desc):
+    return {"sports": {sport: {"slug": "soccer"}}, "categories": {"c": {"slug": "israel"}},
+            "tournaments": {"t": {"slug": "israel-cup", "name": "Israel Cup"}},
+            "events": {"27": {"desc": {"scheduled": int(time.time()) + 3600, "type": "match", "slug": "a-b", "sport": sport, "category": "c",
+                                       "tournament": "t", "competitors": [{"name": "Hapoel Jerusalem FC"}, {"name": "Hapoel Haifa FC"}], **desc},
+                              "state": {"status": 0}, "markets": markets}}}
+
+
+def test_betby_football():
+    p = betby("1", {"1": {"": {"1": {"k": "2.96"}, "2": {"k": "3.2"}, "3": {"k": "2.18", "b": 1}}},
+                    "10": {"": {"9": {"k": "1.57"}, "10": {"k": "1.27"}, "11": {"k": "1.32"}}}, "11": {"": {"4": {"k": "2.1"}, "5": {"k": "1.6"}}},
+                    "16": {"hcp=-0.25": {"1714": {"k": "2.42"}, "1715": {"k": "1.44"}}}, "18": {"total=2.75": {"12": {"k": "2.04"}, "13": {"k": "1.66"}}},
+                    "219": {"": {"4": {"k": "9"}}}, "60": {"": {"1": {"k": "5"}}}})
+    (e,) = Duel({}, "", None).parse([p], 5.0)
+    assert rows(e) == {(RESULT, REG, "H", None, 2.96), (RESULT, REG, "D", None, 3.2), (RESULT, REG, "HD", None, 1.57), (RESULT, REG, "HA", None, 1.27),
+                       (RESULT, REG, "DA", None, 1.32), (HCAP, REG, "home", 0.0, 2.1), (HCAP, REG, "away", 0.0, 1.6), (HCAP, REG, "home", -.25, 2.42),
+                       (HCAP, REG, "away", -.25, 1.44), (TOTAL, REG, "over", 2.75, 2.04), (TOTAL, REG, "under", 2.75, 1.66)}
+    assert e.quotes[0].ts == 5 and e.quotes[0].url == "https://duel.com/sports?bt-path=/soccer/israel/israel-cup/a-b-27"
+    (e,) = Roobet({}, "", None).parse([p], 5.0)
+    assert e.quotes[0].url == "https://roobet.com/sports/soccer/israel/israel-cup/a-b-27"
+
+
+def test_betby_scopes_and_skips():
+    ice = {"1": {"": {"1": {"k": "1.79"}}}, "406": {"": {"4": {"k": "1.47"}}}, "18": {"total=4.5": {"12": {"k": "1.76"}}}, "412": {"total=5.5": {"12": {"k": "2"}}}}
+    (e,) = Duel({}, "", None).parse([betby("4", ice)], 1)
+    assert rows(e) == {(RESULT, REG, "H", None, 1.79), (RESULT, FULL, "H", None, 1.47), (TOTAL, REG, "over", 4.5, 1.76), (TOTAL, FULL, "over", 5.5, 2)}
+    d = Duel({}, "", None)
+    assert d.parse([betby("300", {})], 1) == d.parse([betby("1", {}, type="tournament")], 1) == d.parse([betby("1", {}, scheduled=5)], 1) == []
+
+
+def test_betby_loads_once_and_finds_new_address():
+    s = Duel({}, "", None)
+    s.jobs()
+    seen = []
+
+    async def get(url):
+        seen.append(url)
+        if "old" in url:
+            raise OSError
+        return {"version": 7000, "top_events_versions": [1], "rest_events_versions": [1, 2]} if url.endswith("/0") else betby("1", {})
+    s.get = get
+    assert len(asyncio.run(s.collect())) == 1 and len(seen) == 3
+    asyncio.run(s.collect())
+    assert len(seen) == 4
+
+
+def market(kind, outcomes, line=None, title="", desc="90 minutes", n=1, **kw):
+    return {"sportsMarketType": kind, "outcomes": json.dumps(outcomes), "line": line, "groupItemTitle": title, "description": desc, "acceptingOrders": True,
+            "clobTokenIds": json.dumps([f"{n}a", f"{n}b"]), "feesEnabled": True, "feeSchedule": {"rate": .05}, **kw}
+
+
+def poly(title, markets, *tags):
+    return {"title": title, "slug": "x-more-markets", "startTime": "2026-12-26T15:00:00Z", "tags": [{"slug": t} for t in ("games", *tags)], "markets": markets}
+
+
+def sides(found):
+    return {t: (m, s, k, ln) for m, s, k, ln, _, t in found[1]}
+
+
+def test_polymarket_football():
+    f = Polymarket({}, "", None).parse(poly("Ipswich Town FC vs. Brentford FC - More Markets", [
+        market("moneyline", ["Yes", "No"], title="Ipswich Town FC"), market("moneyline", ["Yes", "No"], title="Draw (Ipswich Town FC vs. Brentford FC)", n=2),
+        market("moneyline", ["Yes", "No"], title="Brentford FC", n=3), market("spreads", ["Brentford FC", "Ipswich Town FC"], -1.5, n=4),
+        market("totals", ["Over", "Under"], 2.5, n=5), market("totals", ["Over", "Under"], 1.5, n=6, desc="first half"),
+        market("first_half_totals", ["Over", "Under"], 1.5, n=7), market("totals", ["Over", "Under"], 3.5, n=8, acceptingOrders=False)]), "football")
+    assert f[0].id == "x" and (f[0].home, f[0].away) == ("Ipswich Town FC", "Brentford FC")
+    assert sides(f) == {"1a": (RESULT, REG, "H", None), "1b": (RESULT, REG, "DA", None), "2a": (RESULT, REG, "D", None), "2b": (RESULT, REG, "HA", None),
+                        "3a": (RESULT, REG, "A", None), "3b": (RESULT, REG, "HD", None), "4a": (HCAP, REG, "away", 1.5), "4b": (HCAP, REG, "home", 1.5),
+                        "5a": (TOTAL, REG, "over", 2.5), "5b": (TOTAL, REG, "under", 2.5)}
+
+
+def test_polymarket_nicknames_and_overtime():
+    p = Polymarket({}, "", None)
+    f = p.parse(poly("Spurs vs. Hornets", [market("moneyline", ["Spurs", "Hornets"], desc="including any overtime"),
+                                           market("spreads", ["Spurs", "Hornets"], -3.5, desc="overtime", n=2)], "nba"), "basketball")
+    assert (f[0].home, f[0].away) == ("San Antonio Spurs", "Charlotte Hornets")
+    assert sides(f) == {"1a": (RESULT, FULL, "H", None), "1b": (RESULT, FULL, "A", None), "2a": (HCAP, FULL, "home", -3.5), "2b": (HCAP, FULL, "away", -3.5)}
+    assert p.parse(poly("A vs. B", [market("moneyline", ["A", "B"], desc="regulation")]), "hockey") is None
+    assert p.parse(poly("Dota 2: A vs B (BO2)", [market("moneyline", ["A", "B"])], "dota-2"), "esports") is None
+
+
+def test_polymarket_price_includes_fee_and_depth():
+    assert best_level([(.5, 10), (.6, 100)], 20) == (.6, 65) and best_level([(.5, 10)], 20) is None
+    e = Event("polymarket", "x", "tennis", "", "A", "B", 1)
+    out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, "t")], {"t": ([{"price": "0.99", "size": "9"}, {"price": "0.5", "size": "100"}], 7)})
+    (q,) = out.quotes
+    assert q.odds == 2 and q.max_stake == 50 and q.net == pytest.approx(1 / (.5 + .05 * .25), abs=1e-3)
+    assert all(share_fee(p / 100, .07) < .1 for p in range(1, 100))
+
+
+def kalshi(ticker, *markets, title="X at Y"):
+    return {"event_ticker": ticker, "series_ticker": ticker.partition("-")[0], "title": title, "markets": [
+        {"ticker": f"{ticker}-{i}", "yes_sub_title": s, "floor_strike": f, "rules_primary": "after 90 minutes"} for i, (s, f) in enumerate(markets)]}
+
+
+def test_kalshi_football_and_nba():
+    k, games = Kalshi({}, "", None), {}
+    k.add(games, kalshi("KXEPLGAME-1", ("Brentford", None), ("Tie", None), ("Ipswich", None), title="Ipswich vs Brentford"), "football", "KXEPL", "GAME", 9)
+    k.add(games, kalshi("KXEPLTOTAL-1", ("Over 2.5 goals", 2.5)), "football", "KXEPL", "TOTAL", 9)
+    k.add(games, kalshi("KXEPLSPREAD-1", ("Brentford wins by over 1.5 goals", 1.5)), "football", "KXEPL", "SPREAD", 9)
+    e, plan = games["KXEPL-1"]
+    assert (e.home, e.away) == ("Ipswich", "Brentford")
+    assert [[x[:4] for x in v] for v in plan.values()] == [
+        [(RESULT, REG, "A", None), (RESULT, REG, "HD", None)], [(RESULT, REG, "D", None), (RESULT, REG, "HA", None)],
+        [(RESULT, REG, "H", None), (RESULT, REG, "DA", None)], [(TOTAL, REG, "over", 2.5), (TOTAL, REG, "under", 2.5)],
+        [(HCAP, REG, "away", 1.5), (HCAP, REG, "home", 1.5)]]
+    k.add(games, kalshi("KXNBAGAME-2", ("Los Angeles L", None), ("Boston", None), title="Los Angeles L at Boston"), "basketball", "KXNBA", "GAME", 9)
+    e, plan = games["KXNBA-2"]
+    assert (e.home, e.away) == ("Los Angeles Lakers", "Boston Celtics")
+    t = next(iter(plan))
+    out = k.price(e, plan, {t: ({"status": "active", "yes_ask_dollars": "0.40", "no_ask_dollars": "0.62", "yes_ask_size_fp": "100.00", "yes_bid_size_fp": "10"}, 5)})
+    assert [(q.outcome, q.odds, q.max_stake) for q in out.quotes] == [("H", 2.5, 40)]
+
+
+def test_ambiguous_city_is_skipped():
+    assert full_name("nhl", "New York") == "" and full_name("nfl", "New York J") == "New York Jets" and full_name("", "Any") == "Any"
+
+
+def test_note_about_cancelled_match():
+    q = [Quote("VBET", RESULT, FULL, "H", 2.2, 1), Quote("Kalshi", RESULT, FULL, "A", 2.2, 1, commission=.07)]
+    m = type("M", (), dict(id="1", sport="tennis", league="", home="A", away="B", start=1))
+    (i,) = find_arbs("tennis", q, 0)
+    assert any("Kalshi розрахує" in n for n in build(m, False, i, 12).notes)
+
+
+def test_one_broken_sport_does_not_hide_the_rest():
+    p = Polymarket({}, "", None)
+    p.jobs()
+
+    async def get(path, tag_id, **kw):
+        if tag_id == 28:
+            raise TimeoutError
+        return [poly("A vs. B", [market("moneyline", ["A", "B"])])] if tag_id == 864 else []
+    p.get = get
+    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set()
+
+    async def broken(path, **kw):
+        raise TimeoutError
+    p.get = broken
+    with pytest.raises(TimeoutError):
+        asyncio.run(p.load_catalog())
+
+
+def test_protection_page_is_explained_in_words():
+    from arb.sources.base import ApiError
+    assert str(ApiError(403, " <!DOCTYPE html>...")) == "HTTP 403: сайт не пускає сервер"

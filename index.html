@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="staking.css?v=202611301816">
 <link rel="stylesheet" href="ico.css?v=202612031315">
 <link rel="stylesheet" href="bonus.css?v=202612111810">
+<link rel="stylesheet" href="arb.css?v=202612251140">
 <link rel="stylesheet" href="calendar.css?v=202611301455">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -207,6 +208,7 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
       <a href="#calendar" class="calbtn" aria-label="Календар" title="Календар"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="t">Календар</span><b id="calBadge" hidden></b></a>
       <a href="#ico" class="icobtn">ICO</a>
       <a href="#staking">Стейкінг</a>
+      <a href="#arb">Вилки</a>
       <a href="#guides">Гайди</a>
     </nav>
     <button class="nav-arr l" type="button" aria-label="Гортати меню вліво" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="nav-arr r" type="button" aria-label="Гортати меню вправо" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -259,6 +261,11 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
     <div class="ph"><div><h2>ICO</h2><p class="sub">Лише перевірені продажі токенів і токенізованих IPO: Binance, Bitget, Bybit, Gate, Kraken, Telegram Wallet, KuCoin та інші великі майданчики або проєкти з сильними інвесторами, з точними датами. Сумнівні проєкти без дедлайну сюди не потрапляють. Наведи на «Швидкі деталі», щоб побачити більше. Оновлюється автоматично.</p></div><div class="pr-meta" id="icoUpdated"></div></div>
     <div id="icoFeed"></div>
   </section>
+
+  <section class="page" id="p-arb">
+    <div class="ph"><div><h2>Вилки</h2><p class="sub">Різні букмекери інколи дають такі коефіцієнти на один матч, що можна поставити на всі результати й лишитись у плюсі. Впиши свій банк, і сторінка порахує, скільки куди ставити.</p></div><div class="pr-meta" id="arbUpdated"></div></div>
+    <div id="arbFeed"></div>
+  </section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="themesw" style="position:fixed;right:14px;bottom:14px;z-index:30;display:flex;gap:4px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px;font-size:13px;font-weight:700"><a href="index.html" style="padding:6px 12px;border-radius:99px;text-decoration:none;background:#fff;color:#000">Чорний</a><a href="navy.html" style="padding:6px 12px;border-radius:99px;text-decoration:none;">Темно-синій</a></div>
@@ -287,7 +294,7 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
   $("resGrid").innerHTML=cards(RES,"Відкрити");
   $("guideGrid").innerHTML=cards(GUIDES,"Читати");
 
-  const PAGES=["home","bonus","abuse","cards","promo","calendar","ico","staking","guides"];
+  const PAGES=["home","bonus","abuse","cards","promo","calendar","ico","staking","arb","guides"];
   let pendingEx=null;
   const show=()=>{
     const h=location.hash.slice(1);const id=PAGES.includes(h)?h:"home";
@@ -321,6 +328,7 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
 <script src="bonus.js?v=202612221650"></script>
 <script src="cards.js?v=202612221650" defer></script>
 <script src="mobile.js?v=202612011840" defer></script>
+<script src="arb.js?v=202612251140" defer></script>
 <script src="calendar.js?v=202611301455" defer></script>
 </body>
 </html>

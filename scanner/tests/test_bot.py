@@ -1,0 +1,102 @@
+import asyncio
+import json
+
+from aiohttp.test_utils import TestClient, TestServer
+
+from arb.bot import Bot, clean
+from arb.engine import Engine
+from arb.models import FULL, RESULT, Event, Quote
+from arb.server import Api
+
+NOW, A, B = 1_797_940_000, "a" * 24, "b" * 24
+
+
+def bot(tmp_path):
+    b = Bot({"site": "https://site.test/#arb"}, "SECRET", None, tmp_path / "t.json")
+    b.name = "my_bot"
+    return b
+
+
+def engine():
+    e = Engine({"min_profit": .5})
+    for book, h, a in (("X", 2.1, 1.7), ("Y", 1.7, 2.1)):
+        e.update(book, "all", [Event(book, "1", "tennis", "", "Ann Lee", "Eva <Kim>", NOW + 9000, quotes=[
+            Quote(book, RESULT, FULL, "H", h, NOW, url="https://x.test/1"), Quote(book, RESULT, FULL, "A", a, NOW)])])
+    e.recompute(NOW)
+    return e
+
+
+def test_link_filters_and_stop(tmp_path):
+    b = bot(tmp_path)
+    assert b.web({"id": A}) == {"bot": "my_bot", "linked": False}
+    assert "Готово" in b.command("7", f"/start {A}", NOW) and b.web({"id": A})["linked"]
+    b.command("7", f"/start {B}", NOW)                                    # другий пристрій того самого Telegram
+    assert b.web({"id": A, "set": {"min": 3, "sports": ["tennis", "x"], "off": ["Z"]}})["set"]["min"] == 3
+    assert b.web({"id": B})["set"]["sports"] == ["tennis"] and "від 3%" in b.command("7", "hi", NOW)
+    assert "вже використали" in b.command("8", f"/start {A}", NOW) and list(b.users) == ["7"]
+    assert bot(tmp_path).web({"id": A})["linked"]                         # після перезапуску памʼятає
+    assert not b.web({"id": A, "stop": True})["linked"] and not b.users and not b.codes
+    assert "SECRET" not in (tmp_path / "t.json").read_text()
+    assert "відкрий сайт" in b.command("7", "/start", NOW) and "відкрий сайт" in b.command("7", "/start short", NOW)
+
+
+def test_everyone_gets_own_filters(tmp_path):
+    b, arbs = bot(tmp_path), engine().sorted()
+    for i, s in enumerate(({"min": 1}, {"min": 6}, {"off": ["Y"]}, {"sports": ["football"]}, {"sports": ["tennis"]})):
+        code = str(i) * 24
+        b.command(str(i), f"/start {code}", NOW - 60)
+        b.web({"id": code, "set": s})
+    assert b.pick(arbs, NOW + 5) == []                                    # вилка ще надто свіжа
+    assert [c for c, _ in b.pick(arbs, NOW + 11)] == ["0", "4"]
+    assert b.pick(arbs, NOW + 12) == [] and len(b.pick(arbs, NOW + 4000)) == 2
+    arbs[0].suspicious = True
+    assert b.pick(arbs, NOW + 9000) == []
+
+
+def test_message_and_blocked_user(tmp_path):
+    b, e, sent = bot(tmp_path), engine(), []
+
+    async def call(method, **body):
+        sent.append(body)
+        return {"ok": False, "error_code": 403}
+    b.call = call
+    b.command("7", f"/start {A}", NOW)
+
+    async def go():
+        b.queue.put_nowait(("7", e.sorted()[0]))
+        try:
+            await asyncio.wait_for(b.deliver(e), .2)
+        except TimeoutError:
+            pass
+    asyncio.run(go())
+    (m,) = sent
+    assert "5.00%" in m["text"] and "+50 ₴ з 1000 ₴" in m["text"] and "Eva &lt;Kim&gt;" in m["text"] and "постав <b>500 ₴</b>" in m["text"]
+    assert [r[0]["url"] for r in m["reply_markup"]["inline_keyboard"]] == ["https://x.test/1", "https://site.test/#arb"]
+    assert not b.users
+
+
+def test_clean_rejects_garbage():
+    assert clean({"min": float("nan"), "bank": "9", "sports": 5, "off": [1, "A" * 99], "live": 1}) == {
+        "min": 1, "bank": 1000, "sports": [], "off": ["A" * 40], "live": False}
+
+
+def test_http(tmp_path):
+    async def go():
+        b = bot(tmp_path)
+        async with TestClient(TestServer(Api(Engine({}), ["https://site.test"], bot=b).app())) as c:
+            assert (await c.post("/api/telegram", data="{}")).status == 404
+            h = {"Origin": "https://site.test"}
+            assert (await c.post("/api/telegram", data="[", headers=h)).status == 400
+            r = await c.post("/api/telegram", data=json.dumps({"id": A}), headers=h)
+            assert await r.json() == {"bot": "my_bot", "linked": False} and r.headers["Access-Control-Allow-Origin"] == "https://site.test"
+            assert (await (await c.get("/api/arbs")).json())["bot"] == "my_bot"
+    asyncio.run(go())
+
+
+def test_since_shows_how_long_odds_stay():
+    e = Engine({})
+    def put(odds, ts):
+        q = Quote("X", RESULT, FULL, "H", odds, ts)
+        e.update("X", "all", [Event("X", "1", "tennis", "", "A", "B", 1, quotes=[q])])
+        return q.since
+    assert [put(2, 10), put(2, 40), put(2.1, 70), put(2.1, 90)] == [10, 10, 70, 70]

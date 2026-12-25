@@ -1,0 +1,26 @@
+# Сканер + Caddy (дає HTTPS, без нього сайт не зможе брати дані).
+# Обмеження памʼяті захищають інші програми на цьому ж сервері.
+services:
+  arb:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+      - arb-data:/app/data
+    mem_limit: 400m
+    logging: {options: {max-size: 10m, max-file: "3"}}
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ARB_DOMAIN: ${ARB_DOMAIN:?впиши ARB_DOMAIN у .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    mem_limit: 100m
+    logging: {options: {max-size: 10m, max-file: "3"}}
+volumes:
+  arb-data:
+  caddy-data:

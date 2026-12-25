@@ -1,0 +1,122 @@
+# Налаштування сканера. Скопіюй у config.toml. Ключі сюди НЕ писати, вони живуть у файлі .env
+
+[server]
+host = "127.0.0.1"
+port = 8090
+data_dir = "data"
+# Які сайти можуть брати дані із сервера
+origins = ["https://nazarii0.github.io", "https://cryptoksix.github.io"]
+
+[engine]
+min_profit = 0.5          # менші вилки не показуємо, %
+suspicious_from = 12      # від цього прибутку вважаємо, що в лінії помилка, %
+max_age_prematch = 180    # скільки секунд коефіцієнт вважається свіжим до матчу
+max_age_live = 12         # те саме для лайву
+
+# Telegram-бот. Працює, коли в .env вписано TELEGRAM_BOT_TOKEN. Від якої вилки писати, кожен обирає сам на сайті.
+[bot]
+site = "https://nazarii0.github.io/#arb"
+lived = 10                # вилка має прожити хоча б стільки секунд
+repeat = 3600             # про той самий матч не частіше, секунд
+
+# ---- Українські контори з ліцензією. Ключі не потрібні. ----
+[sources.vbet]
+enabled = true
+every = 45
+live = false
+hours = 48
+
+[sources.betking]
+enabled = true
+every = 45
+live = false
+
+[sources.beton]
+enabled = true
+every = 45
+live = false
+
+# ---- Іноземні. Ключі не потрібні, ліцензії в Україні немає. ----
+# Кожен відвідувач сам вибирає на сторінці свої контори.
+# Duel, BC.Game, CSGOEmpire і Roobet не відповідають серверам з деяких країн (зі США точно).
+[sources.duel]
+enabled = true
+every = 30
+
+[sources.bcgame]
+enabled = true
+every = 30
+
+[sources.csgoempire]
+enabled = true
+every = 30
+
+[sources.roobet]
+enabled = true
+every = 30
+
+[sources.polymarket]
+enabled = true
+every = 30
+min_size = 20             # менші обсяги не показуємо, $
+
+# Kalshi не відповідає серверам з України.
+[sources.kalshi]
+enabled = false
+every = 40
+min_size = 20
+
+[sources.unibet]
+enabled = true
+every = 45
+live = false
+
+[sources.matchbook]
+enabled = true
+every = 45
+commission = 0.02
+
+[sources.smarkets]
+enabled = true
+every = 90
+commission = 0.02
+
+[sources.pinnacle]
+enabled = false           # безкоштовні ціни оновлюються раз на ~15 хв, тож вилок майже не дасть
+every = 60
+
+# ---- Далі потрібні ключі ----
+# Платний збірник: GG.bet, Vbet, 1xbet, Marathonbet, Stake та інші.
+# Скільки контор можна вписати, залежить від тарифу.
+[sources."odds-api.io"]
+enabled = false
+bookmakers = ["GG.bet", "Vbet"]
+sports = ["football", "tennis", "basketball", "ice-hockey"]
+every = 90
+live = false
+every_live = 15
+hours = 36
+max_events = 200
+
+# Є безкоштовний тариф, але запитів мало: годиться лише для проби.
+# Щоб коефіцієнти були свіжими постійно, every має бути меншим за max_age_prematch, а це вже платний тариф.
+[sources."the-odds-api"]
+enabled = false
+sports = ["soccer_epl", "icehockey_nhl"]
+regions = "eu"
+markets = "h2h,totals"
+every = 21600
+
+# Ключ видає сама контора. В Україні не має ліцензії.
+[sources.cloudbet]
+enabled = false
+sports = ["soccer", "basketball", "tennis"]
+every = 45
+live = false
+every_live = 5
+
+# Біржа ставок, ключ у налаштуваннях акаунта. В Україні не має ліцензії.
+[sources."sx.bet"]
+enabled = false
+every = 20
+min_size = 20
