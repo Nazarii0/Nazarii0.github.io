@@ -113,3 +113,58 @@ def test_limits_and_suspicious():
     legs = [q("X", RESULT, "H", 2.5, scope=FULL, max_stake=100, currency="USDC"), q("Y", RESULT, "A", 2.5, scope=FULL)]
     a = build(m, False, find_arbs("tennis", legs, 0)[0], 12)
     assert a.max_total == pytest.approx(200) and a.suspicious and a.profit == 25
+
+
+def brute(sport, quotes, min_profit, near):
+    """Повний перебір без жодних скорочень: з ним звіряємо швидкий пошук."""
+    from itertools import product
+    from arb.calc import NO_DRAW, WITH_DRAW
+    qs = drop_broken(quotes)
+    qs += [r for x in qs if (r := as_result(x, sport))]
+    by = {}
+    for x in qs:
+        d = by.setdefault((x.market, x.scope, x.outcome, x.line), {})
+        if x.book not in d or x.net > d[x.book].net:
+            d[x.book] = x
+    top = {k: sorted(d.values(), key=lambda x: -x.net)[:8] for k, d in by.items()}
+    floor, found = min(min_profit, near), []
+
+    def combos(*sides):
+        for legs in product(*sides):
+            p = (1 / sum(1 / x.net for x in legs) - 1) * 100
+            if len({x.book for x in legs}) > 1 and p >= floor:
+                yield p, legs
+    for scope in (REG, FULL):
+        groups = [(RESULT, False, [c for s in (WITH_DRAW if scope == REG else NO_DRAW) for c in combos(*(top.get((RESULT, scope, o, None), []) for o in s))])]
+        for market, a, b, sign in ((TOTAL, "over", "under", 1), (HCAP, "home", "away", -1)):
+            pairs = [((kb[3] - ka[3]) * sign, qa, qb) for ka, qa in top.items() if ka[:3] == (market, scope, a)
+                     for kb, qb in top.items() if kb[:3] == (market, scope, b)]
+            groups += [(market, wide, [c for gap, qa, qb in pairs if gap >= 0 and bool(gap) == wide for c in combos(qa, qb)]) for wide in (False, True)]
+        for market, wide, g in groups:
+            found += [(market, scope, p, legs, wide) for p, legs in sorted(g, key=lambda c: -c[0])[:12]]
+    good = [i for i in found if i[2] >= min_profit]
+    return good or ([max(found, key=lambda i: i[2])] if found else [])
+
+
+def test_fast_search_equals_full_one():
+    import random
+    r, kinds = random.Random(5), [0, 0, 0]
+    for n in range(500):
+        sport, qs, fair = r.choice(["football", "hockey", "tennis"]), [], r.choice([.85, .88, .93])
+        for book in "ABCDEFGHIJ"[:r.randint(2, 10)]:
+            for scope in (REG, FULL):
+                for o, p in (("H", .4), ("D", .25), ("A", .35), ("HD", .65), ("DA", .6), ("HA", .75)):
+                    if r.random() < .6:
+                        qs.append(q(book, RESULT, o, round(fair / p * r.uniform(.95, 1.05), 2), scope=scope))
+                for m, a, b in ((TOTAL, "over", "under"), (HCAP, "home", "away")):
+                    for line in (-.5, .5, 1.5):
+                        p = .5 + (.1 if m == HCAP else -.1) * line
+                        qs += [q(book, m, a, round(fair / p * r.uniform(.97, 1.03), 2), line, scope=scope),
+                               q(book, m, b, round(fair / (1 - p) * r.uniform(.97, 1.03), 2), line, scope=scope)]
+        for x in qs:
+            x.commission = r.choice([0, 0, .02])
+        low = r.choice([.5, -2, -7])
+        got = find_arbs(sport, qs, low, near=-5)
+        assert got == brute(sport, qs, low, -5)
+        kinds[0 if not got else 1 if got[0][2] < low else 2] += 1
+    assert min(kinds) > 8

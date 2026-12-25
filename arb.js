@@ -9,8 +9,11 @@
   const when = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const MARKET = { result: "Результат", total: "Тотал", hcap: "Фора" };
   const KEY = "arb-settings";
-  const st = { live: false, sport: "all", min: 0, bank: 1000, step: 1, off: [], odd: false, sound: false, hide: {}, bets: [], tg: { id: "", min: 1, sports: [], live: false } };
-  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* налаштувань ще немає */ }
+  const st = { live: false, sport: "all", min: 0, bank: 1000, step: 1, off: [], odd: false, sound: false, hours: 0, fit: false, hide: {}, bets: [], tg: { id: "", min: 1, sports: [], live: false, repeat: 60 } };
+  const HOURS = [[0, "Будь-коли"], [1, "до 1 години"], [6, "до 6 годин"], [24, "до доби"]];
+  const REPEAT = [[15, "раз на 15 хв"], [60, "раз на годину"], [360, "раз на 6 годин"], [1440, "раз на добу"]];
+  const options = (xs, now) => xs.map(([v, t]) => `<option value="${v}"${v === now ? " selected" : ""}>${t}</option>`).join("");
+  try { const { tg, ...old } = JSON.parse(localStorage.getItem(KEY)) || {}; Object.assign(st, old); Object.assign(st.tg, tg); } catch { /* налаштувань ще немає */ }
   if (!Array.isArray(st.off)) st.off = [];
   if (!Array.isArray(st.bets)) st.bets = [];
   for (const k in st.hide) if (st.hide[k] < Date.now() / 1000 - 21600) delete st.hide[k];     // матч давно минув
@@ -39,7 +42,9 @@
   const stale = () => !data || Date.now() - got > 15000;
 
   const gameKey = a => [a.home, a.away, a.start].join("|");
-  const visible = () => data.arbs.filter(a => !st.hide[gameKey(a)] && a.live === st.live && (st.sport === "all" || a.sport === st.sport) &&
+  const soon = a => !st.hours || a.live || a.start - Date.now() / 1000 - shift <= st.hours * 3600;
+  const fits = a => { const top = st.fit ? maxBank(a) : 0; return !top || top >= st.bank; };
+  const visible = () => data.arbs.filter(a => !st.hide[gameKey(a)] && soon(a) && fits(a) && a.live === st.live && (st.sport === "all" || a.sport === st.sport) &&
     a.profit >= st.min && (st.odd || !a.suspicious) && !a.legs.some(l => st.off.includes(l.book)));
 
   /* Один матч = одна картка з найкращою вилкою, решта варіантів ховається під кнопкою. */
@@ -93,18 +98,29 @@
         <p class="ar-lbl">Контори, де в мене є рахунок</p><div id="arBooks"></div>
         <div class="ar-set">
           <label>Прибуток від, %<input id="arMin" type="number" inputmode="decimal" min="0" step="0.5" value="${st.min}"></label>
-          <label>Округляти ставки<select id="arStep">${[[0, "Ні"], [1, "до 1 ₴"], [5, "до 5 ₴"], [10, "до 10 ₴"], [50, "до 50 ₴"]].map(([v, t]) => `<option value="${v}"${v === st.step ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <label>Округляти ставки<select id="arStep">${options([[0, "Ні"], [1, "до 1 ₴"], [5, "до 5 ₴"], [10, "до 10 ₴"], [50, "до 50 ₴"]], st.step)}</select></label>
+          <label>Час до матчу<select id="arHours">${options(HOURS, st.hours)}</select></label>
           <label class="ar-check"><input id="arSound" type="checkbox"${st.sound ? " checked" : ""}>Звук, коли зʼявилась вилка</label>
+          <label class="ar-check"><input id="arFit" type="checkbox"${st.fit ? " checked" : ""}>Ховати, якщо ліміт менший за мій банк</label>
           <label class="ar-check"><input id="arOdd" type="checkbox"${st.odd ? " checked" : ""}>Показувати підозрілі</label>
         </div><button class="ar-link" id="arUnhide" hidden></button></details>
       ${data.bot ? `<details class="ar-more" id="arTg"><summary>Сповіщення в Telegram <span id="arTgN"></span></summary>
-        <p class="ar-lbl">Бот напише, щойно зʼявиться вилка за цими фільтрами. Контори й банк беру з цієї сторінки.</p>
+        <p class="ar-lbl">Бот напише, щойно зʼявиться вилка за цими фільтрами. Банк, контори, час до матчу й ліміт беру з налаштувань вище. Скільки можна було заробити, покаже команда /stats у боті.</p>
         <div class="ar-set"><label>Писати про вилки від, %<input id="tgMin" type="number" inputmode="decimal" min="0" step="0.5" value="${st.tg.min}"></label>
+          <label>Про той самий матч<select id="tgRepeat">${options(REPEAT, st.tg.repeat)}</select></label>
           ${data.live ? `<label class="ar-check"><input id="tgLive" type="checkbox"${st.tg.live ? " checked" : ""}>Лайв теж</label>` : ""}</div>
         <p class="ar-lbl">Спорт</p><div class="ar-pills" id="tgSports"></div>
         <div class="ar-act" id="tgAct"></div></details>` : ""}
-      <details class="ar-more" id="arBets"${st.bets.length ? "" : " hidden"}><summary>Мої ставки <span id="arBetsN"></span></summary><div id="arBetsList"></div>
+      <details class="ar-more" id="arBets"${st.bets.length ? "" : " hidden"}><summary>Мої ставки <span id="arBetsN"></span></summary><div class="ar-act" id="arBetsSum"></div><div id="arBetsList"></div>
         <p class="ar-lbl">Журнал зберігається лише в цьому браузері. Прибуток пораховано за найгіршим результатом.</p></details>
+      <details class="ar-more"><summary>Як користуватись</summary><ol class="ar-how">
+        <li>У «Налаштуваннях» залиш лише контори, де в тебе є рахунок і гроші. У кожній вимкни автоматичне прийняття зміненого коефіцієнта.</li>
+        <li>Відкрий обидві контори і звір команди, дату, ставку й коефіцієнти. У купоні має бути лише одна подія.</li>
+        <li>Спершу став у звичайній конторі й подивись, яку суму та коефіцієнт вона справді прийняла. Одразу після цього став на біржі чи в другій конторі.</li>
+        <li>Прийняли менше або за іншим коефіцієнтом? Впиши це в «Калькулятор», він перерахує другу ставку.</li>
+        <li>Друга ставка не пройшла? Не чекай кращого коефіцієнта: закрий її за поточною ціною або в іншій конторі. Малий мінус кращий за голу ставку.</li>
+        <li>Перші 5–10 вилок роби на малі суми й записуй у «Мої ставки». Контори з часом зменшують ліміти тим, хто грає лише вилки.</li>
+        <li>Фразу відновлення криптогаманця не давай нікому й ніде не вводь.</li></ol></details>
       <div id="arList" class="ar-list"></div>
       <p class="fine ar-fine">Перед ставкою завжди звір коефіцієнт, матч і правила в обох конторах. Коефіцієнти змінюються за секунди, а контора може обмежити ліміт або скасувати ставку. Грай відповідально, 21+.</p>`;
     last = "";
@@ -194,14 +210,26 @@
     if (!box) return;
     box.hidden = !st.bets.length;
     document.getElementById("arBetsN").textContent = `· ${st.bets.length} · ${signed(st.bets.reduce((s, b) => s + b.win, 0))}`;
+    const sum = days => signed(st.bets.filter(b => Date.now() - b.t < days * 864e5).reduce((s, b) => s + b.win, 0));
+    document.getElementById("arBetsSum").innerHTML = `<small>7 днів: <b>${sum(7)}</b></small><small>30 днів: <b>${sum(30)}</b></small><button data-csv="1">Завантажити таблицю</button>`;
     document.getElementById("arBetsList").innerHTML = st.bets.map(b => `<div class="ar-betrow"><div><b>${esc(b.game)}</b>
       <small>${esc(when.format(b.t))} · разом ${money(b.total)} ₴</small>${b.legs.map(l => `<small>${esc(l)}</small>`).join("")}</div>
       <b class="${b.win < 0 ? "bad" : "good"}">${signed(b.win)}</b><button class="ar-x" data-del="${b.t}" aria-label="Видалити запис">✕</button></div>`).join("");
   }
 
+  /* Таблиця для Excel. Текст, що починається зі знака формули, екрануємо. */
+  function csv() {
+    const cell = v => `"${(typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : String(v).replace(".", typeof v === "number" ? "," : ".")).replace(/"/g, '""')}"`;
+    const rows = [["Дата", "Матч", "Ставки", "Разом, ₴", "Прибуток, ₴"], ...st.bets.map(b => [new Date(b.t).toLocaleString("uk-UA"), b.game, b.legs.join("; "), b.total, b.win])];
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(";")).join("\r\n")], { type: "text/csv" }));
+    a.download = "moi-stavky.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+
   /* Telegram: код знає лише цей браузер і бот, за ним сервер впізнає, чиї фільтри змінювати. */
   let linked = false, tgTimer = null, tgTries = 0, tgErr = "";
-  const tgSet = () => ({ min: st.tg.min, sports: st.tg.sports, live: st.tg.live, off: st.off, bank: st.bank });
+  const tgSet = () => ({ min: st.tg.min, sports: st.tg.sports, live: st.tg.live, repeat: st.tg.repeat, hours: st.hours, fit: st.fit, off: st.off, bank: st.bank });
   const tgCall = body => fetch(api + "/api/telegram", { method: "POST", body: JSON.stringify({ id: st.tg.id, ...body }) })
     .then(r => r.ok ? r.json() : Promise.reject()).then(r => { linked = r.linked; tgErr = ""; return r; });
   function tgPush() {
@@ -229,16 +257,16 @@
     if (!/^[\w-]{20,64}$/.test(st.tg.id || "")) {
       st.tg.id = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
       save();
-    } else tgCall({}).then(r => { if (r.linked) { Object.assign(st.tg, { min: r.set.min, sports: r.set.sports, live: r.set.live }); save(); $min(); } tgDraw(); }).catch(() => {});
+    } else tgCall({}).then(r => { if (r.linked) { Object.assign(st.tg, { min: r.set.min, sports: r.set.sports, live: r.set.live, repeat: r.set.repeat || 60 }); save(); $min(); } tgDraw(); }).catch(() => {});
     tgDraw();
   }
-  const $min = () => { const a = document.getElementById("tgMin"), b = document.getElementById("tgLive"); if (a) a.value = st.tg.min; if (b) b.checked = st.tg.live; };
+  const $min = () => { const a = document.getElementById("tgMin"), b = document.getElementById("tgLive"); if (a) a.value = st.tg.min; if (b) b.checked = st.tg.live; const c = document.getElementById("tgRepeat"); if (c) c.value = st.tg.repeat; };
 
   function render() {
     if (held) return;
     if (!document.getElementById("arList") || !!data.bot !== !!document.getElementById("arTg")) { controls(); journal(); if (data.bot) tgStart(); }
     const $ = id => document.getElementById(id);
-    const count = live => data.arbs.filter(a => a.live === live && !st.hide[gameKey(a)] && (st.odd || !a.suspicious)).length;
+    const count = live => data.arbs.filter(a => a.live === live && !st.hide[gameKey(a)] && soon(a) && fits(a) && (st.odd || !a.suspicious)).length;
     feed.querySelectorAll("[data-live]").forEach(b => {
       const live = b.dataset.live === "1";
       b.textContent = `${live ? "Лайв" : "Прематч"} ${stale() ? "" : count(live)}`;
@@ -261,7 +289,7 @@
       ring(gs);
       /* Контору, яка на цьому сервері ще жодного разу не відповіла, відвідувачу не показуємо. */
       const down = data.sources.filter(x => !x.ok && x.updated).map(x => x.name);
-      const near = data.near.filter(a => a.live === st.live && !a.legs.some(l => st.off.includes(l.book)));
+      const near = data.near.filter(a => soon(a) && a.live === st.live && !a.legs.some(l => st.off.includes(l.book)));
       html = (down.length ? `<p class="ar-down">Не відповідають: ${esc(down.join(", "))}. Вилок із ними зараз не буде.</p>` : "") +
         (gs.map(g => {
           const on = open.has(g[0].match);
@@ -304,6 +332,7 @@
     if (b.id === "arUnhide") st.hide = {};
     else if (b.dataset.hide) { const a = data.arbs.find(x => x.id === b.dataset.hide); if (a) st.hide[gameKey(a)] = a.start; }
     else if (b.dataset.del) { st.bets = st.bets.filter(x => x.t !== +b.dataset.del); save(); return journal(); }
+    else if (b.dataset.csv) return csv();
     else if (b.dataset.tgoff) return void tgCall({ stop: true }).catch(() => { tgErr = "Сервер не відповів, спробуй ще раз."; }).then(tgDraw);
     else if ("tgs" in b.dataset) {
       const k = b.dataset.tgs, on = st.tg.sports;
@@ -323,12 +352,15 @@
     else if (e.target.id === "arStep") st.step = v;
     else if (e.target.id === "arOdd") st.odd = e.target.checked;
     else if (e.target.id === "tgMin") st.tg.min = v >= 0 ? Math.min(v, 100) : 1;
+    else if (e.target.id === "arHours") st.hours = v;
+    else if (e.target.id === "arFit") st.fit = e.target.checked;
+    else if (e.target.id === "tgRepeat") st.tg.repeat = v;
     else if (e.target.id === "tgLive") st.tg.live = e.target.checked;
     else if (e.target.id === "arSound") { st.sound = e.target.checked; if (st.sound) beep(); }
     else return;
     if (e.target.id !== "arSound") heard = null;
     save(); render();
-    if (["arBank", "tgMin", "tgLive"].includes(e.target.id)) { tgDraw(); tgPush(); }
+    if (["arBank", "arHours", "arFit", "tgMin", "tgLive", "tgRepeat"].includes(e.target.id)) { tgDraw(); tgPush(); }
   });
   /* Не перемальовуємо картки, поки палець на кнопці: інакше натискання губиться. */
   feed.addEventListener("pointerdown", () => { held = true; });

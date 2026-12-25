@@ -35,6 +35,7 @@ class Source:
     book = ""       # назва контори на сайті
     base = ""
     env = ""        # змінна середовища з ключем
+    auto = False    # вмикати, навіть якщо в config.toml про джерело нічого немає (додане вже після встановлення)
 
     def __init__(self, cfg: dict, key: str, http: aiohttp.ClientSession) -> None:
         self.cfg, self.key, self.http = cfg, key, http

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 
 from aiohttp import ClientError
@@ -20,6 +21,8 @@ CLOB = "https://clob.polymarket.com"
 TAGS = {100350: "football", 28: "basketball", 864: "tennis", 100088: "hockey", 899: "hockey", 64: "esports",
         450: "amfootball", 100351: "amfootball"}
 ESPORTS = {"counter-strike-2", "dota-2", "league-of-legends", "valorant"}
+# «If the game is canceled entirely, with no make-up game, this market will resolve 50-50.» У футболі на перемогу інакше: "No".
+CANCELED = re.compile(r"cancell?ed[^.]*?resolve (?:to )?[\"“”]?(yes|no|50.50)\b")
 FLIP = {"H": "DA", "D": "HA", "A": "HD"}
 
 
@@ -95,7 +98,7 @@ class Polymarket(Source):
         return []
 
     def parse(self, raw: dict, sport: str) -> tuple[Event, list[tuple]] | None:
-        """Матч і план: (ринок, період, сторона, лінія, комісія, номер частки)."""
+        """Матч і план: (ринок, період, сторона, лінія, комісія, виплата при скасуванні, номер частки)."""
         tags = {t["slug"] for t in raw.get("tags") or []}
         title = raw["title"].removesuffix(" - More Markets")
         if "games" not in tags or not raw.get("startTime") or " - " in title and sport != "esports" \
@@ -147,17 +150,19 @@ class Polymarket(Source):
                 keys = (RESULT, "H", None), (RESULT, "A", None)
             else:
                 continue
-            plan += [(mk, scope, k, ln, fee, t) for (mk, k, ln), t in zip(keys, ids)]
+            rule = CANCELED.search(text)
+            void = {"yes": (1, 0), "no": (0, 1)}.get(rule[1], (.5, .5)) if rule else (None, None)
+            plan += [(mk, scope, k, ln, fee, v, t) for (mk, k, ln), v, t in zip(keys, void, ids)]
         slug = raw["slug"].removesuffix("-more-markets")
         e = Event(self.name, slug, sport, (raw.get("seriesSlug") or "").replace("-", " ").title(), home, away, iso(raw["startTime"]))
         return (e, plan) if plan else None
 
     def price(self, e: Event, plan: list[tuple], books: dict) -> Event:
         out = Event(e.source, e.id, e.sport, e.league, e.home, e.away, e.start)
-        for market, scope, k, line, fee, token in plan:
+        for market, scope, k, line, fee, void, token in plan:
             asks, ts = books.get(token, ([], 0))
             top = best_level([(float(a["price"]), float(a["size"])) for a in asks], self.cfg.get("min_size", 20))
             if top and 0.005 < top[0] < 0.99:
                 out.quotes.append(Quote(self.book, market, scope, k, round(1 / top[0], 4), ts, line, round(top[1], 2), "USDC",
-                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}"))
+                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}", void=void))
         return out

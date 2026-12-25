@@ -36,6 +36,7 @@ class Quote:
     commission: float = 0.0          # комісія біржі з виграшу, частка
     url: str = ""
     since: float = 0.0               # відколи коефіцієнт не змінювався
+    void: float | None = None        # біржа прогнозів: скільки заплатить за частку (0, 0.5 або 1), якщо матч скасують
 
     @property
     def net(self) -> float:
