@@ -5,6 +5,12 @@
 ## Запуск на сервері
 Потрібен сервер з Ubuntu, 1 ГБ памʼяті та [Docker](https://docs.docker.com/engine/install/ubuntu/). Порти 80 і 443 мають бути вільні.
 
+Однією командою (та сама команда й оновлює; `.env` і `config.toml` не чіпає):
+```bash
+curl -fsSL https://raw.githubusercontent.com/Nazarii0/Nazarii0.github.io/claude/project-thread-7pd90v/scanner/install.sh -o install.sh && sudo bash install.sh
+```
+
+Або вручну:
 ```bash
 git clone https://github.com/nazarii0/nazarii0.github.io && cd nazarii0.github.io/scanner
 cp config.example.toml config.toml
