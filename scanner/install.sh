@@ -14,7 +14,8 @@ main() {
   command -v apt-get >/dev/null || die "потрібна Ubuntu або Debian."
 
   say "1/4 Ставлю потрібні програми"
-  export DEBIAN_FRONTEND=noninteractive
+  # NEEDRESTART_MODE=l: не перезапускати інші програми на цьому сервері.
+  export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
   apt-get update -qq
   apt-get install -y -qq git curl ca-certificates iproute2 >/dev/null
   if ! docker compose version >/dev/null 2>&1; then
