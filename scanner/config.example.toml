@@ -60,8 +60,9 @@ enabled = true
 every = 30
 min_size = 20             # менші обсяги не показуємо, $
 
+# Kalshi не відповідає серверам з України.
 [sources.kalshi]
-enabled = true
+enabled = false
 every = 40
 min_size = 20
 

@@ -247,7 +247,8 @@
     else {
       const gs = groups(visible());
       ring(gs);
-      const down = data.sources.filter(x => !x.ok).map(x => x.name);
+      /* Контору, яка на цьому сервері ще жодного разу не відповіла, відвідувачу не показуємо. */
+      const down = data.sources.filter(x => !x.ok && x.updated).map(x => x.name);
       const near = data.near.filter(a => a.live === st.live && !a.legs.some(l => st.off.includes(l.book)));
       html = (down.length ? `<p class="ar-down">Не відповідають: ${esc(down.join(", "))}. Вилок із ними зараз не буде.</p>` : "") +
         (gs.map(g => {
