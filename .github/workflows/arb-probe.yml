@@ -1,0 +1,14 @@
+name: arb-probe
+on:
+  push:
+    branches: [claude/polymarket-179821501221114]
+    paths: ["scripts/arb-probe/**"]
+permissions:
+  contents: read
+jobs:
+  http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r scanner/requirements.txt && python3 scripts/arb-probe/probe.py
