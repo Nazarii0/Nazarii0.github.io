@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,52 +18,36 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-24T17:10:44Z",
-   "ok": true,
-   "method": "syndication",
-   "posts": 16,
-   "at": "2026-12-24T00:10:25Z",
-   "errors": [
-    "syndication: HTTP Error 429: Too Many Requests",
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
-   ]
-  },
-  "okx": {
-   "tried": "2026-12-24T17:10:54Z",
+   "tried": "2026-12-25T05:44:32Z",
    "ok": true,
    "method": "syndication",
    "posts": 18,
-   "at": "2026-12-24T00:10:32Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-25T05:44:33Z",
+   "errors": []
+  },
+  "okx": {
+   "tried": "2026-12-25T05:44:40Z",
+   "ok": true,
+   "method": "syndication",
+   "posts": 17,
+   "at": "2026-12-25T05:44:40Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-24T17:11:05Z",
+   "tried": "2026-12-25T05:44:47Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
+   "errors": [],
    "method": "syndication",
-   "posts": 20,
-   "at": "2026-12-24T00:10:40Z"
+   "posts": 21,
+   "at": "2026-12-25T05:44:47Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-24T17:11:14Z",
-   "ok": false,
+   "tried": "2026-12-25T05:44:53Z",
+   "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-24T00:10:46Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-25T05:44:53Z",
+   "errors": []
   },
   "kucoincom": {
    "tried": "2026-12-24T22:45:16Z",
@@ -169,6 +153,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 2,
+ "ok": 4,
  "total": 8
 }
