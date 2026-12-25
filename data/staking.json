@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T05:45:49Z",
+ "generated": "2026-12-25T13:33:18Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.06,
+   "apr": 10.21,
    "days": 0,
    "kind": "flex",
-   "base": 2.06,
-   "note": "10.06% до 200 USDT, далі 2.06%",
+   "base": 2.21,
+   "note": "10.21% до 200 USDT, далі 2.21%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.57,
+   "apr": 4.58,
    "days": 0,
    "kind": "flex",
-   "base": 1.57,
-   "note": "4.57% на перші 200 USDT, далі 1.57%",
+   "base": 1.58,
+   "note": "4.58% на перші 200 USDT, далі 1.58%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -228,8 +228,8 @@
    "apr": 6.0,
    "days": 0,
    "kind": "flex",
-   "base": 3.62,
-   "note": "6.00% до 300 USDC, далі 3.62%",
+   "base": 3.68,
+   "note": "6.00% до 300 USDC, далі 3.68%",
    "newbie": false,
    "min": null,
    "cap": 300.0,
@@ -535,6 +535,19 @@
    "url": "https://www.bitget.com/uk/earning/savings"
   },
   {
+   "exchange": "OKX",
+   "coin": "ETH",
+   "apr": 1.4,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
    "exchange": "KuCoin",
    "coin": "ETH",
    "apr": 1.4,
@@ -572,19 +585,6 @@
    "min": null,
    "cap": null,
    "url": "https://www.kucoin.com/uk/earn"
-  },
-  {
-   "exchange": "OKX",
-   "coin": "ETH",
-   "apr": 1.0,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -797,7 +797,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.04,
+   "apr": 1.01,
    "days": 0,
    "kind": "flex",
    "base": null,
