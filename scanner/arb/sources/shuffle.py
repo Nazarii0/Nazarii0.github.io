@@ -46,7 +46,7 @@ class Shuffle(Source):
         area = league.get("category") or {}
         start = iso(n["startTime"])
         if len(teams) != 2 or n["status"] != "PREMATCH" or n.get("isOutrightLike") or start <= ts \
-                or area.get("slug", "").endswith("simulated-reality"):
+                or "simulated-reality" in area.get("slug", ""):
             return None
         sport = SPORTS[code]
         e = Event(self.name, n["id"], sport, league.get("name") or "", teams[True], teams[False], start)

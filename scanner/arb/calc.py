@@ -1,7 +1,7 @@
 """Математика вилок."""
 from __future__ import annotations
 
-import itertools
+import math
 from collections import defaultdict
 
 from .models import FULL, HCAP, REG, RESULT, TOTAL, Arb, Leg, Quote
@@ -23,7 +23,7 @@ def flip(q: Quote) -> Quote:
         return q
     line = -q.line if q.market == HCAP and q.line is not None else q.line
     return Quote(q.book, q.market, q.scope, SWAP[q.outcome], q.odds, q.ts, line, q.max_stake, q.currency,
-                 q.commission, q.url, q.since)
+                 q.commission, q.url, q.since, q.void)
 
 
 def valid_quote(q: Quote) -> bool:
@@ -66,7 +66,7 @@ def as_result(q: Quote, sport: str) -> Quote | None:
         o = "H" if q.outcome == "home" else "A"
     else:
         return None
-    return Quote(q.book, RESULT, q.scope, o, q.odds, q.ts, None, q.max_stake, q.currency, q.commission, q.url, q.since)
+    return Quote(q.book, RESULT, q.scope, o, q.odds, q.ts, None, q.max_stake, q.currency, q.commission, q.url, q.since, q.void)
 
 
 def _num(x: float) -> str:
@@ -83,10 +83,6 @@ def label(q: Quote, home: str, away: str) -> str:
     return f"Фора {home if q.outcome == 'home' else away} ({'+' if line > 0 else ''}{_num(line)})"
 
 
-def edge(legs: tuple[Quote, ...]) -> float:
-    return 1 / sum(1 / q.net for q in legs) - 1
-
-
 def stakes(odds: list[float], total: float, step: float = 0) -> tuple[list[float], float]:
     """Суми ставок і найгірший прибуток у грошах. Округлення враховане."""
     inv = sum(1 / o for o in odds)
@@ -96,9 +92,53 @@ def stakes(odds: list[float], total: float, step: float = 0) -> tuple[list[float
     return s, min(x * o for x, o in zip(s, odds)) - sum(s)
 
 
-def find_arbs(sport: str, quotes: list[Quote], min_profit: float,
-              per_market: int = 12) -> list[tuple[str, str, float, tuple[Quote, ...], bool]]:
-    """Повертає (ринок, період, прибуток %, плечі, чи різні лінії)."""
+def edge(legs: tuple[Quote, ...]) -> float:
+    return 1 / sum(1 / q.net for q in legs) - 1
+
+
+def _limit(profit: float) -> float:
+    """Сума обернених коефіцієнтів, за якої прибуток точно менший. Запас на похибку, точну межу перевіряє сам прибуток."""
+    return 1 / (1 + profit / 100) * (1 + 1e-9) if profit > -100 else math.inf
+
+
+class _Search:
+    """Перебір пар і трійок. Коефіцієнти в кожному списку йдуть від найкращого, тож безнадійні гілки кидаємо одразу."""
+
+    def __init__(self, min_profit: float, near: float | None) -> None:
+        self.min_profit, self.limit = min_profit, _limit(min_profit)
+        self.found: list[tuple[float, tuple[Quote, ...]]] = []
+        # Найкраща пара нижче порога: потрібна лише одна, тож решту не збираємо й не сортуємо.
+        self.near, self.best = near, None
+        self.best_sum = _limit(near) if near is not None else 0.0
+
+    def add(self, sides: tuple) -> None:
+        if all(sides):
+            self._walk(sides, 0, 0.0, ())
+
+    def _walk(self, sides: tuple, depth: int, total: float, legs: tuple) -> None:
+        last = depth == len(sides) - 1
+        for inv, q in sides[depth]:
+            s = low = total + inv
+            for rest in sides[depth + 1:]:
+                low += rest[0][0]
+            if low > self.limit and low >= self.best_sum:
+                return
+            if not last:
+                self._walk(sides, depth + 1, s, (*legs, q))
+            elif any(x.book != q.book for x in legs):
+                p = edge((*legs, q)) * 100
+                if p >= self.min_profit:
+                    self.found.append((p, (*legs, q)))
+                elif self.near is not None and p >= self.near and (self.best is None or p > self.best[0]):
+                    self.best, self.best_sum = (p, (*legs, q)), s * (1 + 1e-12)     # запас на похибку
+
+
+def find_arbs(sport: str, quotes: list[Quote], min_profit: float, per_market: int = 12,
+              near: float | None = None) -> list[tuple[str, str, float, tuple[Quote, ...], bool]]:
+    """Повертає (ринок, період, прибуток %, плечі, чи різні лінії).
+
+    Якщо вилок немає і задано near, повертає одну найкращу пару з прибутком від near («майже вилка»).
+    """
     quotes = drop_broken(quotes)
     quotes += [r for q in quotes if (r := as_result(q, sport))]
     by: dict[tuple, dict[str, Quote]] = defaultdict(dict)   # (ринок, період, результат, лінія) -> контора -> найкраща
@@ -106,39 +146,35 @@ def find_arbs(sport: str, quotes: list[Quote], min_profit: float,
         d = by[q.market, q.scope, q.outcome, q.line]
         if q.book not in d or q.net > d[q.book].net:
             d[q.book] = q
-    top = {k: sorted(d.values(), key=lambda q: -q.net)[:8] for k, d in by.items()}
-    found = []
+    # Лінії кожного боку ринку: (ринок, період, результат) -> [(лінія, [(1 / коефіцієнт, ставка), ...]), ...]
+    top: dict[tuple, list] = defaultdict(list)
+    for (market, scope, outcome, line), d in by.items():
+        top[market, scope, outcome].append((line, [(1 / q.net, q) for q in sorted(d.values(), key=lambda q: -q.net)[:8]]))
+    found, close = [], []
 
-    def combos(*sides: list[Quote]):
-        for legs in itertools.product(*sides):
-            if len({q.book for q in legs}) < 2:
-                continue
-            p = edge(legs) * 100
-            if p >= min_profit:
-                yield p, legs
+    def take(market: str, scope: str, wide: bool, s: _Search) -> None:
+        s.found.sort(key=lambda x: -x[0])
+        found.extend((market, scope, p, legs, wide) for p, legs in s.found[:per_market])
+        if s.best:
+            close.append((market, scope, *s.best, wide))
 
     for scope in (REG, FULL):
-        res = []
-        for s in WITH_DRAW if scope == REG else NO_DRAW:
-            res += combos(*(top.get((RESULT, scope, o, None), []) for o in s))
-        res.sort(key=lambda x: -x[0])
-        found += [(RESULT, scope, p, legs, False) for p, legs in res[:per_market]]
+        res = _Search(min_profit, near)
+        for outcomes in WITH_DRAW if scope == REG else NO_DRAW:
+            res.add(tuple(dict(top.get((RESULT, scope, o), ())).get(None, ()) for o in outcomes))
+        take(RESULT, scope, False, res)
 
         for market, a, b in ((TOTAL, "over", "under"), (HCAP, "home", "away")):
-            la = [(k[3], v) for k, v in top.items() if k[:3] == (market, scope, a)]
-            lb = [(k[3], v) for k, v in top.items() if k[:3] == (market, scope, b)]
-            same, wide = [], []
-            for x, qa in la:
-                for y, qb in lb:
+            same, wide = _Search(min_profit, near), _Search(min_profit, near)
+            for x, qa in top.get((market, scope, a), ()):
+                for y, qb in top.get((market, scope, b), ()):
                     # Більше X + менше Y закриває все, коли X <= Y. Для форы навпаки.
                     gap = y - x if market == TOTAL else x - y
-                    if gap < 0:
-                        continue
-                    (wide if gap else same).extend(combos(qa, qb))
-            for group, is_wide in ((same, False), (wide, True)):
-                group.sort(key=lambda x: -x[0])
-                found += [(market, scope, p, legs, is_wide) for p, legs in group[:per_market]]
-    return found
+                    if gap >= 0:
+                        (wide if gap else same).add((qa, qb))
+            take(market, scope, False, same)
+            take(market, scope, True, wide)
+    return found or ([max(close, key=lambda i: i[2])] if close else [])
 
 
 def build(match, live: bool, item, suspicious_from: float) -> Arb:
@@ -152,7 +188,14 @@ def build(match, live: bool, item, suspicious_from: float) -> Arb:
     if match.sport == "tennis":
         notes.append("Перевір правила обох контор на випадок зняття гравця")
     if (markets := sorted({q.book for q in legs} & PREDICTION)):
-        notes.append(f"Якщо матч скасують, {' і '.join(markets)} розрахує його за своїми правилами, а контора просто поверне ставку")
+        # Контора повертає ставку, а біржа прогнозів закриває частку за ціною зі своїх правил.
+        back = [q.net * q.void if q.void is not None else None if q.book in PREDICTION else 1 for q in legs]
+        if None in back:
+            notes.append(f"Якщо матч скасують, {' і '.join(markets)} розрахує його за своїми правилами, а контора просто поверне ставку")
+        else:
+            total = (sum(b / q.net for b, q in zip(back, legs)) / inv - 1) * 100
+            notes.append(f"Якщо матч зовсім скасують: {'плюс' if total >= 0 else 'мінус'} приблизно {abs(total):.0f}% банку, бо {' і '.join(markets)} "
+                         "не повертає ставку, а закриває її за своїми правилами")
     if any(q.commission for q in legs):
         notes.append("Комісію біржі вже враховано")
     limits = [q.max_stake * q.net * inv for q in legs if q.max_stake]

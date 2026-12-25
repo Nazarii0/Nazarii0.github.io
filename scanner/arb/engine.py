@@ -3,17 +3,41 @@ from __future__ import annotations
 
 import asyncio
 import csv
+import itertools
 import logging
+import math
 import time
 from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 from . import calc
 from .matching import Matcher
-from .models import HCAP, Arb, Event
+from .models import HCAP, Arb, Event, Quote
 
 log = logging.getLogger("arb")
 NEAR = -5          # від якого відсотка показуємо «майже вилки»
+
+
+class Part(list):
+    """Одна відповідь джерела. Номер каже, що дані прийшли знову, навіть якщо обʼєкти матчів ті самі."""
+    numbers = itertools.count()
+
+    def __init__(self, events: list[Event]) -> None:
+        super().__init__(events)
+        self.number = next(self.numbers)
+
+
+@dataclass(slots=True)
+class Cached:
+    """Порахований матч. Поки не змінився key і не настав until, він точний без жодної перевірки коефіцієнтів."""
+    key: tuple           # які відповіді джерел увійшли і чи матч у лайві
+    at: float            # коли пораховано
+    until: float         # коли перший коефіцієнт застаріє
+    books: set[str]
+    prices: tuple        # усе, від чого залежить пошук вилок
+    items: list[tuple]
+    places: list[tuple]  # де в списку коефіцієнтів стоїть кожне плече
 
 
 class Engine:
@@ -23,9 +47,10 @@ class Engine:
         self.max_age = cfg.get("max_age_prematch", 180)
         self.max_age_live = cfg.get("max_age_live", 12)
         self.history = history
-        self.parts: dict[tuple[str, str], list[Event]] = {}
+        self.parts: dict[tuple[str, str], Part] = {}
         self.since: dict[tuple[str, str], dict[tuple, tuple]] = {}   # коли кожен коефіцієнт змінився востаннє
         self.matcher = Matcher()
+        self.cache: dict[str, Cached] = {}   # матч -> результат минулого перерахунку
         self.arbs: dict[str, Arb] = {}
         self.status: dict[str, dict] = {}
         self.stats = {"events": 0, "matched": 0, "books": []}
@@ -39,7 +64,7 @@ class Engine:
 
     def update(self, source: str, part: str, events: list[Event]) -> None:
         """Нові дані повністю замінюють попередні для цієї частини джерела."""
-        self.parts[source, part] = events
+        self.parts[source, part] = Part(events)
         old, now = self.since.get((source, part), {}), {}
         for e in events:
             for q in e.quotes:
@@ -73,24 +98,20 @@ class Engine:
                 # Матч у лайві, якщо так каже хоч одне джерело або час початку вже настав.
                 if e.live or e.start <= now:
                     live_ids.add(m.id)
-                groups[m.id].append((e, swapped))
+                groups[m.id].append((e, swapped, events.number))
         self.matcher.prune(alive)
 
         fresh: dict[str, Arb] = {}
+        cache: dict[str, Cached] = {}
         matched, near = 0, []
-        for mid, items in groups.items():
+        for mid, group in groups.items():
             m, live = self.matcher.matches[mid], mid in live_ids
-            limit = self.max_age_live if live else self.max_age
-            quotes = [calc.flip(q) if sw else q for e, sw in items for q in e.quotes
-                      if -5 <= now - q.ts <= limit
-                      # У лайві одні контори рахують фору від поточного рахунку, інші від початку матчу.
-                      and not (live and m.sport in ("football", "hockey") and q.market == HCAP)]
-            names = {q.book for q in quotes}
-            books |= names
-            if len(names) < 2:
+            c = cache[mid] = self._match(m.sport, live, group, self.cache.get(mid), now)
+            books |= c.books
+            if len(c.books) < 2:
                 continue
             matched += 1
-            items = calc.find_arbs(m.sport, quotes, min(self.min_profit, NEAR))
+            items = c.items
             if items:
                 top = max(items, key=lambda i: i[2])
                 near.append((top[2], m, live, top))
@@ -100,6 +121,7 @@ class Engine:
                 a = calc.build(m, live, item, self.suspicious_from)
                 a.first_seen = self.arbs[a.id].first_seen if a.id in self.arbs else now
                 fresh[a.id] = a
+        self.cache = cache
         self._log_closed([a for i, a in self.arbs.items() if i not in fresh], now)
         self.arbs = fresh
         near.sort(key=lambda x: -x[0])
@@ -107,6 +129,55 @@ class Engine:
         self.stats = {"events": len(groups), "matched": matched, "books": sorted(books)}
         self.version += 1
         return self.sorted()
+
+    def _match(self, sport: str, live: bool, group: list[tuple], old: Cached | None, now: float) -> Cached:
+        """Вилки одного матчу. Пошук запускаємо, лише коли змінився якийсь коефіцієнт або їхній склад."""
+        key = (live, self.min_profit, *((number, id(e), swapped) for e, swapped, number in group))
+        if old and old.key == key and old.at <= now <= old.until:
+            return old
+        limit = self.max_age_live if live else self.max_age
+        # У лайві одні контори рахують фору від поточного рахунку, інші від початку матчу.
+        no_hcap = live and sport in ("football", "hockey")
+        quotes: list[Quote] = []
+        until = math.inf
+        for e, swapped, _ in group:
+            for q in e.quotes:
+                if no_hcap and q.market == HCAP:
+                    continue
+                age = now - q.ts
+                if age < -5:
+                    until = min(until, q.ts - 6)     # ще зарано: перевіримо наступного разу
+                elif age <= limit:
+                    until = min(until, q.ts + limit)
+                    quotes.append(calc.flip(q) if swapped else q)
+        names = {q.book for q in quotes}
+        if len(names) < 2:
+            return Cached(key, now, until, names, (), [], [])
+        which = [(q.book, q.market, q.scope, q.outcome, q.line) for q in quotes]
+        prices = (live, self.min_profit, which, [(q.odds, q.commission) for q in quotes],
+                  # Одну ставку контора дала двічі: перемагає новіша, тож час теж важливий.
+                  [q.ts for q in quotes] if len(set(which)) < len(which) else None)
+        if old and old.prices == prices:
+            # Ціни ті самі, але час перевірки, ліміт чи посилання могли оновитись: беремо плечі з нових даних.
+            items = [(*i[:3], tuple(self._leg(quotes[n], sport, as_win) for n, as_win in place), i[4])
+                     for i, place in zip(old.items, old.places)]
+            return Cached(key, now, until, names, prices, items, old.places)
+        items = calc.find_arbs(sport, quotes, self.min_profit, near=NEAR)
+        return Cached(key, now, until, names, prices, items, [self._places(i[3], quotes, sport) for i in items])
+
+    @staticmethod
+    def _leg(q: Quote, sport: str, as_win: bool) -> Quote:
+        return calc.as_result(q, sport) if as_win else q
+
+    @staticmethod
+    def _places(legs: tuple[Quote, ...], quotes: list[Quote], sport: str) -> tuple:
+        """Плече це або сам коефіцієнт зі списку, або фора ±0.5, перетворена на результат матчу."""
+        def find(leg: Quote) -> tuple[int, bool]:
+            for n, q in enumerate(quotes):
+                if q is leg:
+                    return n, False
+            return next((n, True) for n, q in enumerate(quotes) if q.book == leg.book and calc.as_result(q, sport) == leg)
+        return tuple(find(leg) for leg in legs)
 
     def sorted(self) -> list[Arb]:
         return sorted(self.arbs.values(), key=lambda a: (a.suspicious, -a.profit))

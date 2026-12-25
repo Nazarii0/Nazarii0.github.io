@@ -73,7 +73,7 @@ def poly(title, markets, *tags):
 
 
 def sides(found):
-    return {t: (m, s, k, ln) for m, s, k, ln, _, t in found[1]}
+    return {t: (m, s, k, ln) for m, s, k, ln, _, _, t in found[1]}
 
 
 def test_polymarket_football():
@@ -101,9 +101,9 @@ def test_polymarket_nicknames_and_overtime():
 def test_polymarket_price_includes_fee_and_depth():
     assert best_level([(.5, 10), (.6, 100)], 20) == (.6, 65) and best_level([(.5, 10)], 20) is None
     e = Event("polymarket", "x", "tennis", "", "A", "B", 1)
-    out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, "t")], {"t": ([{"price": "0.99", "size": "9"}, {"price": "0.5", "size": "100"}], 7)})
+    out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, .5, "t")], {"t": ([{"price": "0.99", "size": "9"}, {"price": "0.5", "size": "100"}], 7)})
     (q,) = out.quotes
-    assert q.odds == 2 and q.max_stake == 50 and q.net == pytest.approx(1 / (.5 + .05 * .25), abs=1e-3)
+    assert q.odds == 2 and q.max_stake == 50 and q.net == pytest.approx(1 / (.5 + .05 * .25), abs=1e-3) and q.void == .5
     assert all(share_fee(p / 100, .07) < .1 for p in range(1, 100))
 
 
@@ -184,7 +184,21 @@ def test_shuffle():
     assert rows(e) == {(RESULT, REG, "H", None, 2.75), (RESULT, REG, "D", None, 3.6), (HCAP, REG, "home", -.5, 1.91), (HCAP, REG, "away", -.5, 1.77),
                        (TOTAL, REG, "over", 2.5, 1.9)}
     assert s.parse(shuffle(status="LIVE"), "SOCCER", 5) is None
-    assert s.parse(shuffle(competition={"slug": "x", "category": {"slug": "2157-simulated-reality"}}), "SOCCER", 5) is None
+    assert s.parse(shuffle(competition={"slug": "x", "category": {"slug": "2158-simulated-reality-women"}}), "SOCCER", 5) is None
     assert s.meaning("od:match:3/1/2?variant=way:two&way=two", "esports") == (RESULT, FULL, "A", None)
     assert s.meaning("od:match:3/2/2?handicap=1.5", "esports") is s.meaning("sr:match:3/202/4?setnr=1", "tennis") is None
     assert s.meaning("sr:match:3/412/12?total=4.5", "hockey") == (TOTAL, FULL, "over", 4.5)
+
+
+def test_cancelled_match_note():
+    from arb.sources.polymarket import CANCELED
+    rule = lambda t: (m := CANCELED.search(t.lower())) and m[1]
+    base = "If the game is postponed, this market will remain open until the game has been completed. If the game is canceled entirely, with no make-up game, this market will resolve "
+    assert [rule(base + x) for x in ('50-50.', '50–50.', '"No".', 'to "Yes".')] == ["50-50", "50–50", "no", "yes"] and rule("Nothing here.") is None
+    m = Event("x", "1", "hockey", "", "A", "B", 9)
+    def note(price, void):
+        legs = [Quote("Polymarket", RESULT, FULL, "H", 1 / price, 1, void=void), Quote("VBET", RESULT, FULL, "A", 1 / (.95 - price), 1)]
+        return next(n for n in build(m, False, find_arbs("hockey", legs, 0)[0], 12).notes if "скасу" in n)
+    # 41 цент за частку, повертають 50: плюс 9 центів з 95. За 62 центи: мінус 12.
+    assert "плюс приблизно 9%" in note(.41, .5) and "мінус приблизно 13%" in note(.62, .5)
+    assert "мінус приблизно 43%" in note(.41, 0) and "за своїми правилами" in note(.41, None)

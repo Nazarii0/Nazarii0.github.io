@@ -1,6 +1,7 @@
 import asyncio
 import json
 import time
+from dataclasses import replace
 
 from aiohttp.test_utils import TestClient, TestServer
 
@@ -98,3 +99,54 @@ def test_api_and_stream():
             assert json.loads((await asyncio.wait_for(s.content.readline(), 2))[6:])["arbs"] == []
             s.close()
     asyncio.run(go())
+
+
+def test_search_runs_only_for_changed_matches(monkeypatch):
+    from arb import calc
+    e, runs, find = make(), [], calc.find_arbs
+    monkeypatch.setattr(calc, "find_arbs", lambda *a, **k: runs.append(1) or find(*a, **k))
+    (a,) = e.recompute(NOW)
+    assert e.recompute(NOW + 5) == [a] and len(runs) == 1                # нових даних не було
+    for (src, part), evs in list(e.parts.items()):                       # ті самі ціни, перевірені пізніше
+        e.update(src, part, [replace(x, quotes=[replace(y, ts=NOW + 100, max_stake=7) for y in x.quotes]) for x in evs])
+    (a,) = e.recompute(NOW + 101)
+    assert len(runs) == 1 and {(x.quote.ts, x.quote.max_stake) for x in a.legs} == {(NOW + 100, 7)} and a.first_seen == NOW
+    assert e.recompute(NOW + 270) and not e.recompute(NOW + 290)         # вік рахуємо від нової перевірки
+    e = make()
+    e.recompute(NOW)
+    n = len(runs)
+    (src, part), evs = list(e.parts.items())[0]
+    e.update(src, part, [replace(x, quotes=[replace(y, odds=1.5) for y in x.quotes]) for x in evs])
+    assert not e.recompute(NOW + 1) and len(runs) == n + 1               # ціна змінилась
+
+
+def test_cache_gives_the_same_as_counting_from_scratch():
+    """Випадкове життя лінії: зміни цін, мовчання джерела, початок матчу, дублікати, фора ±0.5, поміняні місцями команди."""
+    import random
+    from arb.models import HCAP, REG, TOTAL
+    r = random.Random(3)
+    fast, slow = Engine({"min_profit": 1, "max_age_prematch": 60, "max_age_live": 9}), Engine({"min_profit": 1, "max_age_prematch": 60, "max_age_live": 9})
+    teams = [("Alpha One", "Bravo Two"), ("Charlie Red", "Delta Blue"), ("Echo North", "Foxtrot South")]
+    odds, some, none = {}, 0, 0
+    for step in range(400):
+        now = NOW + step * 3
+        for b in range(4):
+            if r.random() > (.05 if step // 40 % 4 == b else .4):
+                continue
+            evs = []
+            for i, (h, a) in enumerate(teams):
+                x = Event(f"s{b}", str(i), "football", "L", *((a, h) if b == 1 else (h, a)), NOW + 300 + i * 400)
+                for m, o, line in ((RESULT, "H", None), (RESULT, "D", None), (RESULT, "A", None), (HCAP, "home", -.5), (HCAP, "away", -.5),
+                                   (TOTAL, "over", 2.5), (TOTAL, "under", 2.5)):
+                    if (b, i, m, o) not in odds or r.random() < .05:
+                        odds[b, i, m, o] = round((2.9 if m == RESULT else 1.92) * r.uniform(.93, 1.05), 2)
+                    for _ in range(1 + (r.random() < .03)):
+                        x.quotes.append(Quote(f"B{b}", m, REG, o, round(odds[b, i, m, o] + _ * .1, 2), now - r.uniform(-7, 5), line, r.choice([None, 9]), "USDC"))
+                evs.append(x)
+            fast.update(f"s{b}", "p", evs)
+            slow.update(f"s{b}", "p", evs)
+        slow.cache = {}
+        assert fast.recompute(now) == slow.recompute(now) and fast.near == slow.near and fast.stats == slow.stats
+        some += bool(fast.arbs)
+        none += bool(fast.near)
+    assert some > 50 and none > 20

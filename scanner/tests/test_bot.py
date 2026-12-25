@@ -127,3 +127,26 @@ def test_old_subscribers_get_new_filters(tmp_path):
     (tmp_path / "t.json").write_text(json.dumps({"7": {"codes": [A], "set": {"min": 2, "bank": 5, "sports": [], "off": [], "live": False}, "since": 1}}))
     s = bot(tmp_path).web({"id": A})["set"]
     assert s["min"] == 2 and s["repeat"] == 60 and s["hours"] == 0
+
+
+def test_statistics_of_sent_arbs(tmp_path):
+    b, e = bot(tmp_path), engine()
+    (a,) = e.sorted()
+    b.command("7", f"/start {A}", NOW - 60)
+    assert "ще немає" in b.command("7", "/stats", NOW)
+    b.web({"id": A, "set": {"bank": 1000}})
+    b.note("7", a, NOW, {})
+    b.note("7", a, NOW + 20, {})                            # повтор про ту саму живу вилку
+    assert "+50 ₴" in b.command("7", "/stats", NOW + 30) and "ще діє" in b.command("7", "/stats", NOW + 30)
+    b.track({}, NOW + 100), b.track({a.id: a}, NOW + 130), b.track({}, NOW + 240), b.track({}, NOW + 299)
+    assert b.open
+    b.track({}, NOW + 301)
+    text = b.command("7", "/stats", NOW + 400)
+    assert not b.open and "вилок: 1" in text and "Зазвичай 4 хв" in text and "1 з 1" in text
+    a.legs[0].quote.max_stake, a.legs[0].quote.currency = 10, "USDC"     # ліміт менший за банк
+    b.note("7", a, NOW + 500, {"USDC": 21})
+    assert bot(tmp_path).users["7"]["log"][1]["win"] == 21
+    assert "час невідомий" in bot(tmp_path).command("7", "/stats", NOW + 600)    # сервер перезапустили
+    assert "ще немає" in b.command("7", "/stats", NOW + 40 * 86400)
+    b.command("7", "/stop", NOW)
+    assert "log" not in (tmp_path / "t.json").read_text()
