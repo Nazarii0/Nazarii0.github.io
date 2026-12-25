@@ -9,6 +9,8 @@ import asyncio
 import re
 import time
 
+from aiohttp import ClientError
+
 from ..models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from ..teams import full_name
 from .base import ApiError, Job, Source, iso, num
@@ -29,7 +31,7 @@ class Kalshi(Source):
 
     def jobs(self) -> list[Job]:
         self.catalog: dict[str, tuple[Event, dict[str, list[tuple]]]] = {}
-        self.gate = asyncio.Lock()
+        self.gate, self.ready = asyncio.Lock(), asyncio.Event()
         # Список матчів великий, тому збираємо його окремо: ціни вже знайдених матчів не чекають на решту.
         return [Job("list", 600, self.load_catalog), Job("all", self.cfg.get("every", 40), self.collect)]
 
@@ -45,6 +47,7 @@ class Kalshi(Source):
                     raise
 
     async def collect(self) -> list[Event]:
+        await self.ready.wait()
         now = time.time()
         games = [(e, plan) for e, plan in list(self.catalog.values()) if e.start > now]
         tickers, prices = [t for _, plan in games for t in plan], {}
@@ -74,17 +77,27 @@ class Kalshi(Source):
         games = {} if self.catalog else self.catalog       # уперше показуємо матчі, щойно знайшли
         # Спершу переможець матчу: з нього беремо назви команд, потім фори й тотали.
         series = sorted({t.partition("-")[0] for t in starts}, key=lambda s: s.endswith(("SPREAD", "TOTAL")))
+        failed = None
         for s in series:
             cursor = None
             for _ in range(5):
-                data = await self.ask("/events", series_ticker=s, status="open", with_nested_markets="true", limit=200, cursor=cursor)
+                try:
+                    data = await self.ask("/events", series_ticker=s, status="open", with_nested_markets="true", limit=200, cursor=cursor)
+                except (ApiError, OSError, TimeoutError, ClientError) as e:
+                    failed = e                # одна ліга не відповіла: решту все одно збираємо
+                    break
                 for raw in data["events"]:
                     if raw["event_ticker"] in starts:
                         self.add(games, raw, *starts[raw["event_ticker"]])
                 cursor = data.get("cursor")
                 if not cursor:
                     break
+            if games:
+                self.ready.set()
+        if failed and not games:
+            raise failed
         self.catalog = games
+        self.ready.set()
         return []
 
     def add(self, games: dict, raw: dict, sport: str, prefix: str, kind: str, start: float) -> None:

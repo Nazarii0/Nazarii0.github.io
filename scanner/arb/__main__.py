@@ -46,7 +46,7 @@ async def main() -> None:
     data.mkdir(parents=True, exist_ok=True)
     engine = Engine(cfg.get("engine", {}), None if args.demo else data / "history.csv")
 
-    timeout = aiohttp.ClientTimeout(total=25)
+    timeout = aiohttp.ClientTimeout(total=25, sock_connect=10)
     async with aiohttp.ClientSession(timeout=timeout, trust_env=True) as http:
         sources = []
         if args.demo:

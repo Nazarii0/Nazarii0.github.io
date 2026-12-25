@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO=https://github.com/Nazarii0/Nazarii0.github.io.git
-BRANCH=${ARB_BRANCH:-claude/project-thread-7pd90v}
+BRANCH=${ARB_BRANCH:-main}
 DIR=/opt/cryptoksix
 
 say() { printf '\n\033[1;33m%s\033[0m\n' "$*"; }

@@ -140,3 +140,26 @@ def test_note_about_cancelled_match():
     m = type("M", (), dict(id="1", sport="tennis", league="", home="A", away="B", start=1))
     (i,) = find_arbs("tennis", q, 0)
     assert any("Kalshi розрахує" in n for n in build(m, False, i, 12).notes)
+
+
+def test_one_broken_sport_does_not_hide_the_rest():
+    p = Polymarket({}, "", None)
+    p.jobs()
+
+    async def get(path, tag_id, **kw):
+        if tag_id == 28:
+            raise TimeoutError
+        return [poly("A vs. B", [market("moneyline", ["A", "B"])])] if tag_id == 864 else []
+    p.get = get
+    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set()
+
+    async def broken(path, **kw):
+        raise TimeoutError
+    p.get = broken
+    with pytest.raises(TimeoutError):
+        asyncio.run(p.load_catalog())
+
+
+def test_protection_page_is_explained_in_words():
+    from arb.sources.base import ApiError
+    assert str(ApiError(403, " <!DOCTYPE html>...")) == "HTTP 403: сайт не пускає сервер"

@@ -9,9 +9,11 @@ import asyncio
 import json
 import time
 
+from aiohttp import ClientError
+
 from ..models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from ..teams import INDEX, full_name
-from .base import Job, Source, iso
+from .base import ApiError, Job, Source, iso
 
 CLOB = "https://clob.polymarket.com"
 # номер розділу Polymarket -> наш вид спорту
@@ -43,13 +45,13 @@ class Polymarket(Source):
 
     def jobs(self) -> list[Job]:
         self.catalog: list[tuple[Event, list[tuple]]] = []
-        self.loaded = 0.0
-        return [Job("all", self.cfg.get("every", 30), self.collect)]
+        self.ready = asyncio.Event()
+        # Список матчів важкий (мегабайти), тому вантажимо його окремо й не змушуємо ціни чекати.
+        return [Job("list", 300, self.load_catalog), Job("all", self.cfg.get("every", 30), self.collect)]
 
     async def collect(self) -> list[Event]:
+        await self.ready.wait()
         now = time.time()
-        if now - self.loaded > 300:
-            self.catalog, self.loaded = await self.load_catalog(now), now
         plan = [(e, p) for e, p in self.catalog if e.start > now]
         tokens = list(dict.fromkeys(t for _, p in plan for *_, t in p))
         books, slots = {}, asyncio.Semaphore(3)
@@ -63,21 +65,34 @@ class Polymarket(Source):
         await asyncio.gather(*(load(tokens[i:i + 200]) for i in range(0, len(tokens), 200)))
         return [self.price(e, p, books) for e, p in plan]
 
-    async def load_catalog(self, now: float) -> list[tuple[Event, list[tuple]]]:
+    async def load_catalog(self) -> list[Event]:
+        now = time.time()
         fmt = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
         games: dict[str, tuple[Event, list[tuple]]] = {}
+        failed = None
         for tag, sport in TAGS.items():
-            for page in range(5):
-                data = await self.get("/events", tag_id=tag, closed="false", limit=100, offset=page * 100,
-                                      start_time_min=fmt(now), start_time_max=fmt(now + self.cfg.get("hours", 48) * 3600))
+            for page in range(10):
+                try:
+                    data = await self.get("/events", tag_id=tag, closed="false", limit=50, offset=page * 50,
+                                          start_time_min=fmt(now), start_time_max=fmt(now + self.cfg.get("hours", 48) * 3600))
+                except (ApiError, OSError, TimeoutError, ClientError) as e:
+                    failed = e                # один вид спорту не відповів: решту все одно збираємо
+                    break
                 for raw in data:
                     if found := self.parse(raw, sport):
                         e, plan = found
                         # Фори й тотали футболу лежать в окремій події «More Markets» того самого матчу.
                         games.setdefault(e.id, (e, []))[1].extend(plan)
-                if len(data) < 100:
+                if len(data) < 50:
                     break
-        return list(games.values())
+            if not self.ready.is_set() and games:
+                self.catalog = list(games.values())       # уперше показуємо матчі, щойно знайшли
+                self.ready.set()
+        if failed and not games:
+            raise failed
+        self.catalog = list(games.values())
+        self.ready.set()
+        return []
 
     def parse(self, raw: dict, sport: str) -> tuple[Event, list[tuple]] | None:
         """Матч і план: (ринок, період, сторона, лінія, комісія, номер частки)."""

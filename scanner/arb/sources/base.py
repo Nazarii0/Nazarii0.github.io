@@ -24,7 +24,9 @@ class Job:
 
 class ApiError(Exception):
     def __init__(self, status: int, text: str, retry_after: float = 0) -> None:
-        super().__init__(f"HTTP {status}: {' '.join(text.split())[:120]}")
+        # Сторінка замість даних означає, що захист сайту не пускає наш сервер.
+        text = "сайт не пускає сервер" if text.lstrip().startswith("<") else " ".join(text.split())[:120]
+        super().__init__(f"HTTP {status}: {text}")
         self.status, self.retry_after = status, retry_after
 
 
