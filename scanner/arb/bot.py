@@ -24,7 +24,8 @@ from .models import SPORTS, Arb, Quote
 log = logging.getLogger("arb.bot")
 KYIV = ZoneInfo("Europe/Kyiv")
 CODE = re.compile(r"[A-Za-z0-9_-]{20,64}")
-DEFAULT = {"min": 1.0, "bank": 1000.0, "sports": [], "off": [], "live": False}
+DEFAULT = {"min": 1.0, "bank": 1000.0, "sports": [], "off": [], "live": False, "hours": 0, "fit": False, "repeat": 60}
+HOURS, REPEAT = (0, 1, 6, 24), (15, 60, 360, 1440)    # до матчу, годин (0 = будь-коли); пауза між повторами, хвилин
 HELP = "Щоб отримувати вилки, відкрий сайт, розділ «Вилки», і натисни «Підключити Telegram»."
 
 
@@ -36,7 +37,16 @@ def clean(raw: dict) -> dict:
         return round(float(v), 2) if ok else DEFAULT[key]
     texts = lambda key: [x[:40] for x in raw.get(key) or [] if isinstance(x, str)][:60] if isinstance(raw.get(key), list) else []
     return {"min": number("min", 0, 100), "bank": number("bank", 1, 1e8), "live": raw.get("live") is True,
+            "fit": raw.get("fit") is True, "hours": raw["hours"] if raw.get("hours") in HOURS else 0,
+            "repeat": raw["repeat"] if raw.get("repeat") in REPEAT else 60,
             "sports": [s for s in texts("sports") if s in SPORTS], "off": texts("off")}
+
+
+def capacity(a: Arb, rates: dict[str, float]) -> float:
+    """Найбільший банк у гривнях, який уміщається у відомі ліміти. 0 = ліміти невідомі."""
+    inv = sum(1 / x.quote.net for x in a.legs)
+    return min((q.max_stake * rates[q.currency] * q.net * inv for q in (x.quote for x in a.legs)
+                if q.max_stake and q.currency in rates), default=0)
 
 
 def limit(q: Quote) -> str:
@@ -56,11 +66,13 @@ def message(a: Arb, bank: float, site: str) -> dict:
 
 class Bot:
     def __init__(self, cfg: dict, token: str, http: aiohttp.ClientSession, path: Path) -> None:
-        self.lived, self.repeat = cfg.get("lived", 10), cfg.get("repeat", 3600)
+        self.lived = cfg.get("lived", 10)
         self.limit, self.site = cfg.get("max_users", 5000), cfg.get("site", "")
         self.api, self.http, self.path, self.name = f"https://api.telegram.org/bot{token}/", http, path, ""
         # чат -> {"codes": [...], "set": {...}, "since": коли підключився}
         self.users: dict[str, dict] = json.loads(path.read_text("utf-8")) if path.exists() else {}
+        for u in self.users.values():            # фільтри, яких не було, коли людина підключилась
+            u["set"] = {**DEFAULT, **u["set"]}
         self.codes = {c: chat for chat, u in self.users.items() for c in u["codes"]}
         self.sent: dict[tuple, float] = {}
         self.queue: asyncio.Queue = asyncio.Queue(2000)
@@ -120,9 +132,9 @@ class Bot:
         sports = ", ".join(SPORTS[x] for x in s["sports"]) or "усі види спорту"
         return f"Сповіщення увімкнено: вилки від {s['min']:g}%, {sports}{', разом з лайвом' if s['live'] else ''}.\n\nФільтри міняй на сайті, у розділі «Вилки». Вимкнути: /stop"
 
-    def pick(self, arbs: list[Arb], now: float) -> list[tuple[str, Arb]]:
-        """Кому що надіслати. Про один матч і ринок не частіше ніж раз на годину, миттєві спалахи пропускаємо."""
-        self.sent = {k: t for k, t in self.sent.items() if now - t < self.repeat}
+    def pick(self, arbs: list[Arb], now: float, rates: dict[str, float] | None = None) -> list[tuple[str, Arb]]:
+        """Кому що надіслати. Про один матч і ринок не частіше, ніж обрала людина, миттєві спалахи пропускаємо."""
+        self.sent = {k: t for k, t in self.sent.items() if now - t < max(REPEAT) * 60}
         good = [a for a in arbs if not a.suspicious and now - a.first_seen >= self.lived]
         out = []
         for chat, u in self.users.items():
@@ -132,7 +144,9 @@ class Bot:
             for a in good:
                 key = chat, a.match_id, a.market
                 if a.profit < s["min"] or a.live and not s["live"] or s["sports"] and a.sport not in s["sports"] \
-                        or key in self.sent or any(x.quote.book in s["off"] for x in a.legs):
+                        or now - self.sent.get(key, 0) < s["repeat"] * 60 or any(x.quote.book in s["off"] for x in a.legs) \
+                        or s["hours"] and not a.live and a.start - now > s["hours"] * 3600 \
+                        or s["fit"] and 0 < capacity(a, rates or {}) < s["bank"]:
                     continue
                 self.sent[key] = now
                 out.append((chat, a))
@@ -175,7 +189,7 @@ class Bot:
         while True:
             async with engine.changed:
                 await engine.changed.wait()
-            for item in self.pick(engine.sorted(), time.time()):
+            for item in self.pick(engine.sorted(), time.time(), engine.rates):
                 if not self.queue.full():
                     self.queue.put_nowait(item)
 

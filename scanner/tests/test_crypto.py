@@ -163,3 +163,28 @@ def test_one_broken_sport_does_not_hide_the_rest():
 def test_protection_page_is_explained_in_words():
     from arb.sources.base import ApiError
     assert str(ApiError(403, " <!DOCTYPE html>...")) == "HTTP 403: сайт не пускає сервер"
+
+
+def shuffle(**kw):
+    sel = lambda pid, n, **k: {"providerId": f"sr:match:1/{pid}", "oddsNumerator": str(n), "oddsDenominator": "100", "status": "TRADING", "boost": None, **k}
+    odds = lambda *s, status="OPEN": {"odds": [{"status": status, "inPlay": False, "selections": list(s)}]}
+    return {"id": "u", "slug": "1-a-vs-b", "startTime": "2030-12-25T15:00:00.000Z", "status": "PREMATCH", "isOutrightLike": False,
+            "competitors": [{"displayName": "Leeds", "isHome": False}, {"displayName": "Aston Villa", "isHome": True}],
+            "competition": {"slug": "17-premier-league", "name": "Premier League", "category": {"slug": "1-england"}},
+            "defaultMarketsInfo": {"threewayDefaultMarkets": [
+                odds(sel("1/1", 175), sel("1/2", 260), sel("1/3", 135, status="SUSPENDED")), odds(sel("16/1714?hcp=-0.5", 91), sel("16/1715?hcp=-0.5", 77)),
+                odds(sel("18/12?total=2.5", 90)), odds(sel("18/13?total=2.5", 74), status="CLOSED"), odds(sel("1601/1?xup=2", 195)), odds(sel("2/4", 138))]}, **kw}
+
+
+def test_shuffle():
+    from arb.sources.shuffle import Shuffle
+    s = Shuffle({}, "", None)
+    e = s.parse(shuffle(), "SOCCER", 5.0)
+    assert (e.home, e.away) == ("Aston Villa", "Leeds") and e.quotes[0].url == "https://shuffle.com/sports/soccer/1-england/17-premier-league/1-a-vs-b"
+    assert rows(e) == {(RESULT, REG, "H", None, 2.75), (RESULT, REG, "D", None, 3.6), (HCAP, REG, "home", -.5, 1.91), (HCAP, REG, "away", -.5, 1.77),
+                       (TOTAL, REG, "over", 2.5, 1.9)}
+    assert s.parse(shuffle(status="LIVE"), "SOCCER", 5) is None
+    assert s.parse(shuffle(competition={"slug": "x", "category": {"slug": "2157-simulated-reality"}}), "SOCCER", 5) is None
+    assert s.meaning("od:match:3/1/2?variant=way:two&way=two", "esports") == (RESULT, FULL, "A", None)
+    assert s.meaning("od:match:3/2/2?handicap=1.5", "esports") is s.meaning("sr:match:3/202/4?setnr=1", "tennis") is None
+    assert s.meaning("sr:match:3/412/12?total=4.5", "hockey") == (TOTAL, FULL, "over", 4.5)

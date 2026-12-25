@@ -17,7 +17,6 @@ max_age_live = 12         # те саме для лайву
 [bot]
 site = "https://nazarii0.github.io/#arb"
 lived = 10                # вилка має прожити хоча б стільки секунд
-repeat = 3600             # про той самий матч не частіше, секунд
 
 # ---- Українські контори з ліцензією. Ключі не потрібні. ----
 [sources.vbet]
@@ -54,6 +53,10 @@ every = 30
 [sources.roobet]
 enabled = true
 every = 30
+
+[sources.shuffle]
+enabled = true
+every = 60
 
 [sources.polymarket]
 enabled = true

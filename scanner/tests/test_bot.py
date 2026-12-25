@@ -85,7 +85,7 @@ def test_limits_and_rates():
 
 def test_clean_rejects_garbage():
     assert clean({"min": float("nan"), "bank": "9", "sports": 5, "off": [1, "A" * 99], "live": 1}) == {
-        "min": 1, "bank": 1000, "sports": [], "off": ["A" * 40], "live": False}
+        "min": 1, "bank": 1000, "sports": [], "off": ["A" * 40], "live": False, "hours": 0, "fit": False, "repeat": 60}
 
 
 def test_http(tmp_path):
@@ -108,3 +108,22 @@ def test_since_shows_how_long_odds_stay():
         e.update("X", "all", [Event("X", "1", "tennis", "", "A", "B", 1, quotes=[q])])
         return q.since
     assert [put(2, 10), put(2, 40), put(2.1, 70), put(2.1, 90)] == [10, 10, 70, 70]
+
+
+def test_time_limit_and_pause_filters(tmp_path):
+    b, e = bot(tmp_path), engine()
+    (a,) = e.sorted()
+    a.legs[0].quote.max_stake, a.legs[0].quote.currency = 10, "USDC"
+    for i, s in enumerate(({"hours": 1}, {"hours": 6}, {"fit": True}, {"fit": True, "bank": 500}, {"repeat": 15}, {"hours": 5, "repeat": 7})):
+        code = str(i) * 24
+        b.command(str(i), f"/start {code}", NOW - 60)
+        b.web({"id": code, "set": s})
+    who = lambda t: [c for c, _ in b.pick([a], t, {"USDC": 40})]
+    assert who(NOW + 11) == ["1", "3", "4", "5"]          # до матчу 2,5 год; у ліміт влазить близько 800 ₴
+    assert who(NOW + 1000) == ["4"] and who(NOW + 3700) == ["1", "3", "4", "5"]
+
+
+def test_old_subscribers_get_new_filters(tmp_path):
+    (tmp_path / "t.json").write_text(json.dumps({"7": {"codes": [A], "set": {"min": 2, "bank": 5, "sports": [], "off": [], "live": False}, "since": 1}}))
+    s = bot(tmp_path).web({"id": A})["set"]
+    assert s["min"] == 2 and s["repeat"] == 60 and s["hours"] == 0

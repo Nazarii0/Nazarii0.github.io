@@ -51,6 +51,8 @@
 .ar-act button:disabled{opacity:.45;cursor:default}
 .ar-act .ar-go{padding:10px 18px}
 .ar-act small{color:var(--mute);font-size:13px}
+.ar-how{margin:12px 0 0;padding-left:22px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.ar-how li{margin-bottom:6px}
 .ar-link{margin-top:14px;padding:0;border:0;background:none;color:var(--ink);font:700 14px Manrope,system-ui;text-decoration:underline;cursor:pointer}
 .ar-link[hidden],.ar-more[hidden]{display:none}
 .ar-betrow{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}

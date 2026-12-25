@@ -1,15 +1,21 @@
-"""Чи віддають ці сайти лінію звичайному серверу. Лише читання, без входу й без обходу захисту."""
-import json, urllib.request, urllib.error
-Q = "query GetSportsFixtures($first: Int, $sports: Sports, $searchType: SportsSearchType!, $language: Language) { sportsFixtures: sportsFixturesV2(first: $first, sports: $sports, searchType: $searchType, language: $language) }"
-def go(name, url, body=None):
-    r = urllib.request.Request(url, json.dumps(body).encode() if body else None, {"content-type": "application/json", "user-agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(r, timeout=20) as x: t = x.read(); print("##", name, x.status, len(t), t[:150])
-    except urllib.error.HTTPError as e: print("##", name, e.code, e.read()[:200])
-    except Exception as e: print("##", name, repr(e)[:200])
-go("shuffle", "https://shuffle.com/main-api/graphql/sports/graphql-sports", {"operationName": "GetSportsFixtures", "variables": {"first": 5, "sports": "SOCCER", "searchType": "UPCOMING_ONLY", "language": "en"}, "query": Q})
-go("stake", "https://stake.com/sports/home")
-go("gamdom", "https://sb.gamdom.onebittech.com/")
-go("1win", "https://1win.com/")
-go("gamdom-api", "https://api.gamdom.onebittech.com/api/partidos?IdInstanciaTorneo=30&IdProveedor=20&Modo=W")
-# 
+import asyncio, sys, collections, time
+sys.path.insert(0, "scanner")
+import aiohttp
+from arb.sources.shuffle import Shuffle, SPORTS
+async def main():
+    async with aiohttp.ClientSession() as h:
+        s = Shuffle({}, "", h); names = {}
+        for c in SPORTS:
+            t = time.time()
+            try: ev = await s.collect(c)
+            except Exception as e: print("##", c, repr(e)); continue
+            print("##", c, len(ev), "quotes", sum(len(e.quotes) for e in ev), round(time.time() - t, 1), "s")
+            for e in ev:
+                g = collections.defaultdict(dict)
+                for q in e.quotes: g[(q.market, q.scope, q.line)][q.side] = q.odds
+                for k, v in g.items():
+                    if len(v) >= 2 and "HD" not in v:
+                        m = sum(1 / x for x in v.values()); names.setdefault((c, k[0], k[1], len(v)), []).append(m)
+            for e in ev[:2]: print("##  ", e.home, "-", e.away, e.league, e.quotes[0].url, [(q.market, q.side, q.line, q.odds) for q in e.quotes][:8])
+        for k, v in names.items(): print("## margin", k, len(v), round(min(v), 3), round(sorted(v)[len(v)//2], 3), round(max(v), 3))
+asyncio.run(main())
