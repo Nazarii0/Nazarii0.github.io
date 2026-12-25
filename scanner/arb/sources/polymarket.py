@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 import time
 
@@ -16,13 +17,15 @@ from ..models import FULL, HCAP, REG, RESULT, TOTAL, Event, Quote
 from ..teams import INDEX, full_name
 from .base import ApiError, Job, Source, iso
 
+log = logging.getLogger("arb.source")
 CLOB = "https://clob.polymarket.com"
 # номер розділу Polymarket -> наш вид спорту
 TAGS = {100350: "football", 28: "basketball", 864: "tennis", 100088: "hockey", 899: "hockey", 64: "esports",
         450: "amfootball", 100351: "amfootball"}
 ESPORTS = {"counter-strike-2", "dota-2", "league-of-legends", "valorant"}
-# «If the game is canceled entirely, with no make-up game, this market will resolve 50-50.» У футболі на перемогу інакше: "No".
-CANCELED = re.compile(r"cancell?ed[^.]*?resolve (?:to )?[\"“”]?(yes|no|50.50)\b")
+# «If the game is canceled ..., this market will resolve 50-50.» Буває ще "No" і "to the last fair market price".
+CANCELED = re.compile(r"cancell?ed[^.]*?resolve (?:to )?[\"“”]?(yes|no|50.50|the last fair market price)\b")
+FAIR = "ринкова ціна"
 FLIP = {"H": "DA", "D": "HA", "A": "HD"}
 
 
@@ -48,6 +51,8 @@ class Polymarket(Source):
 
     def jobs(self) -> list[Job]:
         self.catalog: list[tuple[Event, list[tuple]]] = []
+        self.games: dict[int, dict[str, tuple[Event, list[tuple]]]] = {}     # розділ -> матчі
+        self.pause = 3
         self.ready = asyncio.Event()
         # Список матчів важкий (мегабайти), тому вантажимо його окремо й не змушуємо ціни чекати.
         return [Job("list", 300, self.load_catalog), Job("all", self.cfg.get("every", 30), self.collect)]
@@ -69,33 +74,55 @@ class Polymarket(Source):
         return [self.price(e, p, books) for e, p in plan]
 
     async def load_catalog(self) -> list[Event]:
+        problems, last = [], None
+        for tag, sport in TAGS.items():
+            games, error = await self.load_tag(tag, sport)
+            if error:
+                last = error
+                problems.append(f"{sport}: {str(error) or type(error).__name__}")
+                # Дочитали не все: чого бракує, лишаємо з минулого разу. Матчі, що почались, відсіє collect.
+                games = {**games, **{i: g for i, g in self.games.get(tag, {}).items() if g[0].start > time.time()}}
+            self.games[tag] = games
+            self.catalog = list({i: g for t in reversed(TAGS) for i, g in self.games.get(t, {}).items()}.values())
+            if self.catalog:
+                self.ready.set()         # уперше показуємо матчі, щойно знайшли
+        self.note = "; ".join(problems)[:300]
+        if len(problems) == len(TAGS):
+            raise last
+        self.ready.set()
+        return []
+
+    async def load_tag(self, tag: int, sport: str) -> tuple[dict[str, tuple[Event, list[tuple]]], Exception | None]:
+        """Матчі одного розділу і помилка, якщо дочитати до кінця не вдалося."""
         now = time.time()
         fmt = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
         games: dict[str, tuple[Event, list[tuple]]] = {}
-        failed = None
-        for tag, sport in TAGS.items():
-            for page in range(10):
+        size, error = 10, None          # 50 матчів футболу важать понад 10 МБ, такі відповіді не встигають дійти
+        for page in range(100):
+            for attempt in range(3):
                 try:
-                    data = await self.get("/events", tag_id=tag, closed="false", limit=50, offset=page * 50,
+                    data = await self.get("/events", tag_id=tag, closed="false", limit=size, offset=page * size,
                                           start_time_min=fmt(now), start_time_max=fmt(now + self.cfg.get("hours", 48) * 3600))
+                    break
                 except (ApiError, OSError, TimeoutError, ClientError) as e:
-                    failed = e                # один вид спорту не відповів: решту все одно збираємо
-                    break
-                for raw in data:
-                    if found := self.parse(raw, sport):
-                        e, plan = found
-                        # Фори й тотали футболу лежать в окремій події «More Markets» того самого матчу.
-                        games.setdefault(e.id, (e, []))[1].extend(plan)
-                if len(data) < 50:
-                    break
-            if not self.ready.is_set() and games:
-                self.catalog = list(games.values())       # уперше показуємо матчі, щойно знайшли
-                self.ready.set()
-        if failed and not games:
-            raise failed
-        self.catalog = list(games.values())
-        self.ready.set()
-        return []
+                    error = e
+                    if attempt < 2:
+                        await asyncio.sleep(self.pause * (attempt + 1))
+            else:
+                return games, error
+            for raw in data:
+                try:
+                    found = self.parse(raw, sport)
+                except (KeyError, ValueError, TypeError, AttributeError) as e:
+                    log.warning("polymarket: незрозумілий матч %s: %r", raw.get("slug"), e)
+                    continue
+                if found:
+                    e, plan = found
+                    # Фори й тотали футболу лежать в окремій події «More Markets» того самого матчу.
+                    games.setdefault(e.id, (e, []))[1].extend(plan)
+            if len(data) < size:
+                break
+        return games, None
 
     def parse(self, raw: dict, sport: str) -> tuple[Event, list[tuple]] | None:
         """Матч і план: (ринок, період, сторона, лінія, комісія, виплата при скасуванні, номер частки)."""
@@ -151,7 +178,7 @@ class Polymarket(Source):
             else:
                 continue
             rule = CANCELED.search(text)
-            void = {"yes": (1, 0), "no": (0, 1)}.get(rule[1], (.5, .5)) if rule else (None, None)
+            void = {"yes": (1, 0), "no": (0, 1), "the last fair market price": (FAIR, FAIR)}.get(rule[1], (.5, .5)) if rule else (None, None)
             plan += [(mk, scope, k, ln, fee, v, t) for (mk, k, ln), v, t in zip(keys, void, ids)]
         slug = raw["slug"].removesuffix("-more-markets")
         e = Event(self.name, slug, sport, (raw.get("seriesSlug") or "").replace("-", " ").title(), home, away, iso(raw["startTime"]))
@@ -164,5 +191,5 @@ class Polymarket(Source):
             top = best_level([(float(a["price"]), float(a["size"])) for a in asks], self.cfg.get("min_size", 20))
             if top and 0.005 < top[0] < 0.99:
                 out.quotes.append(Quote(self.book, market, scope, k, round(1 / top[0], 4), ts, line, round(top[1], 2), "USDC",
-                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}", void=void))
+                                        round(share_fee(top[0], fee), 5), f"https://polymarket.com/event/{e.id}", void=top[0] if void == FAIR else void))
         return out

@@ -35,6 +35,7 @@ class Source:
     book = ""       # назва контори на сайті
     base = ""
     env = ""        # змінна середовища з ключем
+    note = ""       # що зараз працює не повністю: видно в /api/health
     auto = False    # вмикати, навіть якщо в config.toml про джерело нічого немає (додане вже після встановлення)
 
     def __init__(self, cfg: dict, key: str, http: aiohttp.ClientSession) -> None:
@@ -79,6 +80,7 @@ class Source:
             try:
                 events = await job.fetch()
                 engine.update(self.name, job.part, events)
+                engine.status[self.name]["note"] = self.note
                 fails, wait = 0, job.every
             except asyncio.CancelledError:
                 raise

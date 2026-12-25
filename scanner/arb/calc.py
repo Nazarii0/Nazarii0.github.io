@@ -194,8 +194,8 @@ def build(match, live: bool, item, suspicious_from: float) -> Arb:
             notes.append(f"Якщо матч скасують, {' і '.join(markets)} розрахує його за своїми правилами, а контора просто поверне ставку")
         else:
             total = (sum(b / q.net for b, q in zip(back, legs)) / inv - 1) * 100
-            notes.append(f"Якщо матч зовсім скасують: {'плюс' if total >= 0 else 'мінус'} приблизно {abs(total):.0f}% банку, бо {' і '.join(markets)} "
-                         "не повертає ставку, а закриває її за своїми правилами")
+            much = f"{'плюс' if total >= 0 else 'мінус'} приблизно {abs(total):.0f}% банку" if abs(total) >= 2 else "вийдеш приблизно в нуль"
+            notes.append(f"Якщо матч зовсім скасують: {much}. Контора поверне ставку, а {' і '.join(markets)} закриє її за своїми правилами")
     if any(q.commission for q in legs):
         notes.append("Комісію біржі вже враховано")
     limits = [q.max_stake * q.net * inv for q in legs if q.max_stake]

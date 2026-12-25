@@ -69,7 +69,7 @@ def market(kind, outcomes, line=None, title="", desc="90 minutes", n=1, **kw):
 
 
 def poly(title, markets, *tags):
-    return {"title": title, "slug": "x-more-markets", "startTime": "2026-12-26T15:00:00Z", "tags": [{"slug": t} for t in ("games", *tags)], "markets": markets}
+    return {"title": title, "slug": "x-more-markets", "startTime": "2036-12-26T15:00:00Z", "tags": [{"slug": t} for t in ("games", *tags)], "markets": markets}
 
 
 def sides(found):
@@ -104,6 +104,8 @@ def test_polymarket_price_includes_fee_and_depth():
     out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, .5, "t")], {"t": ([{"price": "0.99", "size": "9"}, {"price": "0.5", "size": "100"}], 7)})
     (q,) = out.quotes
     assert q.odds == 2 and q.max_stake == 50 and q.net == pytest.approx(1 / (.5 + .05 * .25), abs=1e-3) and q.void == .5
+    out = Polymarket({}, "", None).price(e, [(RESULT, FULL, "H", None, .05, "ринкова ціна", "t")], {"t": ([{"price": "0.4", "size": "100"}], 7)})
+    assert out.quotes[0].void == .4
     assert all(share_fee(p / 100, .07) < .1 for p in range(1, 100))
 
 
@@ -145,19 +147,40 @@ def test_note_about_cancelled_match():
 def test_one_broken_sport_does_not_hide_the_rest():
     p = Polymarket({}, "", None)
     p.jobs()
+    p.pause = 0
 
     async def get(path, tag_id, **kw):
         if tag_id == 28:
             raise TimeoutError
         return [poly("A vs. B", [market("moneyline", ["A", "B"])])] if tag_id == 864 else []
     p.get = get
-    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set()
+    assert asyncio.run(p.load_catalog()) == [] and len(p.catalog) == 1 and p.ready.is_set() and p.note == "basketball: TimeoutError"
 
     async def broken(path, **kw):
         raise TimeoutError
     p.get = broken
     with pytest.raises(TimeoutError):
         asyncio.run(p.load_catalog())
+    assert len(p.catalog) == 1                       # матчі, знайдені минулого разу, лишились
+
+
+def test_polymarket_pages_and_retries():
+    p = Polymarket({}, "", None)
+    p.jobs()
+    p.pause, calls = 0, []
+
+    async def get(path, tag_id, offset, limit, **kw):
+        if tag_id != 864:
+            return []
+        calls.append(offset)
+        if len(calls) % 2:                           # кожен другий запит зривається
+            raise TimeoutError
+        rows = [poly("A vs. B", [market("moneyline", ["A", "B"])]) | {"slug": f"g{i}"} for i in range(60)]
+        rows[7]["startTime"] = "казна-що"            # один зламаний матч не заважає решті
+        return rows[offset:offset + limit]
+    p.get = get
+    asyncio.run(p.load_catalog())
+    assert len(p.catalog) == 59 and not p.note
 
 
 def test_protection_page_is_explained_in_words():
@@ -195,10 +218,12 @@ def test_cancelled_match_note():
     rule = lambda t: (m := CANCELED.search(t.lower())) and m[1]
     base = "If the game is postponed, this market will remain open until the game has been completed. If the game is canceled entirely, with no make-up game, this market will resolve "
     assert [rule(base + x) for x in ('50-50.', '50–50.', '"No".', 'to "Yes".')] == ["50-50", "50–50", "no", "yes"] and rule("Nothing here.") is None
+    assert rule("If the match is canceled, delayed, or is abandoned and not resumed within 48 hours, this market will resolve to the last fair market price.") == "the last fair market price"
     m = Event("x", "1", "hockey", "", "A", "B", 9)
     def note(price, void):
         legs = [Quote("Polymarket", RESULT, FULL, "H", 1 / price, 1, void=void), Quote("VBET", RESULT, FULL, "A", 1 / (.95 - price), 1)]
         return next(n for n in build(m, False, find_arbs("hockey", legs, 0)[0], 12).notes if "скасу" in n)
     # 41 цент за частку, повертають 50: плюс 9 центів з 95. За 62 центи: мінус 12.
     assert "плюс приблизно 9%" in note(.41, .5) and "мінус приблизно 13%" in note(.62, .5)
+    assert "приблизно в нуль" in note(.41, .41)
     assert "мінус приблизно 43%" in note(.41, 0) and "за своїми правилами" in note(.41, None)
