@@ -35,7 +35,7 @@ class Api:
         if self._cache[0] != e.version:
             self._cache = (e.version, json.dumps({
                 "now": round(time.time(), 1), "demo": self.demo, "sports": SPORTS, "stats": e.stats,
-                "live": e.live, "bot": self.bot.name if self.bot else "", "near": [pack(a) for a in e.near],
+                "live": e.live, "rates": e.rates, "bot": self.bot.name if self.bot else "", "near": [pack(a) for a in e.near],
                 "sources": [{"name": e.titles.get(n, n), "ok": s["ok"], "updated": int(s["updated"]), "events": s["events"]}
                             for n, s in sorted(e.status.items())],
                 "arbs": [pack(a) for a in e.sorted()[:self.limit]],
