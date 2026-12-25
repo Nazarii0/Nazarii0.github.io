@@ -11,6 +11,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import web
 
+from . import rates
 from .bot import Bot
 from .engine import Engine
 from .server import Api
@@ -64,7 +65,7 @@ async def main() -> None:
                     continue
                 sources.append(cls(c, key, http))
         engine.live = args.demo or any(s.cfg.get("live") for s in sources)
-        tasks = [engine.run(), *(s.run(engine) for s in sources)]
+        tasks = [engine.run(), rates.run(http, engine.rates), *(s.run(engine) for s in sources)]
         token, bot = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), None
         if token and not args.demo:
             bot = Bot(cfg.get("bot", {}), token, http, data / "telegram.json")

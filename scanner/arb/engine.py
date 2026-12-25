@@ -31,6 +31,7 @@ class Engine:
         self.stats = {"events": 0, "matched": 0, "books": []}
         self.near: list[Arb] = []            # найближче до вилки, коли самих вилок немає
         self.titles: dict[str, str] = {}     # назва джерела -> назва контори для сайту
+        self.rates: dict[str, float] = {}    # курс валют до гривні
         self.live = False                    # чи збираємо лайв узагалі
         self.version = 0
         self.dirty = asyncio.Event()

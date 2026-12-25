@@ -32,6 +32,7 @@
 .ar-legs{display:flex;flex-direction:column;gap:6px}
 .ar-leg{display:grid;grid-template-columns:150px minmax(0,1fr) 92px 110px 110px 92px;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--soft);font-variant-numeric:tabular-nums}
 .ar-pick{font-weight:700}
+.ar-pick small{margin-top:3px}
 .ar-odds{font-weight:800;font-size:18px}
 .ar-bet b{font-size:17px}
 .ar-go{text-align:center;padding:9px 10px;border-radius:99px;background:var(--cta);color:var(--ctaInk);font-weight:800;font-size:14px;text-decoration:none}

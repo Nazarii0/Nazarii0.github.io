@@ -29,7 +29,8 @@ class Demo(Source):
         for i, (sport, league, home, away, hours, live) in enumerate(GAMES):
             rnd = random.Random(f"{int(now // (6 if live else 25))}{book}{i}")
             e = Event(f"demo{n}", str(i), sport, league, home, away, self.t0 + hours * 3600, live)
-            q = lambda m, s, k, o, line=None: e.quotes.append(Quote(book, m, s, k, round(o * rnd.uniform(.95, 1.045), 2), now, line))
+            q = lambda m, s, k, o, line=None: e.quotes.append(Quote(book, m, s, k, round(o * rnd.uniform(.95, 1.045), 2), now, line,
+                                                               40 if n == 1 else None, "USDC" if n == 1 else ""))
             if sport == "football":
                 for k, o in (("H", 2.6), ("D", 3.5), ("A", 2.7)):
                     q(RESULT, REG, k, o)

@@ -19,7 +19,7 @@ import aiohttp
 
 from .calc import stakes
 from .engine import Engine
-from .models import SPORTS, Arb
+from .models import SPORTS, Arb, Quote
 
 log = logging.getLogger("arb.bot")
 KYIV = ZoneInfo("Europe/Kyiv")
@@ -39,11 +39,15 @@ def clean(raw: dict) -> dict:
             "sports": [s for s in texts("sports") if s in SPORTS], "off": texts("off")}
 
 
+def limit(q: Quote) -> str:
+    return f"\nмакс. ставка {q.max_stake:.0f} {q.currency}" if q.max_stake else "\nмакс. ставку дивись у купоні"
+
+
 def message(a: Arb, bank: float, site: str) -> dict:
     bets, win = stakes([x.quote.net for x in a.legs], bank)
     when = "LIVE" if a.live else datetime.fromtimestamp(a.start, KYIV).strftime("%d.%m о %H:%M")
     head = f"<b>Вилка {a.profit:.2f}%</b> (+{win:.0f} ₴ з {bank:.0f} ₴)\n{escape(a.home)} – {escape(a.away)}\n{SPORTS.get(a.sport, a.sport)}, {when}"
-    rows = [f"<b>{escape(x.quote.book)}</b>: {escape(x.label)}\nкоеф. {x.quote.odds:.2f}, постав <b>{b:.0f} ₴</b>" for x, b in zip(a.legs, bets)]
+    rows = [f"<b>{escape(x.quote.book)}</b>: {escape(x.label)}\nкоеф. {x.quote.odds:.2f}, постав <b>{b:.0f} ₴</b>" + limit(x.quote) for x, b in zip(a.legs, bets)]
     links = list({x.quote.book: x.quote.url for x in a.legs if x.quote.url.startswith("https://")}.items())
     keys = [[{"text": f"Відкрити {b}", "url": u}] for b, u in links] + ([[{"text": "Усі вилки на сайті", "url": site}]] if site else [])
     return {"text": "\n\n".join([head, *rows, *(escape(n) for n in a.notes), "Перед ставкою звір коефіцієнти в обох конторах."]),

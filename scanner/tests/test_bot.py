@@ -75,6 +75,14 @@ def test_message_and_blocked_user(tmp_path):
     assert not b.users
 
 
+def test_limits_and_rates():
+    from arb.bot import limit
+    from arb.rates import parse
+    assert parse([{"cc": "USD", "rate": 42.5}, {"cc": "XAU", "rate": 9}]) == {"USD": 42.5, "USDC": 42.5} and parse([]) == {}
+    q = Quote("Polymarket", RESULT, FULL, "H", 2, NOW, max_stake=40.4, currency="USDC")
+    assert "40 USDC" in limit(q) and "купоні" in limit(Quote("VBET", RESULT, FULL, "H", 2, NOW))
+
+
 def test_clean_rejects_garbage():
     assert clean({"min": float("nan"), "bank": "9", "sports": 5, "off": [1, "A" * 99], "live": 1}) == {
         "min": 1, "bank": 1000, "sports": [], "off": ["A" * 40], "live": False}

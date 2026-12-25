@@ -49,16 +49,27 @@
     return [...m.values()];
   }
 
+  /* Ліміт знаємо лише від бірж: це сума, яка стоїть за цим коефіцієнтом. Решта контор показує його в купоні після входу. */
+  const uah = l => l.limit * (data.rates?.[l.cur] || 0);
+  const limitTxt = l => !l.limit ? "невідома, дивись у купоні" :
+    `${money(Math.floor(l.limit))} ${esc(l.cur)}${uah(l) ? ` ≈ ${money(Math.floor(uah(l)))} ₴` : ""}`;
+  /* Найбільший банк, за якого кожна ставка вміщається у відомий ліміт. */
+  function maxBank(a) {
+    const inv = a.legs.reduce((s, l) => s + 1 / l.net, 0), caps = a.legs.filter(uah).map(l => uah(l) * l.net * inv);
+    return caps.length ? Math.floor(Math.min(...caps)) : 0;
+  }
+
   function card(a, more = 0, isOpen = false) {
     const s = split(a);
     const legs = a.legs.map((l, i) => `<div class="ar-leg">
       <span class="ar-bk"><b>${esc(l.book)}</b><small>перевірено <i data-ts="${l.ts}">${ageTxt(age(l.ts))}</i> тому</small>${l.since && age(l.since) >= 60 ? `<small>без змін <i data-ts="${l.since}">${ageTxt(age(l.since))}</i></small>` : ""}</span>
-      <span class="ar-pick">${esc(l.label)}</span>
-      <span class="ar-odds">${n2(l.odds)}${l.limit ? `<small>до ${money(Math.floor(l.limit))} ${esc(l.cur)}</small>` : ""}</span>
+      <span class="ar-pick">${esc(l.label)}<small>Макс. ставка: ${limitTxt(l)}</small></span>
+      <span class="ar-odds">${n2(l.odds)}</span>
       <span class="ar-bet"><small>Постав</small><b>${money(Math.round(s.bets[i] * 100) / 100)} ₴</b></span>
       <span class="ar-back"><small>Повернеться</small>${money(Math.round(s.back[i] * 100) / 100)} ₴</span>
       ${l.url ? `<a class="ar-go" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">Відкрити</a>` : `<span></span>`}
     </div>`).join("");
+    const top = maxBank(a);
     return `<article class="ar-card${a.suspicious ? " odd" : ""}">
       <div class="ar-top"><div><h3>${esc(a.home)} – ${esc(a.away)}</h3>
         <p>${a.live ? `<em class="ar-live">LIVE</em>` : esc(when.format(a.start * 1000))} · ${esc(data.sports[a.sport] || a.sport)} · ${esc(a.league)}</p>
@@ -66,6 +77,7 @@
         <div class="ar-profit"><b>${n2(a.profit)}%</b><span class="${s.win < 0 ? "bad" : ""}">${s.win < 0 ? "−" : "+"}${money(Math.abs(Math.round(s.win * 100) / 100))} ₴</span><small>з ${money(Math.round(s.total * 100) / 100)} ₴</small></div></div>
       <div class="ar-legs">${legs}</div>
       ${s.win < 0 ? `<p class="ar-note bad">Через округлення ставок вилка стає збитковою. Збільш банк або вимкни округлення.</p>` : ""}
+      ${top ? `<p class="ar-note${st.bank > top ? " bad" : ""}">Максимум на всю вилку: ${money(top)} ₴${a.legs.every(l => l.limit) ? "" : ", а контора без відомого ліміту може дозволити менше"}.${st.bank > top ? " Твій банк більший: зменш його, інакше всю суму не приймуть." : ""}</p>` : ""}
       ${a.notes.map(x => `<p class="ar-note">${esc(x)}</p>`).join("")}
       <div class="ar-act"><button data-calc="${esc(a.id)}">Калькулятор</button><button data-hide="${esc(a.id)}">Сховати матч</button>${more ? `<button data-more="${esc(a.match)}">${isOpen ? "Сховати інші варіанти" : `Ще варіантів на цей матч: ${more}`}</button>` : ""}</div>
     </article>`;
@@ -130,7 +142,7 @@
     dlg.innerHTML = `<form method="dialog"><button class="ar-x" aria-label="Закрити">✕</button></form>
       <h3>${esc(a.home)} – ${esc(a.away)}</h3>
       <p>Коефіцієнт змінився? Впиши новий. Уже поставив в одній конторі? Впиши туди свою суму, решту перерахую.</p>
-      ${calc.map((l, i) => `<div class="ar-row"><div><b>${esc(l.book)}</b><small>${esc(l.label)}</small></div>
+      ${calc.map((l, i) => `<div class="ar-row"><div><b>${esc(l.book)}</b><small>${esc(l.label)}</small><small>Макс. ставка: ${limitTxt(l)}</small></div>
         <label>Коефіцієнт<input data-odds="${i}" type="number" inputmode="decimal" min="1.01" step="0.01" value="${l.odds}"></label>
         <label>Ставка, ₴<input data-stake="${i}" type="number" inputmode="decimal" min="0" step="any"></label></div>`).join("")}
       <div class="ar-sum" id="arSum"></div>
