@@ -42,27 +42,27 @@
    "at": "2026-12-26T18:46:38Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-26T12:50:12Z",
+   "tried": "2026-12-26T23:33:15Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
    "at": "2026-12-25T05:44:53Z",
    "errors": [
-    "syndication: HTTP Error 429: Too Many Requests",
     "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-26T12:50:21Z",
+   "tried": "2026-12-26T23:33:24Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 16,
-   "at": "2026-12-26T12:50:22Z",
+   "posts": 17,
+   "at": "2026-12-26T23:33:26Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-26T12:51:12Z",
+   "tried": "2026-12-26T23:34:16Z",
    "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 500: Internal Server Error",
@@ -74,7 +74,7 @@
    "at": "2026-12-25T13:33:05Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-26T12:51:23Z",
+   "tried": "2026-12-26T23:34:25Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
