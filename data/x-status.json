@@ -1,7 +1,7 @@
 {
  "order": [
-  "syndication",
   "fxtwitter",
+  "syndication",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -54,34 +54,30 @@
    "at": "2026-12-25T05:44:47Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-25T19:43:21Z",
+   "tried": "2026-12-26T12:50:12Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
    "at": "2026-12-25T05:44:53Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
-  },
-  "kucoincom": {
-   "tried": "2026-12-25T23:52:16Z",
-   "ok": true,
-   "method": "syndication",
-   "posts": 20,
-   "at": "2026-12-25T13:32:14Z",
    "errors": [
     "syndication: HTTP Error 429: Too Many Requests",
     "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
    ]
   },
+  "kucoincom": {
+   "tried": "2026-12-26T12:50:21Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 16,
+   "at": "2026-12-26T12:50:22Z",
+   "errors": []
+  },
   "gate": {
-   "tried": "2026-12-25T23:53:11Z",
+   "tried": "2026-12-26T12:51:12Z",
    "ok": true,
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
     "nitter:xcancel.com: HTTP Error 451: "
    ],
@@ -90,13 +86,13 @@
    "at": "2026-12-25T13:33:05Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-25T23:53:20Z",
+   "tried": "2026-12-26T12:51:23Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
    "at": "2026-12-25T13:33:11Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
     "nitter:xcancel.com: HTTP Error 451: "
    ]
@@ -177,6 +173,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 1,
  "total": 8
 }
