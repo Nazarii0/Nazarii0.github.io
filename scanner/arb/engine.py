@@ -190,11 +190,11 @@ class Engine:
         with self.history.open("a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             if new:
-                w.writerow(["found", "lived_sec", "live", "sport", "match", "market", "profit", "suspicious", "legs"])
+                w.writerow(["found", "lived_sec", "live", "sport", "match", "market", "profit", "suspicious", "legs", "start"])
             for a in closed:
                 w.writerow([int(a.first_seen), round(now - a.first_seen), int(a.live), a.sport,
                             f"{a.home} - {a.away}", a.market, a.profit, int(a.suspicious),
-                            "; ".join(f"{x.quote.book} {x.label} {x.quote.odds}" for x in a.legs)])
+                            "; ".join(f"{x.quote.book} {x.label} {x.quote.odds}" for x in a.legs), int(a.start)])
 
     async def run(self) -> None:
         while True:
