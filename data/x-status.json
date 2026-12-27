@@ -1,7 +1,7 @@
 {
  "order": [
-  "syndication",
   "fxtwitter",
+  "syndication",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -58,36 +58,28 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-26T23:33:24Z",
+   "tried": "2026-12-27T13:00:37Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 17,
-   "at": "2026-12-26T23:33:26Z",
+   "posts": 16,
+   "at": "2026-12-27T13:00:38Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-26T23:34:16Z",
+   "tried": "2026-12-27T13:01:28Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "syndication",
-   "posts": 17,
-   "at": "2026-12-25T13:33:05Z"
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 16,
+   "at": "2026-12-27T13:01:29Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-26T23:34:25Z",
+   "tried": "2026-12-27T13:01:35Z",
    "ok": true,
-   "method": "syndication",
-   "posts": 20,
-   "at": "2026-12-25T13:33:11Z",
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "fxtwitter",
+   "posts": 19,
+   "at": "2026-12-27T13:01:36Z",
+   "errors": []
   },
   "WhiteBit": {
    "tried": "2026-12-25T23:53:28Z",
@@ -102,12 +94,11 @@
    ]
   }
  },
- "deep_checked": "2026-12-26T18:46:20Z",
+ "deep_checked": "2026-12-27T13:00:24Z",
  "methods": {
   "fxtwitter": {
-   "ok": true,
-   "posts": 13,
-   "ms": 100
+   "ok": false,
+   "error": "HTTP Error 500: Internal Server Error"
   },
   "syndication": {
    "ok": false,
