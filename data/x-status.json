@@ -66,37 +66,49 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-27T13:00:37Z",
+   "tried": "2026-12-27T23:42:18Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 16,
    "at": "2026-12-27T13:00:38Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
+   ]
   },
   "gate": {
-   "tried": "2026-12-27T13:01:28Z",
+   "tried": "2026-12-27T23:43:11Z",
    "ok": true,
-   "errors": [],
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ],
    "method": "fxtwitter",
    "posts": 16,
    "at": "2026-12-27T13:01:29Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-27T13:01:35Z",
+   "tried": "2026-12-27T23:43:19Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 19,
    "at": "2026-12-27T13:01:36Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ]
   },
   "WhiteBit": {
-   "tried": "2026-12-25T23:53:28Z",
+   "tried": "2026-12-27T23:43:27Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
    "at": "2026-12-18T01:24:57Z",
    "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
     "nitter:xcancel.com: HTTP Error 451: "
    ]
@@ -165,6 +177,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 3,
+ "ok": 0,
  "total": 8
 }

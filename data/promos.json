@@ -1,53 +1,53 @@
 {
- "generated": "2026-12-27T18:48:52Z",
+ "generated": "2026-12-27T23:42:08Z",
  "count": 106,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 35,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 71,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 44,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 45,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 18,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 6,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 15,
-   "checked": "2026-12-27T18:48:52Z",
+   "checked": "2026-12-27T23:42:08Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -469,23 +469,14 @@
     "quote": ""
    },
    "ua_channel": false,
-   "apr": {
-    "min": 30.0,
-    "max": 30.0,
-    "kind": "APR",
-    "why": [
-     "залежить від суми внеску: підвищений відсоток діє лише на певну суму"
-    ],
-    "lines": [],
-    "label": "30% APR"
-   },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": "2027-01-29T23:59:00Z",
    "winners_count": {
     "n": 100,
     "single": true,
-    "share": true
+    "share": false
    },
    "per_user": {
     "lo": 20.0,
@@ -1107,8 +1098,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 30.12.2026 15:00 (за Києвом)",
    "prize": "625 TRUST",
-   "prize_usd": 51.95,
-   "prize_usd_fmt": "$52",
+   "prize_usd": 51.48,
+   "prize_usd_fmt": "$51",
    "start": null,
    "deadline": null,
    "published": "2026-12-24T16:04:46Z",
@@ -1398,8 +1389,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "To reward users who maintain long-term asset holdings on the platform, this PoolX introduces a Long-Term Holding Boost mechanism. The system will apply an additional boost to each user’s effective locked amount based…",
    "prize": "110 000 STRATO",
-   "prize_usd": 109626.0,
-   "prize_usd_fmt": "$110 тис.",
+   "prize_usd": 113449.6,
+   "prize_usd_fmt": "$113 тис.",
    "start": "2026-12-25T10:00:00Z",
    "deadline": "2027-01-01T10:00:00Z",
    "published": "2026-12-24T06:00:00Z",
@@ -1532,7 +1523,7 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn4.telesco.pe/file/maLTO-NgA1wwNTo4ceKYqC_jXqA31rKaWO03Lj-NHM0TJ7i-433L1QdlzfEC2A_3nBKXpW7PypGYKQlwbIPxvDrEeV_VDjiJM-RGRNAQK9xFyRUIWTmg0qCYDCbimVdVCgtnwXmaqQ8Ii_c5lJRWY4QVQMuV5wpLUm1HKt5OYxDFAA80fj_85DpBgjoNT8pkTRtDFmDfe78Ng84OLcd4jaS7XnnC2-aTOoLG6P6Nvb_wa6M7l5qVx9iXnCK-tn861TeWPEFuRZ8fDnAG8canqgyTmO0sc6hdYfLBeSa8-lkYXq20Os6gEpcqJfXI-j2H3OZ-b6wVmJqpjzdDjTtl-Q.jpg",
+   "image": "https://cdn4.telesco.pe/file/ZNdPYhcbpO8FR_Yr22kBupvWGSrJ3NxJ0w2FhKT2l0enWR3DYaTo4zTGEpR6YCeKGwQscecIo0NFkQsIbcI7GJ0iVb907Rx1S5RkE4C282MrmcE_x-mR21UvOeVpOxkzvax2L8YPYWhkFSbEswG599jpX1dR1DaaAVdUfau-3jIew1084Uyof71z4YNs4eXwwhrgACGvyyBRq74hzGUMgrh1vmJPiG6qyXHabDL7LimR43IyPQ8TNYD9xFBQerAkNzMuX0uX-ZsPllg-ftGr6j_nsb8TaZHb89bFf5QPPeeomxVC_ooRlghNWAPhMozXrWZ4MSQmUIuFerGXpO1ZUg.jpg",
    "first_seen": "2026-12-03T12:58:24Z",
    "work": "core",
    "status": "active"
@@ -2143,8 +2134,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate NewEra (NEA) being listed on KuCoin, we will be launching a campaign to give away a 27,000,000 NEA prize pool to qualified KuCoin users!",
    "prize": "21.5 млн NEA",
-   "prize_usd": 70302.85,
-   "prize_usd_fmt": "$70 300",
+   "prize_usd": 52711.55,
+   "prize_usd_fmt": "$52 710",
    "start": "2026-12-23T09:00:00Z",
    "deadline": "2027-01-07T08:00:00Z",
    "published": "2026-12-23T06:57:00Z",
@@ -2190,8 +2181,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "STRATO spot tra ding campaign pool (new users only)",
    "prize": "75 000 STRATO",
-   "prize_usd": 74745.0,
-   "prize_usd_fmt": "$74 740",
+   "prize_usd": 77352.0,
+   "prize_usd_fmt": "$77 350",
    "start": "2026-12-23T12:00:00Z",
    "deadline": "2026-12-30T12:00:00Z",
    "published": "2026-12-23T04:00:00Z",
@@ -2698,8 +2689,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "To reward users who maintain long-term asset holdings on the platform, this PoolX introduces a Long-Term Holding Boost mechanism. The system will apply an additional boost to each user's effective locked amount based…",
    "prize": "1.6 млн GEN",
-   "prize_usd": 37376.0,
-   "prize_usd_fmt": "$37 380",
+   "prize_usd": 38224.0,
+   "prize_usd_fmt": "$38 220",
    "start": "2026-12-23T10:00:00Z",
    "deadline": "2026-12-29T10:00:00Z",
    "published": "2026-12-22T03:00:00Z",
@@ -3194,8 +3185,8 @@
    "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
    "excerpt": "Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR! Supply is limited, so don't miss out!",
    "prize": "500 000 MTX",
-   "prize_usd": 43500.0,
-   "prize_usd_fmt": "$43 500",
+   "prize_usd": 43400.0,
+   "prize_usd_fmt": "$43 400",
    "start": "2026-12-21T19:00:00Z",
    "deadline": null,
    "published": "2026-12-21T03:00:00Z",
@@ -3253,8 +3244,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Multi-Asset Diversification”. Read selected articles to learn more about this topic and participate in this week’s WOTD…",
    "prize": "14 BNB",
-   "prize_usd": 6602.4,
-   "prize_usd_fmt": "$6 600",
+   "prize_usd": 6490.4,
+   "prize_usd_fmt": "$6 490",
    "start": "2026-12-21T00:00:00Z",
    "deadline": "2026-12-27T23:59:00Z",
    "published": "2026-12-21T02:00:03Z",
@@ -3302,8 +3293,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Power Protocol (POWER) being listed on KuCoin, we will be launching a campaign to give away a 368,000 POWER prize pool to qualified KuCoin users!",
    "prize": "368 000 POWER",
-   "prize_usd": 49091.2,
-   "prize_usd_fmt": "$49 090",
+   "prize_usd": 50011.2,
+   "prize_usd_fmt": "$50 010",
    "start": "2026-12-18T10:00:00Z",
    "deadline": "2027-01-05T08:00:00Z",
    "published": "2026-12-18T09:47:00Z",
@@ -3435,8 +3426,8 @@
    "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
    "excerpt": "Binance Simple Earn is pleased to announce an APR special promotion on Monad (MON) Locked Products with a total of 349,800,000 MON tokens.",
    "prize": "349.8 млн MON",
-   "prize_usd": 3290918.4,
-   "prize_usd_fmt": "$3.3 млн",
+   "prize_usd": 3044659.2,
+   "prize_usd_fmt": "$3 млн",
    "start": "2026-12-18T00:00:00Z",
    "deadline": null,
    "published": "2026-12-18T01:00:14Z",
@@ -3771,8 +3762,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GenLayer (GEN) being listed on KuCoin, we will be launching a campaign to give away a 1,672,000 GEN prize pool to qualified KuCoin users!",
    "prize": "1 672 000 GEN",
-   "prize_usd": 39057.92,
-   "prize_usd_fmt": "$39 060",
+   "prize_usd": 39827.04,
+   "prize_usd_fmt": "$39 830",
    "start": "2026-12-15T12:00:00Z",
    "deadline": "2026-12-31T08:00:00Z",
    "published": "2026-12-15T11:22:00Z",
@@ -4121,8 +4112,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Openhelix (PHELIX) being listed on KuCoin, we will be launching a campaign to give away a 560,000 PHELIX prize pool to qualified KuCoin users!",
    "prize": "560 000 PHELIX",
-   "prize_usd": 2116.8,
-   "prize_usd_fmt": "$2 120",
+   "prize_usd": 1976.8,
+   "prize_usd_fmt": "$1 980",
    "start": "2026-12-14T08:00:00Z",
    "deadline": "2026-12-29T08:00:00Z",
    "published": "2026-12-14T07:22:00Z",
