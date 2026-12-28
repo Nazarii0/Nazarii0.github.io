@@ -1,57 +1,193 @@
 {
- "generated": "2026-12-27T23:42:08Z",
- "count": 106,
+ "generated": "2026-12-28T05:59:04Z",
+ "count": 105,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 35,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 71,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 44,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 45,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
-   "count": 18,
-   "checked": "2026-12-27T23:42:08Z",
+   "count": 19,
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 6,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 15,
-   "checked": "2026-12-27T23:42:08Z",
+   "checked": "2026-12-28T05:59:04Z",
    "link": "https://whitebit.com/promotions"
   }
  },
  "items": [
+  {
+   "id": "kucoin-tgc-kucoin_news-37746",
+   "exchange": "KuCoin",
+   "title": "♏️ SCORPIO — THE SILENT STRATEGIST",
+   "type": "airdrop",
+   "type_uk": "Аірдроп / клейм",
+   "free": false,
+   "min_cost": {
+    "usd": 10.0,
+    "by": "volume_fut"
+   },
+   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
+   "excerpt": "In 2027, your natural curiosity about what’s beneath the surface may lead you toward deeper research, fresh perspectives, and meaningful personal growth.",
+   "prize": "20 000 USDT",
+   "prize_usd": 20000.0,
+   "prize_usd_fmt": null,
+   "start": null,
+   "deadline": null,
+   "published": "2026-12-28T05:00:42Z",
+   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac?utm_source=KuKu_Crypto_Zodiac&amp;amp;utm_medium=Community&amp;amp;utm_campaign=KuKu_Crypto_Zodiac",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": null,
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": 200,
+    "single": true,
+    "share": false
+   },
+   "per_user": null,
+   "via": "telegram",
+   "community": true,
+   "activity_slug": null,
+   "image": "https://cdn5.telesco.pe/file/KbXG8bP-yNr7C857jwddhpeYXFEZ_xpm3Sb-S28PZgpeLI_4w8aKafwACSOtDd2M_7y1usmq3qRrb3_puNICpl0OZoIjZttTst2CSWUgY2tRM-QlYVFakadv0XiIzOgQhaTuSRvF7HucBU_Jf9OnvagoOowuiz3QThkaXzPTY16f_ymV2yyCiaWHYajd8LKt-grNS8oeD2CtY7hlRwkijuaTATnRS4THcfeAUc-Q_7GXx43KFhHj6IUOFh7J_OoOHz77i4qMrt5RIpVSrW_EuW_24MJXfhmBRqMJQpF-fqhKqNpT73N5hRt2Wgtdympjl6D0lhbKS5kOEB7auUwR5g.jpg",
+   "first_seen": "2026-12-28T05:59:04Z",
+   "work": "core",
+   "status": "active"
+  },
+  {
+   "id": "kucoin-tgc-kucoin_news-37745",
+   "exchange": "KuCoin",
+   "title": "Saved the biggest round for last.",
+   "type": "competition",
+   "type_uk": "Торговий турнір",
+   "free": false,
+   "min_cost": null,
+   "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком.",
+   "excerpt": "Week 3 of the KuCoin VIP Annual Carnival Trading Ranking is now live, featuring its largest weekly prize pool of 22,000 USDT.",
+   "prize": "22 000 USDT",
+   "prize_usd": 22000.0,
+   "prize_usd_fmt": null,
+   "start": null,
+   "deadline": null,
+   "published": "2026-12-28T04:31:27Z",
+   "url": "https://www.kucoin.com/competition/ka_proof_TisSeason261217?utm_source=ProductMKT&amp;amp;utm_medium=General&amp;amp;utm_campaign=vip",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": null,
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": null,
+   "per_user": null,
+   "via": "telegram",
+   "community": true,
+   "activity_slug": null,
+   "image": "https://cdn5.telesco.pe/file/dwNf_4V36F_E7jJV8hsgJCsaGGqEjxpYzOxG_9jiSYyn6Iy6H2VGiR8fZhKFAoZi7yqUtPqUzRu_141-rm6CYT6Rz0ujW_2Lbv8LiwtcT8bHUSeM3_wVtjJmhfNGFmHinMN9NHqZni2Xyn0b__HH-rXl4_zvPDToXwy-QlxWoSdBwtWmTdgZGacP4NuqhKJrrkY6P1AtUYQ0nx6Jro1RuQZ5nc49Jbjk-erewuPAbhHQyJtaWyATe6WFrBA2ccKCY_0memaXTcVW7blnx5CXO42UMllmHnRx8xlhFNNp7g6RT75pjwVhr1Xrek7PRkpocijf__bi_4a916opQzzw0w.jpg",
+   "first_seen": "2026-12-28T05:59:04Z",
+   "work": "core",
+   "status": "active"
+  },
+  {
+   "id": "binance-005ecf6c613d4618a9395fc49d0a4944",
+   "exchange": "Binance",
+   "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
+   "type": "quiz",
+   "type_uk": "Квіз / завдання",
+   "free": true,
+   "min_cost": {
+    "usd": 30.0,
+    "by": "volume"
+   },
+   "summary": "Пройди квіз або прості завдання й отримай нагороду.",
+   "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Binance Year in Review 2026”. Read selected articles to learn more about this topic and participate in this week’s WOTD…",
+   "prize": "14 BNB",
+   "prize_usd": 6433.0,
+   "prize_usd_fmt": "$6 430",
+   "start": "2026-12-28T00:00:00Z",
+   "deadline": "2027-01-03T23:59:00Z",
+   "published": "2026-12-28T02:00:10Z",
+   "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944",
+   "geo": {
+    "ua": "yes",
+    "only": [],
+    "excluded": [
+     "ЄЕЗ (ЄС, Норвегія, Ісландія, Ліхтенштейн)"
+    ],
+    "note": "України немає в списку заборонених країн.",
+    "generic": true,
+    "quote": "Disclaimer: This is not available for users in the EEA."
+   },
+   "ua_channel": false,
+   "apr": null,
+   "payout": "2027-01-17T23:59:00Z",
+   "payout_approx": false,
+   "winners": null,
+   "winners_count": {
+    "n": null,
+    "single": false,
+    "share": true
+   },
+   "per_user": null,
+   "via": "official",
+   "community": false,
+   "activity_slug": null,
+   "image": null,
+   "first_seen": "2026-12-28T05:59:04Z",
+   "work": "core",
+   "status": "active"
+  },
   {
    "id": "bybit-tgc-bybitukrainiannews-6320",
    "exchange": "Bybit",
@@ -831,55 +967,8 @@
    "via": "telegram",
    "community": true,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/ONOMMJMTdvConTHVkLQJXrIQALnHv69jjGHgvjxqds20tVm2WdVxMTQYfqSvogZUjbR3cfIVWGuTL67NIGyf0iar8orZx4R2d4l8K58-vSLmZYbijy7ae1sHS_fHcOzzSORlguFip-vJMAxwkwjdOtO1Dh0wEjoBhPXLqwmnojM5LD0CgUMFd-GhVTFiQOwWCOA_-ijQAxpTux-i1fNgQohcUfP6uDpL347m6pn7roKa35O9AdwqX1Ah96PZ-AF7I6rbv6B2_RjI-aea0FALqb8tXVIITJDtadQvE0j92V7s1OISr8eUyB_43iC1sqwgi3QOIB3S6RDxnyITnDMFUw.jpg",
+   "image": "https://cdn5.telesco.pe/file/RMKmOaJU-uNk8gMckB3g4ztHRsumBVu2X45dD63lBDgEWuE_aOgLJA1xhzf5tPk2FF_rKNWjvWb3S-ePvPw3xQOHs7qrqVbw9B2_PrEP2TEtXI_2zZx1p6yzbgRPhIyhvSv1vzNVB_9xLzHnBa6GJkqAG7bPr9qYxv9fR9zZv0oXYQfr2pX40n4QY0-3gby6j6s3pnnEKusGTJ6Tp-JImTNBXhmTgFyYUuiwkySU4CDqCN2cPYLF974mJAGxjdPcJMv_MPZ-Ug1fPCbVp1WZgeh0nS10IkNScQyUY4-OniflwFJriuXXxlF79a2hTQrtwq5UNgs9DSX8Dy3XS_tR0w.jpg",
    "first_seen": "2026-12-26T12:50:00Z",
-   "work": "core",
-   "status": "active"
-  },
-  {
-   "id": "kucoin-tgc-kucoin_news-37724",
-   "exchange": "KuCoin",
-   "title": "☀️ HEY LEOS, THE SPOTLIGHT IS YOURS!",
-   "type": "quiz",
-   "type_uk": "Квіз / завдання",
-   "free": true,
-   "min_cost": {
-    "usd": 10.0,
-    "by": "volume_fut"
-   },
-   "summary": "Пройди квіз або прості завдання й отримай нагороду.",
-   "excerpt": "Ready to make 2027 your main character year?",
-   "prize": "20 000 USDT",
-   "prize_usd": 20000.0,
-   "prize_usd_fmt": null,
-   "start": null,
-   "deadline": null,
-   "published": "2026-12-25T18:34:27Z",
-   "url": "https://www.kucoin.com/campaigns/KuKu_Crypto_Zodiac?utm_source=KuKu_Crypto_Zodiac&amp;amp;utm_medium=Community&amp;amp;utm_campaign=KuKu_Crypto_Zodiac",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": {
-    "n": 200,
-    "single": true,
-    "share": false
-   },
-   "per_user": null,
-   "via": "telegram",
-   "community": true,
-   "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/fQD0GU1HNyCTyZnDP5dspAf9cCX8UxBW4-fl9hy8ZjkWHr-fsaS__xirx4EOjoqSnogE4BJCTRGwbKDZFONTGc3bT8TeFJwmnkK9ougDOuUsDX_6Y7STznS-giD48Hxg8f6jk4RKfQtx4asXkWUV8zhleWvhFXTulm3ZZwdn1DpCnfkI9Z_C1_bHJxbgVbqv3CgZ_xU6ZsPA3BBSZ88uYjelqpmQ2zehjiK4NhGrtPuqtL-ViapUp1DK4uKAH_73pWMv-LS82TNVzN8cTq-UBL5M6_xxSz1qkXkhDVpzINNlfULSxmbpSkC3Gpwz8UHYATB-CgtxFPZb13ZZu3zTtg.jpg",
-   "first_seen": "2026-12-25T19:42:51Z",
    "work": "core",
    "status": "active"
   },
@@ -1098,8 +1187,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 30.12.2026 15:00 (за Києвом)",
    "prize": "625 TRUST",
-   "prize_usd": 51.48,
-   "prize_usd_fmt": "$51",
+   "prize_usd": 55.24,
+   "prize_usd_fmt": "$55",
    "start": null,
    "deadline": null,
    "published": "2026-12-24T16:04:46Z",
@@ -1389,8 +1478,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "To reward users who maintain long-term asset holdings on the platform, this PoolX introduces a Long-Term Holding Boost mechanism. The system will apply an additional boost to each user’s effective locked amount based…",
    "prize": "110 000 STRATO",
-   "prize_usd": 113449.6,
-   "prize_usd_fmt": "$113 тис.",
+   "prize_usd": 112070.2,
+   "prize_usd_fmt": "$112 тис.",
    "start": "2026-12-25T10:00:00Z",
    "deadline": "2027-01-01T10:00:00Z",
    "published": "2026-12-24T06:00:00Z",
@@ -2134,8 +2223,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate NewEra (NEA) being listed on KuCoin, we will be launching a campaign to give away a 27,000,000 NEA prize pool to qualified KuCoin users!",
    "prize": "21.5 млн NEA",
-   "prize_usd": 52711.55,
-   "prize_usd_fmt": "$52 710",
+   "prize_usd": 43860.0,
+   "prize_usd_fmt": "$43 860",
    "start": "2026-12-23T09:00:00Z",
    "deadline": "2027-01-07T08:00:00Z",
    "published": "2026-12-23T06:57:00Z",
@@ -2181,8 +2270,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "STRATO spot tra ding campaign pool (new users only)",
    "prize": "75 000 STRATO",
-   "prize_usd": 77352.0,
-   "prize_usd_fmt": "$77 350",
+   "prize_usd": 76411.5,
+   "prize_usd_fmt": "$76 410",
    "start": "2026-12-23T12:00:00Z",
    "deadline": "2026-12-30T12:00:00Z",
    "published": "2026-12-23T04:00:00Z",
@@ -2455,7 +2544,7 @@
    "image": "https://static.bybit.com/download/noce/announcement_img/0600a7b55bd3732a0b266d46146fe50d.png",
    "first_seen": "2026-12-02T00:29:58Z",
    "work": "hide",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "bingx-tgc-bingxannouncement-5488",
@@ -2689,8 +2778,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "To reward users who maintain long-term asset holdings on the platform, this PoolX introduces a Long-Term Holding Boost mechanism. The system will apply an additional boost to each user's effective locked amount based…",
    "prize": "1.6 млн GEN",
-   "prize_usd": 38224.0,
-   "prize_usd_fmt": "$38 220",
+   "prize_usd": 36976.0,
+   "prize_usd_fmt": "$36 980",
    "start": "2026-12-23T10:00:00Z",
    "deadline": "2026-12-29T10:00:00Z",
    "published": "2026-12-22T03:00:00Z",
@@ -3064,58 +3153,6 @@
    "status": "active"
   },
   {
-   "id": "okx-tg-7473",
-   "exchange": "OKX",
-   "title": "Share 175K USD worth of stablecoin incentives with spUSDG on @XLayerOfficial",
-   "type": "earn",
-   "type_uk": "Earn / стейкінг",
-   "free": false,
-   "min_cost": null,
-   "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток. Не забудь натиснути «Join / Register» на сторінці акції.",
-   "excerpt": "Use spUSDG as collateral or supply USDC on @Morpho , directly on our app.",
-   "prize": "175 000 USD",
-   "prize_usd": null,
-   "prize_usd_fmt": null,
-   "start": null,
-   "deadline": null,
-   "published": "2026-12-21T05:44:50Z",
-   "url": "https://t.me/OKXAnnouncements/7473",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": {
-    "min": 1.5,
-    "max": 3.0,
-    "kind": "APR",
-    "why": [
-     "залежить від суми внеску: підвищений відсоток діє лише на певну суму"
-    ],
-    "lines": [
-     "150K @Paxos USDG for using spUSDG as collateral, up to 1.5% bonus APR in the first month.",
-     "25K USDC for supplying USDC to the @gauntlet_xyz USDC Frontier Vault, up to 3% bonus APR for 19 days."
-    ],
-    "label": "від 1.5 до 3% APR"
-   },
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": null,
-   "per_user": null,
-   "via": "telegram",
-   "community": false,
-   "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/fzB9Ij-6Y0odLxqS7MssR_T1UXKmqUwfTa94oLegIuIaX-TYnkZPG5myt48U8xbbuZ89s-k7NVb8B_7uOml3ArrwjImmQQREEHmb4qWwdkKSHGQe_k4sK4yM7y9D2KI-pP45NFeDkW2DIiWvL2_WZGDU8ulrNd-BWYy7VeyiqCQwWWMC9rJx9eupjDiOOo675XDPtsLu2epCv5A5F98b458k2EX1r3Dm1s_u_NDuxPqN79eXb39G0y_SqzdYJZIudzgE5pkdMHfNaaM-QLa1HHRefk7uNRjZIYb_kWuvd-fgQSe63fkKpKA6K8H6LSLQH_qddvg22_VT43CrU8cmnA.jpg",
-   "first_seen": "2026-12-21T08:44:07Z",
-   "work": "extra",
-   "status": "active"
-  },
-  {
    "id": "bitget-12560603903852",
    "exchange": "Bitget",
    "title": "Candybomb Carnival (Episode 24): Trade to share 110,000 USDT",
@@ -3185,8 +3222,8 @@
    "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
    "excerpt": "Bitget Earn will launch the MTX Simple Earn product on December 21, 2026, at 19:00 (UTC+8). Subscribe to MTX Simple Earn now to enjoy up to 30% APR! Supply is limited, so don't miss out!",
    "prize": "500 000 MTX",
-   "prize_usd": 43400.0,
-   "prize_usd_fmt": "$43 400",
+   "prize_usd": 42300.0,
+   "prize_usd_fmt": "$42 300",
    "start": "2026-12-21T19:00:00Z",
    "deadline": null,
    "published": "2026-12-21T03:00:00Z",
@@ -3231,55 +3268,6 @@
    "status": "active"
   },
   {
-   "id": "binance-60289d5c650a4a4096e81b987004b86e",
-   "exchange": "Binance",
-   "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
-   "type": "quiz",
-   "type_uk": "Квіз / завдання",
-   "free": true,
-   "min_cost": {
-    "usd": 30.0,
-    "by": "volume"
-   },
-   "summary": "Пройди квіз або прості завдання й отримай нагороду.",
-   "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Multi-Asset Diversification”. Read selected articles to learn more about this topic and participate in this week’s WOTD…",
-   "prize": "14 BNB",
-   "prize_usd": 6490.4,
-   "prize_usd_fmt": "$6 490",
-   "start": "2026-12-21T00:00:00Z",
-   "deadline": "2026-12-27T23:59:00Z",
-   "published": "2026-12-21T02:00:03Z",
-   "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e",
-   "geo": {
-    "ua": "yes",
-    "only": [],
-    "excluded": [
-     "ЄЕЗ (ЄС, Норвегія, Ісландія, Ліхтенштейн)"
-    ],
-    "note": "України немає в списку заборонених країн.",
-    "generic": true,
-    "quote": "Disclaimer: This is not available for users in the EEA."
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": "2027-01-10T23:59:00Z",
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": {
-    "n": null,
-    "single": false,
-    "share": true
-   },
-   "per_user": null,
-   "via": "official",
-   "community": false,
-   "activity_slug": null,
-   "image": null,
-   "first_seen": "2026-12-21T08:44:07Z",
-   "work": "core",
-   "status": "ending"
-  },
-  {
    "id": "kucoin-368849",
    "exchange": "KuCoin",
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
@@ -3293,8 +3281,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Power Protocol (POWER) being listed on KuCoin, we will be launching a campaign to give away a 368,000 POWER prize pool to qualified KuCoin users!",
    "prize": "368 000 POWER",
-   "prize_usd": 50011.2,
-   "prize_usd_fmt": "$50 010",
+   "prize_usd": 51372.8,
+   "prize_usd_fmt": "$51 370",
    "start": "2026-12-18T10:00:00Z",
    "deadline": "2027-01-05T08:00:00Z",
    "published": "2026-12-18T09:47:00Z",
@@ -3416,46 +3404,6 @@
    "status": "active"
   },
   {
-   "id": "binance-2ef96a97faf1409d8573226751d42998",
-   "exchange": "Binance",
-   "title": "Monad (MON) Locked Products: Share 349.8 Million MON in APR Rewards",
-   "type": "earn",
-   "type_uk": "Earn / стейкінг",
-   "free": false,
-   "min_cost": null,
-   "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
-   "excerpt": "Binance Simple Earn is pleased to announce an APR special promotion on Monad (MON) Locked Products with a total of 349,800,000 MON tokens.",
-   "prize": "349.8 млн MON",
-   "prize_usd": 3044659.2,
-   "prize_usd_fmt": "$3 млн",
-   "start": "2026-12-18T00:00:00Z",
-   "deadline": null,
-   "published": "2026-12-18T01:00:14Z",
-   "url": "https://www.binance.com/en/support/announcement/detail/2ef96a97faf1409d8573226751d42998",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": true,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": null,
-   "per_user": null,
-   "via": "official",
-   "community": false,
-   "activity_slug": null,
-   "image": null,
-   "first_seen": "2026-12-18T01:23:45Z",
-   "work": "extra",
-   "status": "active"
-  },
-  {
    "id": "gate-103379",
    "exchange": "Gate",
    "title": "Gate ETF Christmas Trading Challenge: Climb the Leaderboard, Draw Daily & Share Up to 80,000 USDT",
@@ -3517,7 +3465,7 @@
    "summary": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
    "excerpt": "Binance is launching an airdrop campaign for Ripple USD (RLUSD). Eligible users who hold RLUSD on Binance automatically qualify for weekly RLUSD rewards from a 250,000 RLUSD prize pool. Hold RLUSD in Simple Earn or…",
    "prize": "250 000 RLUSD",
-   "prize_usd": 250150.0,
+   "prize_usd": 250225.0,
    "prize_usd_fmt": "$250 тис.",
    "start": "2026-12-18T00:00:00Z",
    "deadline": "2027-01-15T00:00:00Z",
@@ -3762,8 +3710,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GenLayer (GEN) being listed on KuCoin, we will be launching a campaign to give away a 1,672,000 GEN prize pool to qualified KuCoin users!",
    "prize": "1 672 000 GEN",
-   "prize_usd": 39827.04,
-   "prize_usd_fmt": "$39 830",
+   "prize_usd": 38656.64,
+   "prize_usd_fmt": "$38 660",
    "start": "2026-12-15T12:00:00Z",
    "deadline": "2026-12-31T08:00:00Z",
    "published": "2026-12-15T11:22:00Z",
@@ -4049,7 +3997,7 @@
    "image": "https://static.bybit.com/download/noce/announcement_img/fe7c43192be170fd9dcc956cca729c43.png",
    "first_seen": "2026-12-14T17:13:37Z",
    "work": "hide",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "okx-tg-7467",
@@ -4112,8 +4060,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Openhelix (PHELIX) being listed on KuCoin, we will be launching a campaign to give away a 560,000 PHELIX prize pool to qualified KuCoin users!",
    "prize": "560 000 PHELIX",
-   "prize_usd": 1976.8,
-   "prize_usd_fmt": "$1 980",
+   "prize_usd": 1786.4,
+   "prize_usd_fmt": "$1 790",
    "start": "2026-12-14T08:00:00Z",
    "deadline": "2026-12-29T08:00:00Z",
    "published": "2026-12-14T07:22:00Z",
@@ -4373,7 +4321,7 @@
    "image": "https://static.bybit.com/download/noce/announcement_img/bafdb34d529efca68ad83cea1166f314.png",
    "first_seen": "2026-11-30T12:23:59Z",
    "work": "extra",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "bybit-article.art8c8354c6faec",
@@ -4802,7 +4750,7 @@
    "image": "https://static.bybit.com/download/noce/announcement_img/e79cb82600642e200cf013230cf4711a.png",
    "first_seen": "2026-11-30T12:23:59Z",
    "work": "hide",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "bybit-article.art30d7f5cf1993",
@@ -4855,7 +4803,7 @@
    "image": "https://static.bybit.com/download/noce/announcement_img/07f43810566fbc72c9d264b0ee743d5f.png",
    "first_seen": "2026-11-30T12:23:59Z",
    "work": "hide",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "bitget-12560603899382",
