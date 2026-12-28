@@ -54,34 +54,34 @@
    "at": "2026-12-26T18:46:38Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-27T18:49:20Z",
+   "tried": "2026-12-28T16:18:08Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
    "at": "2026-12-25T05:44:53Z",
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: <urlopen error [Errno 101] Network is unreachable>"
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-27T23:42:18Z",
+   "tried": "2026-12-28T16:18:28Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 16,
    "at": "2026-12-27T13:00:38Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "syndication: HTTP Error 429: Too Many Requests",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
+    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "nitter:nitter.tiekoetter.com: <urlopen error [Errno 101] Network is unreachable>",
+    "nitter:xcancel.com: HTTP Error 451: "
    ]
   },
   "gate": {
-   "tried": "2026-12-27T23:43:11Z",
+   "tried": "2026-12-28T16:19:32Z",
    "ok": true,
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
     "nitter:xcancel.com: HTTP Error 451: "
    ],
@@ -90,13 +90,13 @@
    "at": "2026-12-27T13:01:29Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-27T23:43:19Z",
+   "tried": "2026-12-28T16:19:41Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 19,
    "at": "2026-12-27T13:01:36Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
+    "fxtwitter: HTTP Error 500: Internal Server Error",
     "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
     "nitter:xcancel.com: HTTP Error 451: "
    ]
