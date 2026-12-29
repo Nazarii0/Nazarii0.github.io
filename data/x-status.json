@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,28 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-29T01:45:55Z",
+   "tried": "2026-12-29T17:52:54Z",
    "ok": true,
    "method": "syndication",
-   "posts": 20,
-   "at": "2026-12-29T01:45:55Z",
+   "posts": 19,
+   "at": "2026-12-29T17:52:54Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-29T01:46:02Z",
+   "tried": "2026-12-29T17:53:02Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 15,
-   "at": "2026-12-29T01:46:03Z",
+   "method": "syndication",
+   "posts": 17,
+   "at": "2026-12-29T17:53:02Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-29T01:46:11Z",
+   "tried": "2026-12-29T17:53:10Z",
    "ok": true,
    "errors": [],
-   "method": "fxtwitter",
-   "posts": 10,
-   "at": "2026-12-29T01:46:12Z"
+   "method": "syndication",
+   "posts": 18,
+   "at": "2026-12-29T17:53:10Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-29T09:23:52Z",
@@ -98,17 +98,16 @@
    ]
   }
  },
- "deep_checked": "2026-12-29T01:45:51Z",
+ "deep_checked": "2026-12-29T17:52:50Z",
  "methods": {
   "fxtwitter": {
-   "ok": true,
-   "posts": 20,
-   "ms": 658
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
   },
   "syndication": {
    "ok": true,
    "posts": 20,
-   "ms": 275
+   "ms": 229
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
@@ -163,6 +162,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 1,
+ "ok": 3,
  "total": 8
 }
