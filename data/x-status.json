@@ -18,40 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-28T05:59:26Z",
+   "tried": "2026-12-29T01:45:55Z",
    "ok": true,
    "method": "syndication",
-   "posts": 21,
-   "at": "2026-12-27T05:29:24Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "syndication: HTTP Error 429: Too Many Requests",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden"
-   ]
+   "posts": 20,
+   "at": "2026-12-29T01:45:55Z",
+   "errors": []
   },
   "okx": {
-   "tried": "2026-12-28T05:59:35Z",
+   "tried": "2026-12-29T01:46:02Z",
    "ok": true,
-   "method": "syndication",
-   "posts": 19,
-   "at": "2026-12-27T05:29:32Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "fxtwitter",
+   "posts": 15,
+   "at": "2026-12-29T01:46:03Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-28T05:59:44Z",
+   "tried": "2026-12-29T01:46:11Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: HTTP Error 403: Forbidden",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
+   "errors": [],
    "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-12-26T18:46:38Z"
+   "posts": 10,
+   "at": "2026-12-29T01:46:12Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-28T16:18:08Z",
@@ -114,15 +102,17 @@
    ]
   }
  },
- "deep_checked": "2026-12-28T05:59:22Z",
+ "deep_checked": "2026-12-29T01:45:51Z",
  "methods": {
   "fxtwitter": {
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "posts": 20,
+   "ms": 658
   },
   "syndication": {
-   "ok": false,
-   "error": "HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "posts": 20,
+   "ms": 275
   },
   "nitter:nitter.tiekoetter.com": {
    "ok": false,
@@ -177,6 +167,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 0,
+ "ok": 3,
  "total": 8
 }
