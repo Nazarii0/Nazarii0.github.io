@@ -1,20 +1,7 @@
 {
- "generated": "2026-12-30T06:01:23Z",
- "count": 143,
+ "generated": "2026-12-30T14:02:09Z",
+ "count": 151,
  "events": [
-  {
-   "id": "bitget-12560603903274:start",
-   "promo": "bitget-12560603903274",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-12-16T11:00:00Z",
-   "approx": false,
-   "title": "SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop",
-   "type": "airdrop",
-   "prize": "20 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603903274"
-  },
   {
    "id": "gate-103379:start",
    "promo": "gate-103379",
@@ -51,7 +38,7 @@
    "title": "We are launching Flash Earn Lite with STRN (Saturn) to share 4,000,000 STRN in rewards | Dec 18-23, 2026",
    "type": "airdrop",
    "prize": "4 млн STRN",
-   "prize_usd_fmt": "$183 тис.",
+   "prize_usd_fmt": "$187 тис.",
    "url": "https://www.okx.com/help/okx-flash-earn-lite-strn-is-now-live-subscribe-btc-okb-rlusd-or-strn-to-share-4000000-strn?channelid=ACE505900"
   },
   {
@@ -64,21 +51,8 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "type": "airdrop",
    "prize": "368 000 POWER",
-   "prize_usd_fmt": "$45 480",
+   "prize_usd_fmt": "$43 680",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US"
-  },
-  {
-   "id": "binance-1e96f4bf4800475ba895f6d497be9f2e:start",
-   "promo": "binance-1e96f4bf4800475ba895f6d497be9f2e",
-   "exchange": "Binance",
-   "kind": "start",
-   "at": "2026-12-21T10:00:00Z",
-   "approx": false,
-   "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
-   "type": "airdrop",
-   "prize": "1 000 USDC",
-   "prize_usd_fmt": null,
-   "url": "https://www.binance.com/en/support/announcement/detail/1e96f4bf4800475ba895f6d497be9f2e"
   },
   {
    "id": "binance-4532679bfc30412285a2812d0d151895:start",
@@ -103,7 +77,7 @@
    "title": "MTX Simple Earn Limited-Time High-Yield Event Is Live - Earn Up to 30% APR",
    "type": "earn",
    "prize": "500 000 MTX",
-   "prize_usd_fmt": "$22 950",
+   "prize_usd_fmt": "$20 400",
    "url": "https://www.bitget.com/support/articles/12560603903911"
   },
   {
@@ -116,7 +90,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$580",
+   "prize_usd_fmt": "$550",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -129,7 +103,7 @@
    "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
    "type": "earn",
    "prize": "4200 млн GEN",
-   "prize_usd_fmt": "$148.2 млн",
+   "prize_usd_fmt": "$110.4 млн",
    "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US"
   },
   {
@@ -144,19 +118,6 @@
    "prize": null,
    "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603904669"
-  },
-  {
-   "id": "bitget-12560603904072:start",
-   "promo": "bitget-12560603904072",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-12-23T08:00:00Z",
-   "approx": false,
-   "title": "CandyBomb x XAUT: Trade spot & stocks to share 20,000 USDT",
-   "type": "airdrop",
-   "prize": "20 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603904072"
   },
   {
    "id": "gate-103432:start",
@@ -181,7 +142,7 @@
    "title": "NewEra (NEA) Listing Campaign — 21,500,000 NEA Giveaway",
    "type": "airdrop",
    "prize": "21.5 млн NEA",
-   "prize_usd_fmt": "$61 060",
+   "prize_usd_fmt": "$24 290",
    "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway?lang=en_US"
   },
   {
@@ -196,19 +157,6 @@
    "prize": "200 000 USDC",
    "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/3a7fea8d64e1470c933d322c0658a781"
-  },
-  {
-   "id": "bitget-12560603904077:start",
-   "promo": "bitget-12560603904077",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-12-23T12:00:00Z",
-   "approx": false,
-   "title": "CandyBomb x STRATO: Trade to share 75,000 STRATO",
-   "type": "airdrop",
-   "prize": "75 000 STRATO",
-   "prize_usd_fmt": "$96 280",
-   "url": "https://www.bitget.com/support/articles/12560603904077"
   },
   {
    "id": "okx-tg-7463:end",
@@ -272,7 +220,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$21 990",
+   "prize_usd_fmt": "$22 570",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -285,21 +233,8 @@
    "title": "Bitget PoolX is listing STRATO (STRATO): Lock BTC to get 110,000 STRATO airdrop",
    "type": "airdrop",
    "prize": "110 000 STRATO",
-   "prize_usd_fmt": "$141 тис.",
+   "prize_usd_fmt": "$133 тис.",
    "url": "https://www.bitget.com/support/articles/12560603904213"
-  },
-  {
-   "id": "binance-60289d5c650a4a4096e81b987004b86e:end",
-   "promo": "binance-60289d5c650a4a4096e81b987004b86e",
-   "exchange": "Binance",
-   "kind": "end",
-   "at": "2026-12-27T23:59:00Z",
-   "approx": false,
-   "title": "Word of the Day: Test Your Knowledge on “Multi-Asset Diversification” to Unlock BNB Rewards!",
-   "type": "quiz",
-   "prize": "14 BNB",
-   "prize_usd_fmt": "$6 450",
-   "url": "https://www.binance.com/en/support/announcement/detail/60289d5c650a4a4096e81b987004b86e"
   },
   {
    "id": "bitget-12560603904405:start",
@@ -350,7 +285,7 @@
    "title": "Openhelix (PHELIX) Listing Campaign — 560,000 PHELIX Giveaway",
    "type": "airdrop",
    "prize": "560 000 PHELIX",
-   "prize_usd_fmt": "$760",
+   "prize_usd_fmt": "$610",
    "url": "https://www.kucoin.com/announcement/en-openhelix-phelix-listing-campaign-560000-phelix-giveaway?lang=en_US"
   },
   {
@@ -419,17 +354,30 @@
    "url": "https://www.binance.com/en/support/announcement/detail/0383e866b118479faa2661029b341d1c"
   },
   {
-   "id": "bitget-12560603904072:end",
-   "promo": "bitget-12560603904072",
+   "id": "bitget-12560603904400:start",
+   "promo": "bitget-12560603904400",
    "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-30T08:00:00Z",
+   "kind": "start",
+   "at": "2026-12-30T06:00:00Z",
    "approx": false,
-   "title": "CandyBomb x XAUT: Trade spot & stocks to share 20,000 USDT",
+   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
    "type": "airdrop",
    "prize": "20 000 USDT",
    "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603904072"
+   "url": "https://www.bitget.com/support/articles/12560603904400"
+  },
+  {
+   "id": "binance-07139effa8de4ab2b16f23a35f8e4df1:start",
+   "promo": "binance-07139effa8de4ab2b16f23a35f8e4df1",
+   "exchange": "Binance",
+   "kind": "start",
+   "at": "2026-12-30T10:00:00Z",
+   "approx": false,
+   "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
+   "type": "competition",
+   "prize": "1 млн GENIUS",
+   "prize_usd_fmt": "$231 тис.",
+   "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
   },
   {
    "id": "binance-3a7fea8d64e1470c933d322c0658a781:end",
@@ -458,30 +406,43 @@
    "url": "https://www.bitget.com/support/articles/12560603904623"
   },
   {
-   "id": "bitget-12560603903274:end",
-   "promo": "bitget-12560603903274",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-30T11:00:00Z",
-   "approx": false,
-   "title": "SpaceX launches on Bitget PoolX: Stake stocks to earn a share of a 20,000 USDT airdrop",
-   "type": "airdrop",
-   "prize": "20 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603903274"
-  },
-  {
-   "id": "bitget-12560603904077:end",
-   "promo": "bitget-12560603904077",
-   "exchange": "Bitget",
-   "kind": "end",
+   "id": "binance-c02f7849259b4085beea0f2ac61db07e:start",
+   "promo": "binance-c02f7849259b4085beea0f2ac61db07e",
+   "exchange": "Binance",
+   "kind": "start",
    "at": "2026-12-30T12:00:00Z",
    "approx": false,
-   "title": "CandyBomb x STRATO: Trade to share 75,000 STRATO",
+   "title": "Region-Exclusive Referral Rush Round 2: Invite Friends to Share 250,000 USDT in Token Vouchers",
+   "type": "referral",
+   "prize": "250 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/c02f7849259b4085beea0f2ac61db07e"
+  },
+  {
+   "id": "binance-29c64a54ad6946a6879402c9da19d55b:start",
+   "promo": "binance-29c64a54ad6946a6879402c9da19d55b",
+   "exchange": "Binance",
+   "kind": "start",
+   "at": "2026-12-30T13:00:00Z",
+   "approx": false,
+   "title": "Join the Virtual Snowball Game to Share 5,000 USDC in Token Voucher Rewards",
    "type": "airdrop",
-   "prize": "75 000 STRATO",
-   "prize_usd_fmt": "$96 280",
-   "url": "https://www.bitget.com/support/articles/12560603904077"
+   "prize": "5 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/29c64a54ad6946a6879402c9da19d55b"
+  },
+  {
+   "id": "bitget-12560603904745:start",
+   "promo": "bitget-12560603904745",
+   "exchange": "Bitget",
+   "kind": "start",
+   "at": "2026-12-30T16:00:00Z",
+   "approx": false,
+   "title": "Bitget Super Earn Festival further extended: Meet net deposit targets for up to 5% APR",
+   "type": "earn",
+   "prize": null,
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603904745"
   },
   {
    "id": "bitget-12560603902591:end",
@@ -623,7 +584,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "type": "airdrop",
    "prize": "1 672 000 GEN",
-   "prize_usd_fmt": "$58 990",
+   "prize_usd_fmt": "$43 960",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US"
   },
   {
@@ -770,19 +731,6 @@
    "url": "https://www.binance.com/en/support/announcement/detail/d35396f2e2cf421fa2ed9df443c695c3"
   },
   {
-   "id": "binance-9d49d33f4fdb4a319cd34b6e3ba5bebd:end",
-   "promo": "binance-9d49d33f4fdb4a319cd34b6e3ba5bebd",
-   "exchange": "Binance",
-   "kind": "end",
-   "at": "2026-12-31T23:59:00Z",
-   "approx": false,
-   "title": "Binance Affiliate Exclusive: Win a Golf Experience at the Dubai Desert Classic 2027",
-   "type": "newuser",
-   "prize": null,
-   "prize_usd_fmt": null,
-   "url": "https://www.binance.com/en/support/announcement/detail/9d49d33f4fdb4a319cd34b6e3ba5bebd"
-  },
-  {
    "id": "okx-tg-7468:end",
    "promo": "okx-tg-7468",
    "exchange": "OKX",
@@ -807,6 +755,19 @@
    "prize": "100 USDT",
    "prize_usd_fmt": null,
    "url": "https://x.com/Bybit_Official/status/2136492165706420422"
+  },
+  {
+   "id": "bitget-12560603899382:end",
+   "promo": "bitget-12560603899382",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-31T23:59:00Z",
+   "approx": false,
+   "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series",
+   "type": "earn",
+   "prize": null,
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603899382"
   },
   {
    "id": "kucoin-tgc-kucoin_news-37759:end",
@@ -848,6 +809,19 @@
    "url": "https://announcements.bybit.com/en/article/souq-of-global-markets-win-an-iphone-and-tokens--artf5884e6684f3/"
   },
   {
+   "id": "binance-633feeaf2f9e4df490be2b70e581bd3c:start",
+   "promo": "binance-633feeaf2f9e4df490be2b70e581bd3c",
+   "exchange": "Binance",
+   "kind": "start",
+   "at": "2027-01-01T00:00:00Z",
+   "approx": false,
+   "title": "Hold USD1 to Share 5 Million USD1 Tokens (2027-01-01)",
+   "type": "airdrop",
+   "prize": "5 млн USD1",
+   "prize_usd_fmt": "$5 млн",
+   "url": "https://www.binance.com/en/support/announcement/detail/633feeaf2f9e4df490be2b70e581bd3c"
+  },
+  {
    "id": "bybit-article.art8c8354c6faec:end",
    "promo": "bybit-article.art8c8354c6faec",
    "exchange": "Bybit",
@@ -859,6 +833,19 @@
    "prize": "20 USDT",
    "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/welcome-to-bybit-earn-27-usdt-art8c8354c6faec/"
+  },
+  {
+   "id": "binance-633feeaf2f9e4df490be2b70e581bd3c:payout",
+   "promo": "binance-633feeaf2f9e4df490be2b70e581bd3c",
+   "exchange": "Binance",
+   "kind": "payout",
+   "at": "2027-01-01T00:00:00Z",
+   "approx": false,
+   "title": "Hold USD1 to Share 5 Million USD1 Tokens (2027-01-01)",
+   "type": "airdrop",
+   "prize": "5 млн USD1",
+   "prize_usd_fmt": "$5 млн",
+   "url": "https://www.binance.com/en/support/announcement/detail/633feeaf2f9e4df490be2b70e581bd3c"
   },
   {
    "id": "gate-103138:payout",
@@ -883,7 +870,7 @@
    "title": "Bitget PoolX is listing STRATO (STRATO): Lock BTC to get 110,000 STRATO airdrop",
    "type": "airdrop",
    "prize": "110 000 STRATO",
-   "prize_usd_fmt": "$141 тис.",
+   "prize_usd_fmt": "$133 тис.",
    "url": "https://www.bitget.com/support/articles/12560603904213"
   },
   {
@@ -1000,7 +987,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "type": "airdrop",
    "prize": "368 000 POWER",
-   "prize_usd_fmt": "$45 480",
+   "prize_usd_fmt": "$43 680",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US"
   },
   {
@@ -1095,6 +1082,19 @@
    "url": "https://announcements.bybit.com/en/article/souq-of-global-markets-win-an-iphone-and-tokens--artf5884e6684f3/"
   },
   {
+   "id": "bitget-12560603904400:end",
+   "promo": "bitget-12560603904400",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2027-01-06T06:00:00Z",
+   "approx": false,
+   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
+   "type": "airdrop",
+   "prize": "20 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603904400"
+  },
+  {
    "id": "gate-103202:payout",
    "promo": "gate-103202",
    "exchange": "Gate",
@@ -1106,6 +1106,32 @@
    "prize": "30 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.gate.com/announcements/article/103202"
+  },
+  {
+   "id": "binance-07139effa8de4ab2b16f23a35f8e4df1:end",
+   "promo": "binance-07139effa8de4ab2b16f23a35f8e4df1",
+   "exchange": "Binance",
+   "kind": "end",
+   "at": "2027-01-06T10:00:00Z",
+   "approx": false,
+   "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
+   "type": "competition",
+   "prize": "1 млн GENIUS",
+   "prize_usd_fmt": "$231 тис.",
+   "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
+  },
+  {
+   "id": "binance-29c64a54ad6946a6879402c9da19d55b:end",
+   "promo": "binance-29c64a54ad6946a6879402c9da19d55b",
+   "exchange": "Binance",
+   "kind": "end",
+   "at": "2027-01-06T13:00:00Z",
+   "approx": false,
+   "title": "Join the Virtual Snowball Game to Share 5,000 USDC in Token Voucher Rewards",
+   "type": "airdrop",
+   "prize": "5 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/29c64a54ad6946a6879402c9da19d55b"
   },
   {
    "id": "binance-95e82e3a51a74f3ba435e1be00e3e92a:payout",
@@ -1130,7 +1156,7 @@
    "title": "NewEra (NEA) Listing Campaign — 21,500,000 NEA Giveaway",
    "type": "airdrop",
    "prize": "21.5 млн NEA",
-   "prize_usd_fmt": "$61 060",
+   "prize_usd_fmt": "$24 290",
    "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway?lang=en_US"
   },
   {
@@ -1277,6 +1303,19 @@
    "url": "https://announcements.bybit.com/en/article/mena-exclusive-mena-vip-festive-weekend-boost-a-weekend-worth-unwrapping--art69938219ea69/"
   },
   {
+   "id": "bitget-12560603904400:payout",
+   "promo": "bitget-12560603904400",
+   "exchange": "Bitget",
+   "kind": "payout",
+   "at": "2027-01-11T06:00:00Z",
+   "approx": true,
+   "title": "CandyBomb x XAUT: Trade to share 20,000 USDT",
+   "type": "airdrop",
+   "prize": "20 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603904400"
+  },
+  {
    "id": "binance-757360312d004fe0be914e74930cea9b:end",
    "promo": "binance-757360312d004fe0be914e74930cea9b",
    "exchange": "Binance",
@@ -1368,6 +1407,19 @@
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
+   "id": "bitget-12560603904745:end",
+   "promo": "bitget-12560603904745",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2027-01-14T16:00:00Z",
+   "approx": false,
+   "title": "Bitget Super Earn Festival further extended: Meet net deposit targets for up to 5% APR",
+   "type": "earn",
+   "prize": null,
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603904745"
+  },
+  {
    "id": "binance-40fbc25784bc4752a55f8fb5e9e06d4f:payout",
    "promo": "binance-40fbc25784bc4752a55f8fb5e9e06d4f",
    "exchange": "Binance",
@@ -1446,19 +1498,6 @@
    "url": "https://www.binance.com/en/support/announcement/detail/57cb3a4f4c2f43d6bf0641ec6c7f82e8"
   },
   {
-   "id": "binance-1e96f4bf4800475ba895f6d497be9f2e:end",
-   "promo": "binance-1e96f4bf4800475ba895f6d497be9f2e",
-   "exchange": "Binance",
-   "kind": "end",
-   "at": "2027-01-20T10:00:00Z",
-   "approx": false,
-   "title": "Sub-Affiliate Campaign: More Invites, More Mystery Boxes — Stack Up to 1,000 USDC worth of Trading Rewards!",
-   "type": "airdrop",
-   "prize": "1 000 USDC",
-   "prize_usd_fmt": null,
-   "url": "https://www.binance.com/en/support/announcement/detail/1e96f4bf4800475ba895f6d497be9f2e"
-  },
-  {
    "id": "gate-103379:payout",
    "promo": "gate-103379",
    "exchange": "Gate",
@@ -1470,6 +1509,19 @@
    "prize": "80 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.gate.com/announcements/article/103379"
+  },
+  {
+   "id": "binance-07139effa8de4ab2b16f23a35f8e4df1:payout",
+   "promo": "binance-07139effa8de4ab2b16f23a35f8e4df1",
+   "exchange": "Binance",
+   "kind": "payout",
+   "at": "2027-01-20T23:59:00Z",
+   "approx": false,
+   "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
+   "type": "competition",
+   "prize": "1 млн GENIUS",
+   "prize_usd_fmt": "$231 тис.",
+   "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
   },
   {
    "id": "binance-a8199869afcb4498bdee473ba2587464:payout",
@@ -1654,6 +1706,19 @@
    "url": "https://www.binance.com/en/activity/trading-competition/2026Dec-EarnHolidaySeason-with-NIGHT"
   },
   {
+   "id": "binance-633feeaf2f9e4df490be2b70e581bd3c:end",
+   "promo": "binance-633feeaf2f9e4df490be2b70e581bd3c",
+   "exchange": "Binance",
+   "kind": "end",
+   "at": "2027-01-29T00:00:00Z",
+   "approx": false,
+   "title": "Hold USD1 to Share 5 Million USD1 Tokens (2027-01-01)",
+   "type": "airdrop",
+   "prize": "5 млн USD1",
+   "prize_usd_fmt": "$5 млн",
+   "url": "https://www.binance.com/en/support/announcement/detail/633feeaf2f9e4df490be2b70e581bd3c"
+  },
+  {
    "id": "gate-103432:payout",
    "promo": "gate-103432",
    "exchange": "Gate",
@@ -1717,6 +1782,19 @@
    "prize": "15 000 $",
    "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902190"
+  },
+  {
+   "id": "binance-c02f7849259b4085beea0f2ac61db07e:end",
+   "promo": "binance-c02f7849259b4085beea0f2ac61db07e",
+   "exchange": "Binance",
+   "kind": "end",
+   "at": "2027-01-30T23:59:00Z",
+   "approx": false,
+   "title": "Region-Exclusive Referral Rush Round 2: Invite Friends to Share 250,000 USDT in Token Vouchers",
+   "type": "referral",
+   "prize": "250 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/c02f7849259b4085beea0f2ac61db07e"
   },
   {
    "id": "binance-d35396f2e2cf421fa2ed9df443c695c3:payout",
@@ -1823,6 +1901,19 @@
    "url": "https://www.binance.com/en/support/announcement/detail/c2c569f5314d479bb28c072563740b3a"
   },
   {
+   "id": "binance-29c64a54ad6946a6879402c9da19d55b:payout",
+   "promo": "binance-29c64a54ad6946a6879402c9da19d55b",
+   "exchange": "Binance",
+   "kind": "payout",
+   "at": "2027-02-03T23:59:00Z",
+   "approx": false,
+   "title": "Join the Virtual Snowball Game to Share 5,000 USDC in Token Voucher Rewards",
+   "type": "airdrop",
+   "prize": "5 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/29c64a54ad6946a6879402c9da19d55b"
+  },
+  {
    "id": "binance-1e96f4bf4800475ba895f6d497be9f2e:payout",
    "promo": "binance-1e96f4bf4800475ba895f6d497be9f2e",
    "exchange": "Binance",
@@ -1847,6 +1938,19 @@
    "prize": "3 млн USDC",
    "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/0383e866b118479faa2661029b341d1c"
+  },
+  {
+   "id": "binance-c02f7849259b4085beea0f2ac61db07e:payout",
+   "promo": "binance-c02f7849259b4085beea0f2ac61db07e",
+   "exchange": "Binance",
+   "kind": "payout",
+   "at": "2027-02-15T23:59:00Z",
+   "approx": false,
+   "title": "Region-Exclusive Referral Rush Round 2: Invite Friends to Share 250,000 USDT in Token Vouchers",
+   "type": "referral",
+   "prize": "250 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/c02f7849259b4085beea0f2ac61db07e"
   },
   {
    "id": "bybit-article.art9bfd4ee5f492:end",
