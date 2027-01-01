@@ -66,7 +66,7 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-31T12:09:18Z",
+   "tried": "2027-01-01T02:38:14Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 18,
@@ -78,7 +78,7 @@
    ]
   },
   "gate": {
-   "tried": "2026-12-31T12:10:10Z",
+   "tried": "2027-01-01T02:39:06Z",
    "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 500: Internal Server Error",
@@ -90,7 +90,7 @@
    "at": "2026-12-30T06:02:32Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-31T12:10:19Z",
+   "tried": "2027-01-01T02:39:15Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 19,
@@ -114,7 +114,7 @@
    ]
   }
  },
- "deep_checked": "2026-12-31T12:09:01Z",
+ "deep_checked": "2027-01-01T02:38:01Z",
  "methods": {
   "fxtwitter": {
    "ok": false,

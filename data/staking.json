@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T20:54:04Z",
+ "generated": "2027-01-01T02:39:25Z",
  "coins": [
   "USDT",
   "USDC",
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.29,
+   "apr": 9.93,
    "days": 0,
    "kind": "flex",
-   "base": 2.29,
-   "note": "10.29% до 200 USDT, далі 2.29%",
+   "base": 1.93,
+   "note": "9.93% до 200 USDT, далі 1.93%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.5,
+   "apr": 4.47,
    "days": 0,
    "kind": "flex",
-   "base": 1.5,
-   "note": "4.50% на перші 200 USDT, далі 1.50%",
+   "base": 1.47,
+   "note": "4.47% на перші 200 USDT, далі 1.47%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -238,11 +238,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.89,
+   "apr": 4.86,
    "days": 0,
    "kind": "flex",
-   "base": 1.89,
-   "note": "4.89% на перші 5 000 USDC, далі 1.89%",
+   "base": 1.86,
+   "note": "4.86% на перші 5 000 USDC, далі 1.86%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -470,19 +470,6 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
-   "exchange": "OKX",
-   "coin": "ETH",
-   "apr": 2.1,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
-  },
-  {
    "exchange": "Binance",
    "coin": "ETH",
    "apr": 1.9,
@@ -520,6 +507,19 @@
    "min": 0.01,
    "cap": null,
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
+  },
+  {
+   "exchange": "OKX",
+   "coin": "ETH",
+   "apr": 1.7,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -797,7 +797,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.1,
+   "apr": 1.11,
    "days": 0,
    "kind": "flex",
    "base": null,
