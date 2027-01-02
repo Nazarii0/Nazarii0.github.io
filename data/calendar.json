@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T21:15:18Z",
+ "generated": "2027-01-02T02:36:31Z",
  "count": 137,
  "events": [
   {
@@ -12,7 +12,7 @@
    "title": "MTX Simple Earn Limited-Time High-Yield Event Is Live - Earn Up to 30% APR",
    "type": "earn",
    "prize": "500 000 MTX",
-   "prize_usd_fmt": "$11 800",
+   "prize_usd_fmt": "$11 550",
    "url": "https://www.bitget.com/support/articles/12560603903911"
   },
   {
@@ -25,7 +25,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$470",
+   "prize_usd_fmt": "$430",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -38,7 +38,7 @@
    "title": "Introducing GenLayer (GEN) on KuCoin GemPool!",
    "type": "earn",
    "prize": "4200 млн GEN",
-   "prize_usd_fmt": "$100.6 млн",
+   "prize_usd_fmt": "$95 млн",
    "url": "https://www.kucoin.com/announcement/en-introducing-genlayer-gen-on-kucoin-gempool?lang=en_US"
   },
   {
@@ -77,7 +77,7 @@
    "title": "NewEra (NEA) Listing Campaign — 21,500,000 NEA Giveaway",
    "type": "airdrop",
    "prize": "21.5 млн NEA",
-   "prize_usd_fmt": "$27 580",
+   "prize_usd_fmt": "$26 000",
    "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway?lang=en_US"
   },
   {
@@ -142,7 +142,7 @@
    "title": "Saturn (STRN) Listing Campaign — 483,333 STRN Giveaway",
    "type": "airdrop",
    "prize": "483 333 STRN",
-   "prize_usd_fmt": "$21 130",
+   "prize_usd_fmt": "$19 250",
    "url": "https://www.kucoin.com/announcement/en-saturn-strn-listing-campaign-483333-strn-giveaway?lang=en_US"
   },
   {
@@ -181,7 +181,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "type": "airdrop",
    "prize": "200 BNB",
-   "prize_usd_fmt": "$91 840",
+   "prize_usd_fmt": "$89 800",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b"
   },
   {
@@ -194,7 +194,7 @@
    "title": "Openhelix (PHELIX) Listing Campaign — 560,000 PHELIX Giveaway",
    "type": "airdrop",
    "prize": "560 000 PHELIX",
-   "prize_usd_fmt": "$350",
+   "prize_usd_fmt": "$320",
    "url": "https://www.kucoin.com/announcement/en-openhelix-phelix-listing-campaign-560000-phelix-giveaway?lang=en_US"
   },
   {
@@ -285,7 +285,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "type": "competition",
    "prize": "1 млн GENIUS",
-   "prize_usd_fmt": "$208 тис.",
+   "prize_usd_fmt": "$200 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
   },
   {
@@ -376,7 +376,7 @@
    "title": "GenLayer (GEN) Listing Campaign — 1,672,000 GEN Giveaway",
    "type": "airdrop",
    "prize": "1 672 000 GEN",
-   "prize_usd_fmt": "$40 060",
+   "prize_usd_fmt": "$37 840",
    "url": "https://www.kucoin.com/announcement/en-genlayer-gen-listing-campaign-1672000-gen-giveaway?lang=en_US"
   },
   {
@@ -402,7 +402,7 @@
    "title": "Oceansky (OCN) Listing Campaign — 900,000 OCN Giveaway",
    "type": "airdrop",
    "prize": "900 000 OCN",
-   "prize_usd_fmt": "$144 тис.",
+   "prize_usd_fmt": "$123 тис.",
    "url": "https://www.kucoin.com/announcement/en-oceansky-ocn-listing-campaign-900000-ocn-giveaway?lang=en_US"
   },
   {
@@ -597,7 +597,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 430",
+   "prize_usd_fmt": "$6 290",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944"
   },
   {
@@ -662,7 +662,7 @@
    "title": "Power Protocol (POWER) Listing Campaign — 368,000 POWER Giveaway",
    "type": "airdrop",
    "prize": "368 000 POWER",
-   "prize_usd_fmt": "$35 480",
+   "prize_usd_fmt": "$37 430",
    "url": "https://www.kucoin.com/announcement/en-power-protocol-power-listing-campaign-368000-power-giveaway?lang=en_US"
   },
   {
@@ -792,7 +792,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "type": "competition",
    "prize": "1 млн GENIUS",
-   "prize_usd_fmt": "$208 тис.",
+   "prize_usd_fmt": "$200 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
   },
   {
@@ -831,7 +831,7 @@
    "title": "NewEra (NEA) Listing Campaign — 21,500,000 NEA Giveaway",
    "type": "airdrop",
    "prize": "21.5 млн NEA",
-   "prize_usd_fmt": "$27 580",
+   "prize_usd_fmt": "$26 000",
    "url": "https://www.kucoin.com/announcement/en-newera-nea-listing-campaign-27000000-nea-giveaway?lang=en_US"
   },
   {
@@ -1013,7 +1013,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "type": "airdrop",
    "prize": "200 BNB",
-   "prize_usd_fmt": "$91 840",
+   "prize_usd_fmt": "$89 800",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b"
   },
   {
@@ -1169,7 +1169,7 @@
    "title": "Oceansky (OCN) Listing Campaign — 900,000 OCN Giveaway",
    "type": "airdrop",
    "prize": "900 000 OCN",
-   "prize_usd_fmt": "$144 тис.",
+   "prize_usd_fmt": "$123 тис.",
    "url": "https://www.kucoin.com/announcement/en-oceansky-ocn-listing-campaign-900000-ocn-giveaway?lang=en_US"
   },
   {
@@ -1195,7 +1195,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Binance Year in Review 2026” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$6 430",
+   "prize_usd_fmt": "$6 290",
    "url": "https://www.binance.com/en/support/announcement/detail/005ecf6c613d4618a9395fc49d0a4944"
   },
   {
@@ -1260,7 +1260,7 @@
    "title": "Spot Trading Tournament Season 20: Trade to Share Up to 1,000,000 GENIUS Token Vouchers",
    "type": "competition",
    "prize": "1 млн GENIUS",
-   "prize_usd_fmt": "$208 тис.",
+   "prize_usd_fmt": "$200 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/07139effa8de4ab2b16f23a35f8e4df1"
   },
   {
@@ -1351,7 +1351,7 @@
    "title": "Trade Futures & Win This December: Complete Tasks to Share 200 BNB in Rewards!",
    "type": "airdrop",
    "prize": "200 BNB",
-   "prize_usd_fmt": "$91 840",
+   "prize_usd_fmt": "$89 800",
    "url": "https://www.binance.com/en/support/announcement/detail/757360312d004fe0be914e74930cea9b"
   },
   {
