@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -66,27 +66,27 @@
    ]
   },
   "kucoincom": {
-   "tried": "2027-01-01T21:15:55Z",
+   "tried": "2027-01-02T11:18:07Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 18,
-   "at": "2027-01-01T21:15:55Z",
+   "method": "syndication",
+   "posts": 21,
+   "at": "2027-01-02T11:18:09Z",
    "errors": []
   },
   "gate": {
-   "tried": "2027-01-01T21:16:45Z",
+   "tried": "2027-01-02T11:18:59Z",
    "ok": true,
    "errors": [],
-   "method": "fxtwitter",
-   "posts": 15,
-   "at": "2027-01-01T21:16:46Z"
+   "method": "syndication",
+   "posts": 20,
+   "at": "2027-01-02T11:18:59Z"
   },
   "BingXOfficial": {
-   "tried": "2027-01-01T21:16:52Z",
+   "tried": "2027-01-02T11:19:05Z",
    "ok": true,
-   "method": "fxtwitter",
+   "method": "syndication",
    "posts": 19,
-   "at": "2027-01-01T21:16:52Z",
+   "at": "2027-01-02T11:19:05Z",
    "errors": []
   },
   "WhiteBit": {
@@ -102,11 +102,12 @@
    ]
   }
  },
- "deep_checked": "2027-01-01T21:15:39Z",
+ "deep_checked": "2027-01-02T11:17:53Z",
  "methods": {
   "fxtwitter": {
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "posts": 20,
+   "ms": 1946
   },
   "syndication": {
    "ok": false,

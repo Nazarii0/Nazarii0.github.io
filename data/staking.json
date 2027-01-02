@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T02:37:59Z",
+ "generated": "2027-01-02T11:19:15Z",
  "coins": [
   "USDT",
   "USDC",
@@ -15,7 +15,7 @@
   },
   "OKX": {
    "ok": true,
-   "count": 8
+   "count": 10
   },
   "Bitget": {
    "ok": true,
@@ -43,11 +43,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.19,
+   "apr": 9.94,
    "days": 0,
    "kind": "flex",
-   "base": 2.19,
-   "note": "10.19% до 200 USDT, далі 2.19%",
+   "base": 1.94,
+   "note": "9.94% до 200 USDT, далі 1.94%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -67,13 +67,26 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
+   "exchange": "OKX",
+   "coin": "USDT",
+   "apr": 5.99,
+   "days": 0,
+   "kind": "staking",
+   "base": null,
+   "note": "Стейкінг у мережі Spark (X Layer), виведення до 1 дн.",
+   "newbie": false,
+   "min": 1.0,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.45,
+   "apr": 4.51,
    "days": 0,
    "kind": "flex",
-   "base": 1.45,
-   "note": "4.45% на перші 200 USDT, далі 1.45%",
+   "base": 1.51,
+   "note": "4.51% на перші 200 USDT, далі 1.51%",
    "newbie": false,
    "min": 0.01,
    "cap": 200.0,
@@ -238,11 +251,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 4.7,
+   "apr": 4.72,
    "days": 0,
    "kind": "flex",
-   "base": 1.7,
-   "note": "4.70% на перші 5 000 USDC, далі 1.70%",
+   "base": 1.72,
+   "note": "4.72% на перші 5 000 USDC, далі 1.72%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
@@ -273,6 +286,19 @@
    "min": null,
    "cap": null,
    "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "OKX",
+   "coin": "USDC",
+   "apr": 3.6,
+   "days": 0,
+   "kind": "staking",
+   "base": null,
+   "note": "Стейкінг у мережі Spark (X Layer), виведення до 1 дн.",
+   "newbie": false,
+   "min": 1.0,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -446,11 +472,11 @@
   {
    "exchange": "OKX",
    "coin": "ETH",
-   "apr": 2.29,
+   "apr": 2.2,
    "days": 0,
    "kind": "staking",
    "base": null,
-   "note": "Стейкінг у мережі Ethereum, виведення до 2 дн.",
+   "note": null,
    "newbie": false,
    "min": 0.001,
    "cap": null,
@@ -483,19 +509,6 @@
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
   },
   {
-   "exchange": "OKX",
-   "coin": "ETH",
-   "apr": 1.9,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
-  },
-  {
    "exchange": "Binance",
    "coin": "ETH",
    "apr": 1.7,
@@ -520,6 +533,19 @@
    "min": 0.01,
    "cap": null,
    "url": "https://www.binance.com/uk-UA/earn/simple-earn"
+  },
+  {
+   "exchange": "OKX",
+   "coin": "ETH",
+   "apr": 1.7,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
    "exchange": "KuCoin",
@@ -641,11 +667,11 @@
   {
    "exchange": "OKX",
    "coin": "SOL",
-   "apr": 5.41,
+   "apr": 4.96,
    "days": 0,
    "kind": "staking",
    "base": null,
-   "note": "Стейкінг у мережі Solana, виведення до 5 дн.",
+   "note": "Стейкінг у мережі Solana, виведення до 3 дн.",
    "newbie": false,
    "min": 0.01,
    "cap": null,
@@ -797,7 +823,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.12,
+   "apr": 1.11,
    "days": 0,
    "kind": "flex",
    "base": null,
